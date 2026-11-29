@@ -1,0 +1,31 @@
+# Sprint 3 Engineering Contracts — Slow Express (v1.0, written 29 Nov 2026 before Sprint 3 implementation)
+
+Remaining baseline features: F-11 table and QR management, F-12 sales summary, F-13 add items to an open order. F-15 Docker + durable database was delivered in Lab 5.
+
+### F-12 Daily sales summary (FR-14, BR-25) — implemented at Deliverable 2
+API: `GET /api/reports/daily?date=YYYY-MM-DD` — operator only (customer 403), own shop only. Day = 00:00..23:59 Asia/Bangkok. Returns `{date, ordersCount, paidOrders, paidRevenueCents, topItems:[{name, quantity}]}`: ordersCount counts the shop's orders of that day except REJECTED and CANCELLED; paidRevenueCents sums totalCents of PAID orders; topItems are the 3 drink names with the highest quantity (ties by name). Missing or invalid date → 400. Other shops' orders are never counted. UI: operator "Today" panel.
+
+### F-11 Table and QR management (FR-13, BR-26) — planned
+API: `GET /api/tables/manage` (operator, own shop); `POST /api/tables {label}` (label 1..10, unique per shop → 409); `PATCH /api/tables/:id {active}`; `POST /api/tables/:id/regenerate-code` gives a new random code and the old code stops working (404, and old guest sessions of that table can no longer order). Customer 403, other shop 404.
+
+### F-13 Add items to an open order (FR-15, BR-27) — planned
+API: `POST /api/orders/:id/items {items:[...]}` — only the order's owner, only while PLACED, same table; lines validated like F-04 (BR-02..BR-06, BR-14..BR-17); totals recomputed by the server and points/promotion recalculated in one transaction; other customer 404; operator 403; non-PLACED 409.
+
+## Acceptance criteria
+| ID | Acceptance criterion | Req | Feature | Status |
+|---|---|---|---|---|
+| AC-60 | Daily summary for slow on a day with orders in every status counts all except REJECTED/CANCELLED, sums only PAID totals, top 3 items by quantity | FR-14, BR-25 | F-12 | implemented |
+| AC-61 | An order of another shop or of another day is not counted; the day boundary uses Asia/Bangkok (23:59:59 counted, next 00:00 not) | BR-25 | F-12 | implemented |
+| AC-62 | Missing/invalid date → 400; customer → 403 | BR-25 | F-12 | implemented |
+| AC-63 | Operator adds a table, deactivates it, and regenerates its code; old code → 404 | FR-13, BR-26 | F-11 | planned |
+| AC-64 | Duplicate label 409; customer 403; other shop 404 | BR-26 | F-11 | planned |
+| AC-65 | Owner adds lines to a PLACED order; total recomputed; points/promotion recalculated | FR-15, BR-27 | F-13 | planned |
+| AC-66 | Non-PLACED 409; other customer 404; operator 403; invalid line 400 and nothing stored | BR-27 | F-13 | planned |
+
+## STS
+| Test | AC | Level | Setup | Expected |
+|---|---|---|---|---|
+| TEST-60 | AC-60 | API/DB | orders for slow today in PLACED, ACCEPTED+PAID, SERVED+PAID, REJECTED, CANCELLED | counts and sums as AC-60 |
+| TEST-61 | AC-61 | API/DB + Unit | cafe order; orders at 23:59:59 and 00:00 Bangkok | boundary exact; cafe not counted |
+| TEST-62 | AC-62 | API | no date, 2026-13-40, guest | 400, 400, 403 |
+| TEST-63..66 | AC-63..66 | API/DB | planned | planned for 13 Dec |

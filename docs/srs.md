@@ -37,7 +37,7 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | FR-15 | A guest or member adds items to their existing open order for the same table | 3 |
 | FR-19 | An order may carry an optional call name (up to 20 characters) chosen by the customer; staff see it on the order | 1 |
 | FR-20 | When an order is SERVED its call name is shown on a public "ready" board so the customer knows to collect the drink | 2 |
-| FR-17 | A member earns points when an order is served (1 point per 10 THB) and sees their balance | 2 |
+| FR-17 | A member earns points (1 point per 10 THB) and sees their balance; revised 29 Nov 2026: points are earned when the order is placed and reversed if it is rejected or cancelled | 2 |
 | FR-18 | An operator defines a simple promotion (percentage off for members) applied by the server to member orders | 2 |
 
 ## 5. Business rules
@@ -60,6 +60,15 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | BR-17 | callName is at most 20 characters and optional |
 | BR-12 | A guest session is bound to one table and expires in 3 hours; it cannot be used for another table or for operator operations |
 | BR-13 | Points and promotions apply only to members, never guests (Sprint 2) |
+| BR-19 | Kitchen moves: ACCEPTED→PREPARING→SERVED only, by an operator of the same shop (Sprint 2) |
+| BR-20 | The ready board is public and shows only call name, table label and served time of the last 30 minutes (Sprint 2) |
+| BR-21 | Payment: operator marks PAID only when ACCEPTED/PREPARING/SERVED and still PENDING; no money moves (Sprint 2) |
+| BR-22 | A customer may cancel only their own order and only while PLACED; points are corrected like a reject (Sprint 2) |
+| BR-23 | Menu items: name 2..40, category 2..30, price 100..100000 satang, unique name per shop; edits never change stored orders (Sprint 2) |
+| BR-24 | Member promotion 0..50 %: promotionCents = floor(subtotal × % / 100), applied before points, copied into the order (Sprint 2) |
+| BR-25 | Daily summary counts a Bangkok calendar day, excludes REJECTED/CANCELLED, revenue only from PAID orders (Sprint 3) |
+| BR-26 | Table labels unique per shop; a regenerated code invalidates the old one (Sprint 3) |
+| BR-27 | Items can be added to an order only by its owner while PLACED; totals recomputed by the server (Sprint 3) |
 | BR-11 | A table code must exist and be active to be used for an order |
 
 ## 6. Non-functional requirements
