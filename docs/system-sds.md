@@ -28,7 +28,7 @@ Order 1──* OrderItem 1──* OrderItemTopping *──1 Topping ; Shop 1─�
 | Topping | id, shopId, name, imageUrl, priceCents ≥ 0, available (e.g. strawberry, mango, lychee) |
 | OrderItemTopping | id, orderItemId, toppingId, toppingName, priceCents (snapshot) |
 | GuestSession | id, tableId, jti (unique), expiresAt, revokedAt? |
-| Order | id, customerId?, guestSessionId?, shopId, tableId, note?, status PLACED/ACCEPTED, paymentStatus PENDING, totalCents, createdAt, acceptedAt?, acceptedById? |
+| Order | id, customerId?, guestSessionId?, shopId, tableId, note?, status PLACED/ACCEPTED/REJECTED (v1.2), paymentStatus PENDING, totalCents, createdAt, acceptedAt?, acceptedById?, rejectedAt? (v1.2), rejectedById? (v1.2), rejectionReason? ≤100 (v1.2) |
 | OrderItem | id, orderId, menuItemId, itemName, unitPriceCents, quantity 1..10, note ≤ 100 chars, lineTotalCents |
 
 Setup: `prisma db push` (SQLite). Seed is idempotent (upserts): 2 shops (a drink shop and a second shop), 3 tables each, 2 members, 2 operators, 5+ drink menu items including one unavailable.

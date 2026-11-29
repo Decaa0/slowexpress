@@ -1,0 +1,36 @@
+Lab 7 CR-01 v1.2.1 RED — TEST-39 on commit 010280f (reject without point correction, 659e837 code)
+Command: cd server && npx vitest run tests/api/cr01-reject.test.ts   (2026-11-29 13:50 +0700)
+
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ❯ tests/api/cr01-reject.test.ts (7 tests | 1 failed) 1629ms
+   × CR-01 v1.2.1 reject corrects member points (AC-36) > TEST-39 / AC-36: spent points come back, earned points are removed, rejected orders leave the history 249ms
+     → expected 7 to be 356 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/cr01-reject.test.ts > CR-01 v1.2.1 reject corrects member points (AC-36) > TEST-39 / AC-36: spent points come back, earned points are removed, rejected orders leave the history
+AssertionError: expected 7 to be 356 // Object.is equality
+
+- Expected
++ Received
+
+- 356
++ 7
+
+ ❯ tests/api/cr01-reject.test.ts:93:28
+     91|     expect(a.pointsRedeemed).toBe(350); expect(await points()).toBe(1 …
+     92|     expect((await reject(a.id, op, { reason: "Tea ran out" })).status)…
+     93|     expect(await points()).toBe(350 + b.pointsEarned);
+       |                            ^
+     94|     expect((await reject(b.id, op, { reason: "Closing now" })).status)…
+     95|     expect(await points()).toBe(350);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  13:50:19
+   Duration  2.39s (transform 55ms, setup 0ms, collect 171ms, tests 1.63s, environment 0ms, prepare 27ms)
+

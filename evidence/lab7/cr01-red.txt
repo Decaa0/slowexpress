@@ -1,0 +1,125 @@
+Lab 7 CR-01 RED — tests commit 1273e88 on top of pre-change implementation bb54536 (no code change yet)
+Command: cd server && npx vitest run tests/api/cr01-reject.test.ts   (2026-11-29 13:28 +0700)
+
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ❯ tests/api/cr01-reject.test.ts (5 tests | 5 failed) 981ms
+   × CR-01 reject order (F-06 v1.2) > TEST-33 / AC-31: operator rejects own-shop PLACED order; 3 and 100 char reasons accepted and stored trimmed 193ms
+     → expected 404 to be 200 // Object.is equality
+   × CR-01 reject order (F-06 v1.2) > TEST-34 / AC-32: invalid reasons and extra keys give 400 and the order stays PLACED 180ms
+     → {}: expected 404 to be 400 // Object.is equality
+   × CR-01 reject order (F-06 v1.2) > TEST-35 / AC-33: only PLACED can be rejected; REJECTED is final 194ms
+     → expected 404 to be 409 // Object.is equality
+   × CR-01 reject order (F-06 v1.2) > TEST-36 / AC-34: guest and member get 403, operator of another shop 404; order unchanged 98ms
+     → expected 404 to be 403 // Object.is equality
+   × CR-01 reject order (F-06 v1.2) > TEST-37 / AC-35: the customer sees REJECTED and the reason; other customers still get 404 170ms
+     → expected { …(14) } to match object { status: 'REJECTED', …(1) }
+(17 matching properties omitted from actual)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/cr01-reject.test.ts > CR-01 reject order (F-06 v1.2) > TEST-33 / AC-31: operator rejects own-shop PLACED order; 3 and 100 char reasons accepted and stored trimmed
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/cr01-reject.test.ts:18:22
+     16|     const a = await place(await guest());
+     17|     const r = await reject(a, op, { reason: "  Out  " });
+     18|     expect(r.status).toBe(200);
+       |                      ^
+     19|     expect(r.body.status).toBe("REJECTED");
+     20|     expect(r.body.rejectionReason).toBe("Out");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/api/cr01-reject.test.ts > CR-01 reject order (F-06 v1.2) > TEST-34 / AC-32: invalid reasons and extra keys give 400 and the order stays PLACED
+AssertionError: {}: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/api/cr01-reject.test.ts:36:46
+     34|     for (const body of [{}, { reason: "ab" }, { reason: "  ab  " }, { …
+     35|       const r = await reject(id, op, body);
+     36|       expect(r.status, JSON.stringify(body)).toBe(400);
+       |                                              ^
+     37|       expect(r.body.error.code).toBe("VALIDATION_ERROR");
+     38|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/api/cr01-reject.test.ts > CR-01 reject order (F-06 v1.2) > TEST-35 / AC-33: only PLACED can be rejected; REJECTED is final
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/api/cr01-reject.test.ts:47:23
+     45|     await api().post(`/api/orders/${acc}/accept`).set(auth(op));
+     46|     const r1 = await reject(acc, op, { reason: "Too late" });
+     47|     expect(r1.status).toBe(409); expect(r1.body.error.code).toBe("INVA…
+       |                       ^
+     48|     expect((await row(acc)).status).toBe("ACCEPTED");
+     49| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/api/cr01-reject.test.ts > CR-01 reject order (F-06 v1.2) > TEST-36 / AC-34: guest and member get 403, operator of another shop 404; order unchanged
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api/cr01-reject.test.ts:62:64
+     60|   it("TEST-36 / AC-34: guest and member get 403, operator of another s…
+     61|     const g = await guest(); const id = await place(g);
+     62|     expect((await reject(id, g, { reason: "No way" })).status).toBe(40…
+       |                                                                ^
+     63|     expect((await reject(id, await login("alice@demo.test"), { reason:…
+     64|     expect((await reject(id, await login("cafe@demo.test"), { reason: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/api/cr01-reject.test.ts > CR-01 reject order (F-06 v1.2) > TEST-37 / AC-35: the customer sees REJECTED and the reason; other customers still get 404
+AssertionError: expected { …(14) } to match object { status: 'REJECTED', …(1) }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  Object {
+-   "rejectionReason": "Milk ran out",
+-   "status": "REJECTED",
++   "status": "PLACED",
+  }
+
+ ❯ tests/api/cr01-reject.test.ts:74:22
+     72|     const one = await api().get(`/api/orders/${id}`).set(auth(g));
+     73|     expect(one.status).toBe(200);
+     74|     expect(one.body).toMatchObject({ status: "REJECTED", rejectionReas…
+       |                      ^
+     75|     const list = await api().get("/api/orders").set(auth(g));
+     76|     expect(list.body.find((o: { id: string }) => o.id === id)).toMatch…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  13:28:31
+   Duration  1.73s (transform 54ms, setup 0ms, collect 184ms, tests 981ms, environment 0ms, prepare 27ms)
+

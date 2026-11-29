@@ -27,6 +27,7 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | FR-06 | A guest (this session) or member (all own orders) lists their own orders and opens one order's detail | 1 |
 | FR-07 | An operator lists the orders of their own shop | 1 |
 | FR-08 | An operator accepts a PLACED order of their own shop | 1 |
+| FR-20 | An operator rejects a PLACED order of their own shop with a reason; the customer sees the rejection and reason (added v1.2, Lab 7 CR-01) | 1 (maintenance) |
 | FR-09 | An operator moves an accepted order to PREPARING then SERVED | 2 |
 | FR-10 | Simulated payment: operator marks an order PAID (or the member/guest "pays" in-app) | 2 |
 | FR-11 | A guest or member cancels their own order while it is still PLACED | 2 |
@@ -50,7 +51,8 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | BR-06 | Item name and unit price are copied into the order line when placed (later price changes do not alter old orders) |
 | BR-07 | A guest can read only orders of their own guest session, a member only their own orders; anyone else's order behaves as not found (404) |
 | BR-08 | An operator can see and act only on orders of their own shop (other shop = 404) |
-| BR-09 | Only a PLACED order can be accepted; any other status gives 409 INVALID_TRANSITION |
+| BR-09 | Only a PLACED order can be accepted or rejected; any other status gives 409 INVALID_TRANSITION. ACCEPTED and REJECTED are final (v1.2: REJECTED added by CR-01) |
+| BR-18 | A rejection needs a reason of 3..100 characters after trimming; it is stored with rejectedAt and rejectedById (v1.2, CR-01). Rejecting a member's order returns the points spent on it and removes the points earned from it (never below 0) (v1.2.1) |
 | BR-10 | Only guests/members can place orders; only operators can accept (wrong role = 403) |
 | BR-14 | A line has at most 3 distinct toppings; each topping must be available and belong to the same shop as the drink |
 | BR-15 | Line total = (drink price + sum of topping prices) × quantity, computed on the server; topping name and price are copied into the line when placed |

@@ -1,0 +1,30 @@
+Lab 7 CR-01 full regression, 2026-11-29 13:31 +0700
+== cd server && npx tsc --noEmit && npx vitest run
+tsc OK
+ ✓ tests/api/sprint1.test.ts (30 tests) 3669ms
+ ✓ tests/api/cr01-reject.test.ts (5 tests) 1031ms
+ ✓ tests/unit/qrSheet.test.ts (4 tests) 1ms
+ ✓ tests/api/static.test.ts (2 tests) 59ms
+ ✓ tests/unit/orderRules.test.ts (2 tests) 1ms
+ ✓ tests/api/shopName.test.ts (3 tests) 378ms
+ ✓ tests/api/demoTables.test.ts (3 tests) 224ms
+ ✓ tests/api/ready.test.ts (3 tests) 31ms
+ ✓ tests/unit/rewards.test.ts (3 tests) 2ms
+ Test Files  9 passed (9)
+      Tests  55 passed (55)
+== cd client && npx tsc --noEmit && npx vitest run && npm run build
+tsc OK
+ ✓ src/Orders.test.tsx (2 tests) 31ms
+ ✓ src/ShopBanner.test.tsx (2 tests) 51ms
+ ✓ src/Cup.test.tsx (8 tests) 61ms
+ ✓ src/Reject.test.tsx (3 tests) 51ms
+ ✓ src/StaleSession.test.tsx (1 test) 75ms
+ ✓ src/Rewards.test.tsx (1 test) 76ms
+ ✓ src/OrderDetail.test.tsx (3 tests) 88ms
+ ✓ src/InvalidQr.test.tsx (2 tests) 91ms
+ ✓ src/Customizer.test.tsx (3 tests) 102ms
+ ✓ src/Lab6Defects.test.tsx (4 tests) 171ms
+ Test Files  10 passed (10)
+      Tests  29 passed (29)
+dist/assets/index-D8iU3j3U.js   165.78 kB │ gzip: 53.36 kB
+✓ built in 261ms
