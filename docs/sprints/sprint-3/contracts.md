@@ -1,6 +1,6 @@
 # Sprint 3 Engineering Contracts — Slow Express (v1.0, written 29 Nov 2026 before Sprint 3 implementation)
 
-Remaining baseline features: F-11 table and QR management, F-12 sales summary, F-13 add items to an open order. F-15 Docker + durable database was delivered in Lab 5.
+Remaining baseline features: F-11 table and QR management, F-12 sales summary, F-13 add items to an open order, plus the plan addition F-19 sweetness slider. F-15 Docker + durable database was delivered in Lab 5.
 
 ### F-12 Daily sales summary (FR-14, BR-25) — implemented at Deliverable 2
 API: `GET /api/reports/daily?date=YYYY-MM-DD` — operator only (customer 403), own shop only. Day = 00:00..23:59 Asia/Bangkok. Returns `{date, ordersCount, paidOrders, paidRevenueCents, topItems:[{name, quantity}]}`: ordersCount counts the shop's orders of that day except REJECTED and CANCELLED; paidRevenueCents sums totalCents of PAID orders; topItems are the 3 drink names with the highest quantity (ties by name). Missing or invalid date → 400. Other shops' orders are never counted. UI: operator "Today" panel.
@@ -11,6 +11,10 @@ API: `GET /api/tables/manage` (operator, own shop); `POST /api/tables {label}` (
 ### F-13 Add items to an open order (FR-15, BR-27) — planned
 API: `POST /api/orders/:id/items {items:[...]}` — only the order's owner, only while PLACED, same table; lines validated like F-04 (BR-02..BR-06, BR-14..BR-17); totals recomputed by the server and points/promotion recalculated in one transaction; other customer 404; operator 403; non-PLACED 409.
 
+### F-19 Sweetness level (FR-22, BR-28) — approved plan addition, planned for Sprint 3 (not built at Deliverable 2)
+Every drink line carries `sweetness` ∈ {0, 25, 50, 75, 100} (percent, default 100 when omitted). Any other value or type → 400 `VALIDATION_ERROR` and nothing is stored. The value is stored on the order line, returned in order responses, and shown to staff ("75% sweet"). Price is not affected. UI: in the drink customizer a slider (a line with a draggable knob) snaps to the 5 values; keyboard arrows and tapping a point also work; the cup picture shows the level; the cart, order detail and staff card show it. Data: OrderItem.sweetness Int default 100 (migration).
+
+
 ## Acceptance criteria
 | ID | Acceptance criterion | Req | Feature | Status |
 |---|---|---|---|---|
@@ -20,6 +24,8 @@ API: `POST /api/orders/:id/items {items:[...]}` — only the order's owner, only
 | AC-63 | Operator adds a table, deactivates it, and regenerates its code; old code → 404 | FR-13, BR-26 | F-11 | planned |
 | AC-64 | Duplicate label 409; customer 403; other shop 404 | BR-26 | F-11 | planned |
 | AC-65 | Owner adds lines to a PLACED order; total recomputed; points/promotion recalculated | FR-15, BR-27 | F-13 | planned |
+| AC-67 | A line with sweetness 0/25/50/75/100 is accepted and stored; omitted → 100; other values → 400, nothing stored; price unchanged | FR-22, BR-28 | F-19 | planned |
+| AC-68 | Staff list and customer detail show each line's sweetness; the customizer slider snaps to the 5 values and updates the cup | FR-22 | F-19 | planned |
 | AC-66 | Non-PLACED 409; other customer 404; operator 403; invalid line 400 and nothing stored | BR-27 | F-13 | planned |
 
 ## STS
@@ -28,4 +34,4 @@ API: `POST /api/orders/:id/items {items:[...]}` — only the order's owner, only
 | TEST-60 | AC-60 | API/DB | orders for slow today in PLACED, ACCEPTED+PAID, SERVED+PAID, REJECTED, CANCELLED | counts and sums as AC-60 |
 | TEST-61 | AC-61 | API/DB + Unit | cafe order; orders at 23:59:59 and 00:00 Bangkok | boundary exact; cafe not counted |
 | TEST-62 | AC-62 | API | no date, 2026-13-40, guest | 400, 400, 403 |
-| TEST-63..66 | AC-63..66 | API/DB | planned | planned for 13 Dec |
+| TEST-63..68 | AC-63..68 | API/DB + UI | planned | planned for 13 Dec |

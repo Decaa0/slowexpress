@@ -1,6 +1,6 @@
 # Sprint 2 Engineering Contracts — Slow Express (v1.0, written before Sprint 2 implementation, 29 Nov 2026)
 
-Scope (Deliverable 1 Part D, Sprint 2 "core expansion"): F-07 kitchen workflow, F-08 simulated payment, F-09 cancel own order, F-10 menu management, F-14 mobile/performance, F-16 member points (baseline revision), F-17 member promotion, F-18 ready board, plus the approved addition F-19 sweetness level. Work goes through one Issue and one reviewed PR per group into `sprint-2-staging`, then a release PR to `main` tagged `v2.0-sprint2`. Sprint 1 contracts (v1.2.2) stay in force; nothing here weakens them. All rules are enforced by the backend; the UI only mirrors them. Errors keep the shape `{error:{code,message}}` (NFR-04).
+Scope (Deliverable 1 Part D, Sprint 2 "core expansion"): F-07 kitchen workflow, F-08 simulated payment, F-09 cancel own order, F-10 menu management, F-14 mobile/performance, F-16 member points (baseline revision), F-17 member promotion, F-18 ready board The sweetness slider (F-19) was added to the plan on 29 Nov 2026 and is scheduled for Sprint 3 (see sprint-3/contracts.md); it is not part of Sprint 2. Work goes through one Issue and one reviewed PR per group into `sprint-2-staging`, then a release PR to `main` tagged `v2.0-sprint2`. Sprint 1 contracts (v1.2.2) stay in force; nothing here weakens them. All rules are enforced by the backend; the UI only mirrors them. Errors keep the shape `{error:{code,message}}` (NFR-04).
 
 ## 0. Order life cycle after Sprint 2
 ```
@@ -40,9 +40,6 @@ Data: Shop.memberDiscountPercent (default 0), Order.promotionCents (default 0) (
 ### F-16 Member points (FR-17, BR-13) — approved plan revision
 Deliverable 1 planned "1 point per 10 THB when an order is served". The feature was built earlier, in Lab 5 release B, with points earned when the order is **placed** (1 point per 10 THB of the final total; redeem 1 point = 0.10 THB). Approved revision (team, 29 Nov 2026): keep earning at placement, because the Lab 7 change reverses points on reject and F-09 reverses them on cancel, so a member never keeps points for an order that is not made. Behaviour kept as implemented; verified by the Sprint 1 rewards suite, TEST-39 and TEST-46.
 
-### F-19 Sweetness level (FR-22, BR-28) — approved scope addition
-Every drink line carries `sweetness` ∈ {0, 25, 50, 75, 100} (percent, default 100 when omitted). Any other value or type → 400 `VALIDATION_ERROR` and nothing is stored. The value is stored on the order line, returned in order responses, and shown to staff ("75% sweet"). Price is not affected. UI: in the drink customizer a slider (a line with a draggable knob) snaps to the 5 values; keyboard arrows and tapping a point also work; the cup picture shows the level; the cart, order detail and staff card show it. Data: OrderItem.sweetness Int default 100 (migration).
-
 ### F-14 Mobile and performance (NFR-05, NFR-06)
 NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the seeded database (median of 5 calls, measured by an automated timing test). NFR-06: customer menu, cart and order pages have no horizontal scroll at 360 px width (CSS rule + manual screenshot at 360 px).
 
@@ -61,9 +58,6 @@ NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the
 | AC-49 | Operator sets memberDiscountPercent 0..50 (51, -1, 1.5 → 400; customer 403); a member order gets promotionCents = floor(subtotal × p / 100) and total = subtotal − promo − points; a guest order at the same shop gets no promotion; changing the percent later leaves old orders unchanged | FR-18, BR-13, BR-24 | F-17 |
 | AC-50 | Menu and order list respond in under 500 ms (median of 5) on seeded data | NFR-05 | F-14 |
 | AC-51 | At 360 px wide the customer menu, cart and order pages have no horizontal scroll | NFR-06 | F-14 |
-| AC-53 | A line with sweetness 0, 25, 50, 75 and 100 is accepted and stored; omitted → 100; 10, 101, -25, "50" → 400 and no order stored; price unchanged by sweetness | FR-22, BR-28 | F-19 |
-| AC-54 | Staff order list and customer order detail show each line's sweetness | FR-22 | F-19 |
-| AC-55 | UI: dragging or keying the slider snaps to 0/25/50/75/100, updates the cup picture, and the added cart line carries the value | FR-22 | F-19 |
 | AC-52 | UI: operator card shows Start preparing / Served / Mark paid at the right states; customer can cancel a PLACED order; ready board page lists call names | FR-09..FR-11, FR-20 | F-07..F-09, F-18 |
 
 ## 3. Software Test Specification (STS)
@@ -82,9 +76,6 @@ NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the
 | TEST-U03 | AC-49 | Unit | applyPromotion pure function boundaries (0 %, 50 %, odd satang) | floor rounding exact |
 | TEST-50 | AC-50 | API timing | seeded db, 5 calls each | median < 500 ms |
 | TEST-51 | AC-51 | Manual | browser at 360 px | screenshot, no horizontal scroll |
-| TEST-53 | AC-53 | API/DB | orders with each sweetness value and invalid ones | 201 stored / 400 nothing stored; same total |
-| TEST-54 | AC-54 | API | operator GET /api/orders, guest GET /:id | sweetness present per line |
-| TEST-55 | AC-55 | UI component | Customizer: keyboard/drag on slider | value snaps; cup class changes; add-to-cart payload has sweetness |
 | TEST-52 | AC-52 | UI component | Orders/OrderDetail/ReadyBoard with stubbed API | right buttons per status; cancel calls API; board lists names |
 
 ## 4. Definition of Done (Sprint 2)

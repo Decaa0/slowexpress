@@ -28,7 +28,7 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | FR-07 | An operator lists the orders of their own shop | 1 |
 | FR-08 | An operator accepts a PLACED order of their own shop | 1 |
 | FR-21 | An operator rejects a PLACED order of their own shop with a reason; the customer sees the rejection and reason (added v1.2, Lab 7 CR-01) | 1 (maintenance) |
-| FR-22 | A customer chooses a sweetness level (0, 25, 50, 75 or 100 %) for each drink; staff see it on the order (added Sprint 2, approved scope addition) | 2 |
+| FR-22 | A customer chooses a sweetness level (0, 25, 50, 75 or 100 %) for each drink; staff see it on the order (approved plan addition, Sprint 3) | 3 |
 | FR-09 | An operator moves an accepted order to PREPARING then SERVED | 2 |
 | FR-10 | Simulated payment: operator marks an order PAID (or the member/guest "pays" in-app) | 2 |
 | FR-11 | A guest or member cancels their own order while it is still PLACED | 2 |
@@ -69,7 +69,7 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | BR-24 | Member promotion 0..50 %: promotionCents = floor(subtotal × % / 100), applied before points, copied into the order (Sprint 2) |
 | BR-25 | Daily summary counts a Bangkok calendar day, excludes REJECTED/CANCELLED, revenue only from PAID orders (Sprint 3) |
 | BR-26 | Table labels unique per shop; a regenerated code invalidates the old one (Sprint 3) |
-| BR-28 | Sweetness is one of 0/25/50/75/100 (default 100), stored per line, never changes the price (Sprint 2) |
+| BR-28 | Sweetness is one of 0/25/50/75/100 (default 100), stored per line, never changes the price (Sprint 3, planned) |
 | BR-27 | Items can be added to an order only by its owner while PLACED; totals recomputed by the server (Sprint 3) |
 | BR-11 | A table code must exist and be active to be used for an order |
 
