@@ -15,6 +15,20 @@ API: `POST /api/orders/:id/items {items:[...]}` — only the order's owner, only
 Every drink line carries `sweetness` ∈ {0, 25, 50, 75, 100} (percent, default 100 when omitted). Any other value or type → 400 `VALIDATION_ERROR` and nothing is stored. The value is stored on the order line, returned in order responses, and shown to staff ("75% sweet"). Price is not affected. UI: in the drink customizer a slider (a line with a draggable knob) snaps to the 5 values; keyboard arrows and tapping a point also work; the cup picture shows the level; the cart, order detail and staff card show it. Data: OrderItem.sweetness Int default 100 (migration).
 
 
+**UI design (sweetness slider, planned):**
+```
+Sweetness   0%    25%    50%    75%   100%
+            |------|------|------●------|
+                                 75%
+```
+- A line with a knob the customer drags, in the same drink customizer as the drag-a-topping cup.
+- The knob snaps to 0, 25, 50, 75 or 100 %; tapping a point or the arrow keys also move it.
+- The cup picture reacts while dragging (a sugar level or label on the cup), like toppings change the cup.
+- Default 100 %. The cart, the order detail and the staff order card show it, e.g. "Thai Milk Tea · 75% sweet".
+- The server is the authority: only 0/25/50/75/100 are accepted (else 400); the price never changes.
+- Tests planned: UI component test (drag/keys snap, cup changes, cart line carries the value) and API tests (valid values stored, invalid 400, shown to staff).
+
+
 ### F-20 Cup visual redesign (FR-23, BR-29) — approved plan addition, planned for Sprint 3 (not built at Deliverable 2)
 Improves how the drink and toppings look in the customizer cup. Pure presentation: prices, order data and API do not change.
 
