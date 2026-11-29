@@ -1,6 +1,6 @@
 # Slow Express — QR table ordering (CPE 334 Project, Theme 4: Ordering) — Sprint 1
 
-Customers scan the QR code on their table, order drinks as a **guest** (or sign in as a **member**), and drag toppings onto the cup to customize. Staff sign in, see incoming orders for their shop and accept them. The product is shop-agnostic (shop, tables, menu and toppings are data); the seeded context is the drink shop **Slow Express**.
+Customers scan the QR code on their table, order drinks as a **guest** (or sign in as a **member**), and drag toppings onto the cup to customize. Staff sign in, see incoming orders for their shop and accept them, or reject them with a reason (Lab 7 change CR-01). The product is shop-agnostic (shop, tables, menu and toppings are data); the seeded context is the drink shop **Slow Express**.
 
 ## Setup
 ```bash

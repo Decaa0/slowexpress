@@ -7,7 +7,7 @@
 | F-03 | Browse table menu (drinks, categories, pictures, toppings) | FR-04, BR-04, BR-05 | F-01, F-02 | 1 |
 | F-04 | Place order with toppings, notes and call name (drag-a-topping-onto-the-cup customizer in the UI) | FR-05, FR-19, BR-01..BR-06, BR-14..BR-17, BR-10, BR-11, NFR-03 | F-02, F-03 | 1 |
 | F-05 | My orders and detail | FR-06, BR-07 | F-04 | 1 |
-| F-06 | Incoming orders and accept | FR-07, FR-08, BR-08, BR-09, BR-10 | F-04 | 1 |
+| F-06 | Incoming orders, accept and reject (reject added by Lab 7 CR-01) | FR-07, FR-08, FR-21, BR-08, BR-09, BR-10, BR-18 | F-04 | 1 |
 | F-07 | Kitchen workflow (preparing, served) | FR-09 | F-06 | 2 |
 | F-08 | Simulated payment | FR-10 | F-06 | 2 |
 | F-09 | Cancel own order | FR-11 | F-04 | 2 |

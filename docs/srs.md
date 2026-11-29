@@ -27,7 +27,7 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | FR-06 | A guest (this session) or member (all own orders) lists their own orders and opens one order's detail | 1 |
 | FR-07 | An operator lists the orders of their own shop | 1 |
 | FR-08 | An operator accepts a PLACED order of their own shop | 1 |
-| FR-20 | An operator rejects a PLACED order of their own shop with a reason; the customer sees the rejection and reason (added v1.2, Lab 7 CR-01) | 1 (maintenance) |
+| FR-21 | An operator rejects a PLACED order of their own shop with a reason; the customer sees the rejection and reason (added v1.2, Lab 7 CR-01) | 1 (maintenance) |
 | FR-09 | An operator moves an accepted order to PREPARING then SERVED | 2 |
 | FR-10 | Simulated payment: operator marks an order PAID (or the member/guest "pays" in-app) | 2 |
 | FR-11 | A guest or member cancels their own order while it is still PLACED | 2 |
