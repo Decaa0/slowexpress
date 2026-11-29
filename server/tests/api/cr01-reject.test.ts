@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, beforeEach } from "vitest";
-import { api, auth, drink, guest, login, prisma, resetDb } from "../helpers";
+import { api, auth, drink, guest, login, prisma, resetDb, tableCode } from "../helpers";
 
 // Lab 7 CR-01: operator can reject a PLACED order with a reason (contract v1.2, AC-31..AC-35).
 beforeAll(resetDb);
@@ -75,5 +75,40 @@ describe("CR-01 reject order (F-06 v1.2)", () => {
     const list = await api().get("/api/orders").set(auth(g));
     expect(list.body.find((o: { id: string }) => o.id === id)).toMatchObject({ status: "REJECTED", rejectionReason: "Milk ran out" });
     expect((await api().get(`/api/orders/${id}`).set(auth(await guest()))).status).toBe(404);
+  });
+});
+
+describe("CR-01 v1.2.1 reject corrects member points (AC-36)", () => {
+  const memberOrder = async (token: string, name: string, redeemPoints: boolean) =>
+    (await api().post("/api/orders").set(auth(token)).send({ tableCode: await tableCode("SE-1"), redeemPoints, items: [{ menuItemId: await drink(name), quantity: 1, toppingIds: [] }] })).body;
+  const points = async () => (await prisma.user.findFirstOrThrow({ where: { email: "alice@demo.test" } })).points;
+
+  it("TEST-39 / AC-36: spent points come back, earned points are removed, rejected orders leave the history", async () => {
+    const alice = await login("alice@demo.test"); const op = await login("slow@demo.test");
+    await prisma.user.update({ where: { email: "alice@demo.test" }, data: { points: 350 } });
+    const a = await memberOrder(alice, "Thai Milk Tea", true);   // spends 350, earns 1 -> 1
+    const b = await memberOrder(alice, "Iced Mocha", false);     // earns 6 -> 7
+    expect(a.pointsRedeemed).toBe(350); expect(await points()).toBe(1 + b.pointsEarned);
+    expect((await reject(a.id, op, { reason: "Tea ran out" })).status).toBe(200);
+    expect(await points()).toBe(350 + b.pointsEarned);
+    expect((await reject(b.id, op, { reason: "Closing now" })).status).toBe(200);
+    expect(await points()).toBe(350);
+    const hist = (await api().get("/api/auth/rewards").set(auth(alice))).body.history as { id: string }[];
+    expect(hist.map((h) => h.id)).not.toContain(a.id);
+    expect(hist.map((h) => h.id)).not.toContain(b.id);
+  });
+
+  it("TEST-39 / AC-36: balance never goes below 0, and a guest reject changes no member points", async () => {
+    const alice = await login("alice@demo.test"); const op = await login("slow@demo.test");
+    await prisma.user.update({ where: { email: "alice@demo.test" }, data: { points: 0 } });
+    const b = await memberOrder(alice, "Iced Mocha", false);
+    expect(b.pointsEarned).toBeGreaterThan(0);
+    await prisma.user.update({ where: { email: "alice@demo.test" }, data: { points: 0 } }); // earned points already spent elsewhere
+    expect((await reject(b.id, op, { reason: "Closing now" })).status).toBe(200);
+    expect(await points()).toBe(0);
+    await prisma.user.update({ where: { email: "alice@demo.test" }, data: { points: 40 } });
+    const gid = await place(await guest());
+    expect((await reject(gid, op, { reason: "Closing now" })).status).toBe(200);
+    expect(await points()).toBe(40);
   });
 });
