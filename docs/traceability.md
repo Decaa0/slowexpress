@@ -40,7 +40,7 @@
 | BR-16 | F-04 | 1 | AC-17 / TEST-17 |
 | BR-17 | F-04 | 1 | AC-20 / TEST-20 |
 | FR-21 | F-06 | 1 (Lab 7 CR-01) | AC-31, AC-35 / TEST-33, TEST-37, TEST-38 |
-| BR-18 | F-06 | 1 (Lab 7 CR-01) | AC-31..AC-34 / TEST-33..TEST-36 |
+| BR-18 | F-06, F-07 (points) | 1 (Lab 7 CR-01) | AC-31..AC-34, AC-36 / TEST-33..TEST-36, TEST-39 |
 | NFR-01 | F-01 | 1 | AC-03, AC-19 / TEST-03, TEST-19 |
 | NFR-02 | F-01 | 1 | AC-05 / TEST-05 |
 | NFR-03 | F-04 | 1 | AC-10, AC-18 / TEST-10, TEST-18 |

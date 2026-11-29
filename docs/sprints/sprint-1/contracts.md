@@ -1,4 +1,4 @@
-# Sprint 1 Engineering Contracts — ScanDine / Slow Express (v1.2; v1.0 was written before implementation; v1.2 = Lab 7 change CR-01)
+# Sprint 1 Engineering Contracts — ScanDine / Slow Express (v1.2.2; v1.0 was written before implementation; v1.2-v1.2.2 = Lab 7 change CR-01)
 
 Product: QR table ordering for shops; first context is the drink shop **Slow Express**. Roles: Guest (table-bound session), Member and Operator (email + password). All rules are enforced by the backend; the UI only mirrors them.
 

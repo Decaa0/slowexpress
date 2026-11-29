@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Change ID | CR-01 (GitHub Issue linked when filed) |
+| Change ID | CR-01, GitHub Issue #41 (feature PR #42, release PR #43) |
 | Type | Change to behaviour already implemented and accepted in Sprint 1 (not a bug fix) |
 | Accepted Sprint 1 baseline | tag `v1.0-sprint1` (28e62b9); UAT-accepted release `main` @ bb54536 (Lab 6, Accepted by UAT Team, 27-28 Nov 2026) |
 | Pre-change implementation | `main` @ bb54536 — `server/src/routes/orders.ts` (`POST /:id/accept` only), `server/prisma/schema.prisma` (Order has no rejection fields), `client/src/App.tsx` (operator list has only Accept) |
