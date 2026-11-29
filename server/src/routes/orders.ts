@@ -59,9 +59,16 @@ ordersRouter.post("/:id/reject", requireOperator, async (req, res, next) => {
     if (!o) throw notFound();
     const v = validateRejectBody(req.body);
     if (!v.ok) throw new ApiError(400, "VALIDATION_ERROR", v.error);
-    // conditional update: only PLACED can move, so a concurrent accept/reject cannot both win (BR-09)
-    const r = await prisma.order.updateMany({ where: { id: o.id, status: "PLACED" }, data: { status: "REJECTED", rejectedAt: new Date(), rejectedById: p.id, rejectionReason: v.reason } });
-    if (r.count === 0) throw new ApiError(409, "INVALID_TRANSITION", `Order is ${o.status}, only PLACED orders can be rejected`);
+    await prisma.$transaction(async (tx) => {
+      // conditional update: only PLACED can move, so a concurrent accept/reject cannot both win (BR-09)
+      const r = await tx.order.updateMany({ where: { id: o.id, status: "PLACED" }, data: { status: "REJECTED", rejectedAt: new Date(), rejectedById: p.id, rejectionReason: v.reason } });
+      if (r.count === 0) throw new ApiError(409, "INVALID_TRANSITION", `Order is ${o.status}, only PLACED orders can be rejected`);
+      // AC-36 (v1.2.1): give back points spent on this order and take back points earned from it, never below 0
+      if (o.memberId && (o.pointsRedeemed || o.pointsEarned)) {
+        const m = await tx.user.findUniqueOrThrow({ where: { id: o.memberId }, select: { points: true } });
+        await tx.user.update({ where: { id: o.memberId }, data: { points: Math.max(0, m.points + o.pointsRedeemed - o.pointsEarned) } });
+      }
+    });
     res.json(present(await prisma.order.findFirstOrThrow({ where: { id: o.id }, include: orderInclude })));
   } catch (e) { next(e); }
 });

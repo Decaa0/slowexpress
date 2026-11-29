@@ -1,0 +1,19 @@
+Lab 7 CR-01 v1.2.1 GREEN + full regression, 2026-11-29 13:50 +0700
+== cd server && npx tsc --noEmit && npx vitest run
+tsc OK
+ ✓ tests/api/sprint1.test.ts (30 tests) 3831ms
+ ✓ tests/api/cr01-reject.test.ts (7 tests) 1641ms
+ ✓ tests/unit/qrSheet.test.ts (4 tests) 1ms
+ ✓ tests/api/static.test.ts (2 tests) 67ms
+ ✓ tests/unit/orderRules.test.ts (2 tests) 1ms
+ ✓ tests/api/shopName.test.ts (3 tests) 400ms
+ ✓ tests/api/demoTables.test.ts (3 tests) 219ms
+ ✓ tests/api/ready.test.ts (3 tests) 31ms
+ ✓ tests/unit/rewards.test.ts (3 tests) 1ms
+ Test Files  9 passed (9)
+      Tests  57 passed (57)
+== cd client && npx tsc --noEmit && npx vitest run && npm run build
+tsc OK
+ Test Files  10 passed (10)
+      Tests  29 passed (29)
+✓ built in 273ms
