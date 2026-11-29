@@ -5,7 +5,19 @@ export function lineTotal(l: LineInput): number {
   return (l.drinkPriceCents + l.toppingPricesCents.reduce((s, p) => s + p, 0)) * l.quantity;
 }
 
-export const LIMITS = { maxLines: 10, maxQty: 10, maxToppings: 3, maxNote: 100, maxCallName: 20 } as const;
+export const LIMITS = { maxLines: 10, maxQty: 10, maxToppings: 3, maxNote: 100, maxCallName: 20, minReason: 3, maxReason: 100 } as const;
+
+/** BR-18 (Lab 7 CR-01): a rejection needs exactly one key, `reason`, a string of 3..100 characters after trimming. */
+export function validateRejectBody(b: unknown): { ok: true; reason: string } | { ok: false; error: string } {
+  if (!b || typeof b !== "object" || Array.isArray(b)) return { ok: false, error: "Body must be an object" };
+  const keys = Object.keys(b);
+  if (keys.some((k) => k !== "reason")) return { ok: false, error: "Only reason is allowed" };
+  const r = (b as { reason?: unknown }).reason;
+  if (typeof r !== "string") return { ok: false, error: "reason is required" };
+  const reason = r.trim();
+  if (reason.length < LIMITS.minReason || reason.length > LIMITS.maxReason) return { ok: false, error: `reason must be ${LIMITS.minReason}..${LIMITS.maxReason} characters` };
+  return { ok: true, reason };
+}
 
 export type ParsedLine = { menuItemId: string; quantity: number; toppingIds: string[]; note: string | null };
 export type ParsedOrder = { callName: string | null; tableCode: string | null; redeemPoints: boolean; items: ParsedLine[] };

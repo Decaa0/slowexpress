@@ -43,6 +43,7 @@ model User {
   sessions     Session[]
   orders       Order[]   @relation("Member")
   accepted     Order[]   @relation("AcceptedBy")
+  rejectedOrders Order[] @relation("RejectedBy")
 }
 
 model Session {
@@ -107,6 +108,10 @@ model Order {
   acceptedAt     DateTime?
   acceptedById   String?
   acceptedBy     User?         @relation("AcceptedBy", fields: [acceptedById], references: [id])
+  rejectedAt      DateTime?
+  rejectedById    String?
+  rejectedBy      User?         @relation("RejectedBy", fields: [rejectedById], references: [id])
+  rejectionReason String?       @db.VarChar(100)
   items          OrderItem[]
 }
 

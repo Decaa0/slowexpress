@@ -22,13 +22,15 @@ function Login({ staff, onDone }: { staff: boolean; onDone: (u: User) => void })
     <button className="btn" type="submit">Sign in</button><Err msg={err} /></form>);
 }
 
-function OrderCard({ o, onAccept, onOpen }: { o: Order; onAccept?: () => void; onOpen?: () => void }) {
+function OrderCard({ o, onAccept, onReject, onOpen }: { o: Order; onAccept?: () => void; onReject?: () => void; onOpen?: () => void }) {
   return (<div className="card" data-testid={`order-${o.id}`}>
     <b>{o.callName ? `“${o.callName}” · ` : ""}Table {o.table.label}</b> · {o.shop.name} · <b data-testid="status">{o.status}</b> · {baht(o.totalCents)}{" "}
     {o.discountCents ? <small className="order-reward">Saved {baht(o.discountCents)} · used {o.pointsRedeemed} points{ o.pointsEarned ? ` · earned ${o.pointsEarned}` : ""}</small> : o.pointsEarned ? <small className="order-reward">Earned {o.pointsEarned} points</small> : null}
     {onOpen && <a href="#" onClick={(e) => { e.preventDefault(); onOpen(); }}>details</a>}
     <ul style={{ margin: "6px 0" }}>{o.items.map((l) => (<li key={l.menuItemId}>{l.quantity}× {l.itemName}{l.toppings.length ? ` + ${l.toppings.map((t) => t.toppingName).join(", ")}` : ""}{l.note ? ` (${l.note})` : ""} — {baht(l.lineTotalCents)}</li>))}</ul>
-    {onAccept && o.status === "PLACED" && <button className="btn" onClick={onAccept}>Accept</button>}</div>);
+    {o.status === "REJECTED" && <p className="err" data-testid="rejection">Rejected by the shop: {o.rejectionReason}</p>}
+    {onAccept && o.status === "PLACED" && <button className="btn" onClick={onAccept}>Accept</button>}{" "}
+    {onReject && o.status === "PLACED" && <button onClick={onReject}>Reject</button>}</div>);
 }
 
 export function Orders({ staff, onOpen }: { staff: boolean; onOpen: (id: string) => void }) {
@@ -40,11 +42,17 @@ export function Orders({ staff, onOpen }: { staff: boolean; onOpen: (id: string)
     const timer = setInterval(load, STAFF_REFRESH_MS); // issue #1: new orders appear without a reload
     return () => clearInterval(timer);
   }, [staff]);
+  // Lab 7 CR-01: reject needs a 3..100 character reason (checked again by the server, BR-18)
+  async function reject(id: string) {
+    const reason = window.prompt("Reason for rejecting this order (3-100 characters)");
+    if (reason === null) return;
+    setErr(""); try { await api(`/orders/${id}/reject`, { method: "POST", body: { reason } }); await load(); } catch (x) { setErr((x as Error).message); }
+  }
   async function accept(id: string) { setErr(""); try { await api(`/orders/${id}/accept`, { method: "POST" }); await load(); } catch (x) { setErr((x as Error).message); } }
   if (!orders) return <><Err msg={err} /><p>Loading orders…</p></>;
   return (<div><h2>{staff ? "Incoming orders" : "My orders"} {staff && <button onClick={() => load()}>Refresh</button>}</h2><Err msg={err} />
     {orders.length === 0 && <p>No orders yet.</p>}
-    {orders.map((o) => <OrderCard key={o.id} o={o} onOpen={staff ? undefined : () => onOpen(o.id)} onAccept={staff ? () => accept(o.id) : undefined} />)}</div>);
+    {orders.map((o) => <OrderCard key={o.id} o={o} onOpen={staff ? undefined : () => onOpen(o.id)} onAccept={staff ? () => accept(o.id) : undefined} onReject={staff ? () => reject(o.id) : undefined} />)}</div>);
 }
 
 export function OrderDetail({ id, onBack }: { id: string; onBack: () => void }) {

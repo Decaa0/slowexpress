@@ -1,0 +1,24 @@
+Lab 7 CR-01 GREEN — implementation (working tree on top of 3bed9f4), 2026-11-29 13:31 +0700
+Command: cd server && npx vitest run tests/api/cr01-reject.test.ts
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ✓ tests/api/cr01-reject.test.ts (5 tests) 1075ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  13:31:11
+   Duration  1.73s (transform 47ms, setup 0ms, collect 114ms, tests 1.08s, environment 0ms, prepare 21ms)
+
+
+Command: cd client && npx vitest run src/Reject.test.tsx
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/client
+
+ ✓ src/Reject.test.tsx (3 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  13:31:13
+   Duration  389ms (transform 44ms, setup 0ms, collect 87ms, tests 21ms, environment 132ms, prepare 27ms)
+

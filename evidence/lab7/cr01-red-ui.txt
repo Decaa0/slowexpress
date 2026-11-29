@@ -1,0 +1,343 @@
+Lab 7 CR-01 RED (UI) — client test TEST-38 on pre-change App.tsx (bb54536 code)
+Command: cd client && npx vitest run src/Reject.test.tsx   (2026-11-29 13:30 +0700)
+
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/client
+
+ ❯ src/Reject.test.tsx (3 tests | 3 failed) 23ms
+   × CR-01 reject UI (TEST-38) > operator presses Reject, gives a reason, and the reject API is called with it 17ms
+     → Unable to find an element with the text: Reject. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <h2>
+        Incoming orders
+         
+        <button>
+          Refresh
+        </button>
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿55
+         
+        <ul
+          style="margin: 6px 0px;"
+        />
+        <button
+          class="btn"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+   × CR-01 reject UI (TEST-38) > cancelling the reason prompt sends nothing 3ms
+     → Unable to find an element with the text: Reject. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <h2>
+        Incoming orders
+         
+        <button>
+          Refresh
+        </button>
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿55
+         
+        <ul
+          style="margin: 6px 0px;"
+        />
+        <button
+          class="btn"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+   × CR-01 reject UI (TEST-38) > customer order detail shows Rejected and the reason 3ms
+     → Unable to find an element by: [data-testid="rejection"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <button>
+        ← Back
+      </button>
+      <h2>
+        Order
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          REJECTED
+        </b>
+         · 
+        ฿55
+         
+        <ul
+          style="margin: 6px 0px;"
+        />
+      </div>
+      <p
+        data-testid="server-total"
+      >
+        <b>
+          Total (computed by server): 
+          ฿55
+        </b>
+         · Payment: 
+        PENDING
+      </p>
+    </div>
+  </div>
+</body>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/Reject.test.tsx > CR-01 reject UI (TEST-38) > operator presses Reject, gives a reason, and the reject API is called with it
+TestingLibraryElementError: Unable to find an element with the text: Reject. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <h2>
+        Incoming orders
+         
+        <button>
+          Refresh
+        </button>
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿55
+         
+        <ul
+          style="margin: 6px 0px;"
+        />
+        <button
+          class="btn"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Reject.test.tsx:19:52
+     17|     render(<Orders staff onOpen={() => {}} />);
+     18|     await act(async () => {});
+     19|     await act(async () => { fireEvent.click(screen.getByText("Reject")…
+       |                                                    ^
+     20|     const post = calls.find((c) => c.init?.method === "POST");
+     21|     expect(post?.url).toContain("/orders/o1/reject");
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ act node_modules/react/cjs/react.development.js:2512:16
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/Reject.test.tsx:19:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/Reject.test.tsx > CR-01 reject UI (TEST-38) > cancelling the reason prompt sends nothing
+TestingLibraryElementError: Unable to find an element with the text: Reject. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <h2>
+        Incoming orders
+         
+        <button>
+          Refresh
+        </button>
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿55
+         
+        <ul
+          style="margin: 6px 0px;"
+        />
+        <button
+          class="btn"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Reject.test.tsx:30:52
+     28|     render(<Orders staff onOpen={() => {}} />);
+     29|     await act(async () => {});
+     30|     await act(async () => { fireEvent.click(screen.getByText("Reject")…
+       |                                                    ^
+     31|     expect(calls.some((c) => c.method === "POST")).toBe(false);
+     32|   });
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ act node_modules/react/cjs/react.development.js:2512:16
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/Reject.test.tsx:30:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/Reject.test.tsx > CR-01 reject UI (TEST-38) > customer order detail shows Rejected and the reason
+TestingLibraryElementError: Unable to find an element by: [data-testid="rejection"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <button>
+        ← Back
+      </button>
+      <h2>
+        Order
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          REJECTED
+        </b>
+         · 
+        ฿55
+         
+        <ul
+          style="margin: 6px 0px;"
+        />
+      </div>
+      <p
+        data-testid="server-total"
+      >
+        <b>
+          Total (computed by server): 
+          ฿55
+        </b>
+         · Payment: 
+        PENDING
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Reject.test.tsx:37:19
+     35|     render(<OrderDetail id="o1" onBack={() => {}} />);
+     36|     await act(async () => {});
+     37|     expect(screen.getByTestId("rejection").textContent).toContain("Mil…
+       |                   ^
+     38|   });
+     39| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  13:30:20
+   Duration  508ms (transform 47ms, setup 0ms, collect 94ms, tests 23ms, environment 142ms, prepare 30ms)
+
