@@ -52,7 +52,7 @@ Excluded: real payment, delivery, self-registration, password recovery, email/SM
 | BR-07 | A guest can read only orders of their own guest session, a member only their own orders; anyone else's order behaves as not found (404) |
 | BR-08 | An operator can see and act only on orders of their own shop (other shop = 404) |
 | BR-09 | Only a PLACED order can be accepted or rejected; any other status gives 409 INVALID_TRANSITION. ACCEPTED and REJECTED are final (v1.2: REJECTED added by CR-01) |
-| BR-18 | A rejection needs a reason of 3..100 characters after trimming; it is stored with rejectedAt and rejectedById (v1.2, CR-01) |
+| BR-18 | A rejection needs a reason of 3..100 characters after trimming; it is stored with rejectedAt and rejectedById (v1.2, CR-01). Rejecting a member's order returns the points spent on it and removes the points earned from it (never below 0) (v1.2.1) |
 | BR-10 | Only guests/members can place orders; only operators can accept (wrong role = 403) |
 | BR-14 | A line has at most 3 distinct toppings; each topping must be available and belong to the same shop as the drink |
 | BR-15 | Line total = (drink price + sum of topping prices) × quantity, computed on the server; topping name and price are copied into the line when placed |

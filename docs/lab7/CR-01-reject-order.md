@@ -55,7 +55,7 @@ AC-31..AC-35 in `docs/sprints/sprint-1/contracts.md`.
 | Roles/ownership | Same `requireOperator` + own-shop lookup as accept (404 other shop, 403 customer) | reuses BR-08/BR-10 |
 | UI | `client/src/App.tsx` operator list (Reject + reason), order detail (Rejected + reason), `client/src/api.ts` | |
 | Concurrency | conditional `updateMany where status=PLACED`, same as accept | |
-| Payments/rewards | N/A — payment is PENDING only in Sprint 1; points earned at order time are not changed by this CR (recorded as tech debt) | |
+| Payments/rewards | Payment: N/A (PENDING only in Sprint 1). **Points: affected** — reject returns pointsRedeemed and removes pointsEarned in the same transaction, balance never below 0; rejected orders are left out of the rewards history (AC-36, TEST-39, added v1.2.1 after the pre-release check) | `server/src/routes/orders.ts`, `server/src/routes/auth.ts` |
 
 ## Behaviour that must not change (regression)
 Order placement and totals (AC-10..AC-20), customer isolation (AC-21..AC-23), operator isolation and accept (AC-24..AC-28), UI journey (AC-29). Protected by the full server suite (`cd server && npx vitest run`) and client suite (`cd client && npx vitest run`), unchanged.

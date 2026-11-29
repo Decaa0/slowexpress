@@ -61,6 +61,7 @@ _Old (v1.1) rule: PLACED → ACCEPTED was the only transition; an operator could
 | AC-33 | Rejecting an order that is not PLACED (ACCEPTED or already REJECTED) returns 409 INVALID_TRANSITION; accepting a REJECTED order returns 409 INVALID_TRANSITION; nothing changes | BR-09, BR-18 | F-06 |
 | AC-34 | A guest or member calling reject returns 403 FORBIDDEN; an operator of another shop gets 404 NOT_FOUND; the order is unchanged | BR-08, BR-10 | F-06 |
 | AC-35 | The customer who placed a REJECTED order sees status REJECTED and the reason on GET /api/orders/:id and in the order list; other customers still get 404 | FR-06, FR-20, BR-07 | F-05, F-06 |
+| AC-36 | When a member's order is rejected, the member's points are corrected in the same transaction: points spent on it are returned and points earned from it are taken back (new balance = max(0, balance + pointsRedeemed − pointsEarned)); the rejected order no longer appears in the rewards history; guest orders change no points | BR-18, F-07 | F-06, F-07 |
 | AC-30 | UI customizer: dragging a topping onto the cup adds it and updates the cup picture and estimated price; a 4th topping is refused with a message; tapping an added topping removes it | FR-04, BR-14 | F-03, F-04 |
 
 ## 3. Software Test Specification (STS)
@@ -102,6 +103,7 @@ _Old (v1.1) rule: PLACED → ACCEPTED was the only transition; an operator could
 | TEST-36 | AC-34 | API | Guest token, member token, operator cafe (other shop) on a PLACED Slow Express order | POST reject | 403, 403, 404; still PLACED |
 | TEST-37 | AC-35 | API | Guest places order, operator rejects it; second guest session | owner GET /:id and GET /; other guest GET /:id | owner sees REJECTED + reason; other guest 404 |
 | TEST-38 | AC-31, AC-35 | UI component | Operator list with a PLACED order; customer order detail with a REJECTED order | click Reject, enter reason, confirm | reject API called with the reason; customer detail shows Rejected and the reason |
+| TEST-39 | AC-36 | API/DB | Member alice with 350 points places an order redeeming points, a second order without redeeming; operator rejects both | GET /api/auth/rewards before/after | balance after = balance before order + 0 (redeemed returned, earned removed); rejected orders absent from history; guest reject leaves alice unchanged |
 | TEST-U01 | AC-11 | Unit | pure function inputs | call function | lineTotal(drink 5500, toppings [1500,1000], qty 2) = 16000 |
 | TEST-U02 | AC-13, AC-14, AC-17 | Unit | pure function inputs | call function | validateOrderBody accepts boundary values (qty 1/10, 10 lines, 3 toppings, 100-char note) and rejects just-outside values |
 
@@ -119,5 +121,6 @@ Shops: **Slow Express** and **Demo Cafe**. Tables: SE-1..SE-3 and DC-1..DC-2 wit
 | Version | Change | Reason |
 |---|---|---|
 | v1.0 | Initial Sprint 1 contracts F-01..F-06, AC-01..AC-30, STS | Written before any implementation (docs-first commit) |
+| v1.2.1 | CR-01 follow-up found in pre-release check: reject also corrects member points (AC-36, TEST-39). Written before the code change | A rejected order must not keep earned points or lose spent points |
 | v1.2 | **Lab 7 change CR-01 (Issue: see docs/lab7/CR-01-reject-order.md):** new transition PLACED → REJECTED with a required reason (FR-20, BR-18, AC-31..AC-35, TEST-33..TEST-38); BR-09 reworded; F-06 revised. AC-25..AC-28 unchanged and still required. Written and reviewed before the implementation commit | Requirement change: shops need to refuse orders they cannot make (item ran out after ordering, shop closing) instead of leaving them PLACED forever |
 | v1.1 | AC-29 is now verified by an automated Playwright test (TEST-29, `client/e2e/journey.spec.ts`) instead of only manual screenshots, which stay in `evidence/shots/` as supporting evidence. Added TEST-31 (invalid QR screen, issue 1.3) and TEST-32 (printable QR sheet, issue 1.4); issues 1.1 and 1.2 added UI refresh component tests. Test counts are recorded in `release.md` | Contract matched to what was actually built and tested in Sprint 1 |
