@@ -50,7 +50,7 @@ ordersRouter.post("/:id/accept", requireOperator, async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-/** Lab 7 CR-01 (FR-20, BR-09, BR-18): an operator rejects a PLACED order of their own shop with a reason. */
+/** Lab 7 CR-01 (FR-21, BR-09, BR-18): an operator rejects a PLACED order of their own shop with a reason. */
 ordersRouter.post("/:id/reject", requireOperator, async (req, res, next) => {
   try {
     const p = req.principal!;

@@ -14,7 +14,7 @@
 - The only status transition is PLACED → ACCEPTED. An operator **cannot refuse** an order; an order the shop cannot make stays PLACED forever and the customer is never told.
 
 ## New rule
-- FR-20 (new): an operator rejects a PLACED order of their own shop with a reason; the customer sees REJECTED and the reason.
+- FR-21 (new): an operator rejects a PLACED order of their own shop with a reason; the customer sees REJECTED and the reason.
 - BR-09 (revised): only a PLACED order can be accepted **or rejected**; ACCEPTED and REJECTED are final.
 - BR-18 (new): reason is required, a string of 3..100 characters after trimming; rejectedAt, rejectedById, rejectionReason are stored.
 
@@ -43,7 +43,7 @@ AC-31..AC-35 in `docs/sprints/sprint-1/contracts.md`.
 ## Impact table
 | Item | Affected | Detail / reason if N/A |
 |---|---|---|
-| Requirements | FR-08 (unchanged), **FR-20 new**, **BR-09 revised**, **BR-18 new** | `docs/srs.md` |
+| Requirements | FR-08 (unchanged), **FR-21 new**, **BR-09 revised**, **BR-18 new** | `docs/srs.md` |
 | Feature | F-06 (revised), F-05 (customer view shows reason) | `contracts.md` §1 |
 | System SDS | Order entity: status adds REJECTED; rejectedAt, rejectedById, rejectionReason | `docs/system-sds.md` |
 | Acceptance criteria | **AC-31..AC-35 new**; AC-25..AC-28 unchanged and must still pass | `contracts.md` §2 |
