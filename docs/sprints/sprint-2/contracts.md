@@ -1,6 +1,6 @@
 # Sprint 2 Engineering Contracts — Slow Express (v1.0, written before Sprint 2 implementation, 29 Nov 2026)
 
-Scope (plan.md, Sprint 2 "core expansion"): F-07 kitchen workflow, F-08 simulated payment, F-09 cancel own order, F-10 menu management, F-14 mobile/performance, F-16 member points (baseline revision), F-17 member promotion, F-18 ready board. Sprint 1 contracts (v1.2.2) stay in force; nothing here weakens them. All rules are enforced by the backend; the UI only mirrors them. Errors keep the shape `{error:{code,message}}` (NFR-04).
+Scope (Deliverable 1 Part D, Sprint 2 "core expansion"): F-07 kitchen workflow, F-08 simulated payment, F-09 cancel own order, F-10 menu management, F-14 mobile/performance, F-16 member points (baseline revision), F-17 member promotion, F-18 ready board, plus the approved addition F-19 sweetness level. Work goes through one Issue and one reviewed PR per group into `sprint-2-staging`, then a release PR to `main` tagged `v2.0-sprint2`. Sprint 1 contracts (v1.2.2) stay in force; nothing here weakens them. All rules are enforced by the backend; the UI only mirrors them. Errors keep the shape `{error:{code,message}}` (NFR-04).
 
 ## 0. Order life cycle after Sprint 2
 ```
@@ -25,8 +25,8 @@ API: `POST /api/orders/:id/pay` — operator only, own shop. Allowed when status
 ### F-09 Cancel own order (FR-11, BR-22)
 API: `POST /api/orders/:id/cancel` — only the customer who placed it (same guest session or same member); other customers 404; operators 403. Allowed only while PLACED → CANCELLED (cancelledAt). Otherwise 409 `INVALID_TRANSITION`. Points are corrected in the same transaction exactly like a reject (BR-18): spent points returned, earned points removed, never below 0. UI: "Cancel order" button on the customer's PLACED order with a confirm step.
 
-### F-10 Menu management (FR-12, BR-23)
-API (operator only, own shop; customers 403; other shop's item 404):
+### F-10 Menu management (FR-12, BR-23) — drinks and toppings
+API (operator only, own shop; customers 403; other shop's item 404). The same rules apply to toppings through `POST /api/menu/toppings` and `PATCH /api/menu/toppings/:id` (name 2..30, priceCents 0..10000, available):
 - `GET /api/menu/manage` → all own items including unavailable ones.
 - `POST /api/menu/items {name, category, priceCents, imageKey?}` → 201. name 2..40 chars, category 2..30, priceCents integer 100..100000 (1..1,000 THB). Unknown keys → 400. A name already used in the same shop → 409 `DUPLICATE_NAME`.
 - `PATCH /api/menu/items/:id {name?, category?, priceCents?, available?}` → 200; same validation.
@@ -37,8 +37,11 @@ API: `PUT /api/shop/promotion {memberDiscountPercent}` — operator only, own sh
 Rule at order time (server only): for a **member** order, promotionCents = floor(subtotal × percent / 100); points redemption (Sprint 1 rewards) then applies to the remaining amount; total = subtotal − promotionCents − points discount; points earned are computed on the final total. Guests never get the promotion. The percent is copied into the order (promotionCents), so later promotion changes do not change stored orders.
 Data: Shop.memberDiscountPercent (default 0), Order.promotionCents (default 0) (migration).
 
-### F-16 Member points (FR-17, BR-13) — baseline revision
-Implemented in Lab 5 release B (before Sprint 2): points are earned when the order is **placed** (1 point per 10 THB of the final total) and can be redeemed (1 point = 0.10 THB). FR-17 said "when served". Approved revision (team, 29 Nov 2026): keep earning at placement because the Lab 7 change already reverses points on reject, and F-09 reverses them on cancel, so a member never keeps points for an order that is not made. Contract kept as implemented; tests: rewards F-07 suite (Sprint 1) + TEST-39 + TEST-46.
+### F-16 Member points (FR-17, BR-13) — approved plan revision
+Deliverable 1 planned "1 point per 10 THB when an order is served". The feature was built earlier, in Lab 5 release B, with points earned when the order is **placed** (1 point per 10 THB of the final total; redeem 1 point = 0.10 THB). Approved revision (team, 29 Nov 2026): keep earning at placement, because the Lab 7 change reverses points on reject and F-09 reverses them on cancel, so a member never keeps points for an order that is not made. Behaviour kept as implemented; verified by the Sprint 1 rewards suite, TEST-39 and TEST-46.
+
+### F-19 Sweetness level (FR-22, BR-28) — approved scope addition
+Every drink line carries `sweetness` ∈ {0, 25, 50, 75, 100} (percent, default 100 when omitted). Any other value or type → 400 `VALIDATION_ERROR` and nothing is stored. The value is stored on the order line, returned in order responses, and shown to staff ("75% sweet"). Price is not affected. UI: in the drink customizer a slider (a line with a draggable knob) snaps to the 5 values; keyboard arrows and tapping a point also work; the cup picture shows the level; the cart, order detail and staff card show it. Data: OrderItem.sweetness Int default 100 (migration).
 
 ### F-14 Mobile and performance (NFR-05, NFR-06)
 NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the seeded database (median of 5 calls, measured by an automated timing test). NFR-06: customer menu, cart and order pages have no horizontal scroll at 360 px width (CSS rule + manual screenshot at 360 px).
@@ -53,11 +56,14 @@ NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the
 | AC-44 | Operator marks an ACCEPTED/PREPARING/SERVED own order PAID: 200, paidAt set; PLACED/REJECTED/CANCELLED → 409; second pay → 409 ALREADY_PAID; customer 403; other shop 404 | FR-10, BR-21 | F-08 |
 | AC-45 | The owner (guest session or member) cancels a PLACED order: 200 CANCELLED, cancelledAt set; non-PLACED → 409; other customer → 404; operator → 403 | FR-11, BR-22 | F-09 |
 | AC-46 | Cancelling a member order returns spent points and removes earned points in one transaction (never below 0); cancelled orders leave the rewards history | BR-22, BR-13 | F-09, F-16 |
-| AC-47 | Operator lists all own items incl. unavailable; creates an item (201) at price boundaries 100 and 100000; 99, 100001, 1.5, name 1 or 41 chars, extra key → 400; duplicate name in shop → 409 | FR-12, BR-23 | F-10 |
+| AC-47 | Operator lists all own items and toppings incl. unavailable; creates an item (and a topping) (201) at price boundaries 100 and 100000; 99, 100001, 1.5, name 1 or 41 chars, extra key → 400; duplicate name in shop → 409 | FR-12, BR-23 | F-10 |
 | AC-48 | Operator edits price/availability of own item; unavailable item disappears from the customer menu; an order placed before a price change keeps its old price; other shop's item 404; customer 403 | FR-12, BR-06, BR-23 | F-10 |
 | AC-49 | Operator sets memberDiscountPercent 0..50 (51, -1, 1.5 → 400; customer 403); a member order gets promotionCents = floor(subtotal × p / 100) and total = subtotal − promo − points; a guest order at the same shop gets no promotion; changing the percent later leaves old orders unchanged | FR-18, BR-13, BR-24 | F-17 |
 | AC-50 | Menu and order list respond in under 500 ms (median of 5) on seeded data | NFR-05 | F-14 |
 | AC-51 | At 360 px wide the customer menu, cart and order pages have no horizontal scroll | NFR-06 | F-14 |
+| AC-53 | A line with sweetness 0, 25, 50, 75 and 100 is accepted and stored; omitted → 100; 10, 101, -25, "50" → 400 and no order stored; price unchanged by sweetness | FR-22, BR-28 | F-19 |
+| AC-54 | Staff order list and customer order detail show each line's sweetness | FR-22 | F-19 |
+| AC-55 | UI: dragging or keying the slider snaps to 0/25/50/75/100, updates the cup picture, and the added cart line carries the value | FR-22 | F-19 |
 | AC-52 | UI: operator card shows Start preparing / Served / Mark paid at the right states; customer can cancel a PLACED order; ready board page lists call names | FR-09..FR-11, FR-20 | F-07..F-09, F-18 |
 
 ## 3. Software Test Specification (STS)
@@ -76,6 +82,9 @@ NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the
 | TEST-U03 | AC-49 | Unit | applyPromotion pure function boundaries (0 %, 50 %, odd satang) | floor rounding exact |
 | TEST-50 | AC-50 | API timing | seeded db, 5 calls each | median < 500 ms |
 | TEST-51 | AC-51 | Manual | browser at 360 px | screenshot, no horizontal scroll |
+| TEST-53 | AC-53 | API/DB | orders with each sweetness value and invalid ones | 201 stored / 400 nothing stored; same total |
+| TEST-54 | AC-54 | API | operator GET /api/orders, guest GET /:id | sweetness present per line |
+| TEST-55 | AC-55 | UI component | Customizer: keyboard/drag on slider | value snaps; cup class changes; add-to-cart payload has sweetness |
 | TEST-52 | AC-52 | UI component | Orders/OrderDetail/ReadyBoard with stubbed API | right buttons per status; cancel calls API; board lists names |
 
 ## 4. Definition of Done (Sprint 2)
