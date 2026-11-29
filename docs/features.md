@@ -20,4 +20,5 @@
 | F-17 | Member promotions | FR-18, BR-13 | F-16 | 2 |
 | F-18 | Ready board (call names of served orders) | FR-20 | F-07 | 2 |
 | F-19 | Sweetness level slider (approved plan addition, planned) | FR-22, BR-28 | F-04 | 3 |
+| F-20 | Cup visual redesign (drink colour, topping layers, pour animation) (approved plan addition, planned) | FR-23, BR-29 | F-03, F-04, F-19 | 3 |
 | F-15 | Docker and durable database | NFR-07 | all | 3 (Lab 5) |
