@@ -1,0 +1,10 @@
+# base sprint-3-staging @ c50a742 + TEST-70b, 11 Dec 2026 18:45 +07
+$ cd client && npx playwright test
+Running 5 tests using 1 worker
+  ✓  1 e2e/journey.spec.ts:5:1 › TEST-29 / AC-29: guest customizes, orders, staff accepts (11.4s)
+  ✓  2 e2e/sprint2.spec.ts:17:1 › E2E-S2 / AC-40, AC-43, AC-44, AC-52: guest order goes accepted -> preparing -> served -> paid and appears on the ready board (2.2s)
+  ✓  3 e2e/sprint2.spec.ts:56:1 › E2E-S2 / AC-45: the customer cancels a PLACED order; the shop can no longer accept it (588ms)
+  ✓  4 e2e/sprint2.spec.ts:69:1 › TEST-51 / AC-51: no horizontal scroll at 360 px on the menu, cart and order pages (1.3s)
+  ✓  5 e2e/sprint3.spec.ts:26:1 › TEST-70b / AC-70: customizer at 360 px with reduced motion: no horizontal scroll, no animation, all controls usable (1.1s)
+  5 passed (19.4s)
+EXIT 0

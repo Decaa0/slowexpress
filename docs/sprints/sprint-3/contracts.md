@@ -123,3 +123,12 @@ this revision records them row by row from the executed test files. Nothing abov
 
 Status at this revision: AC-60..AC-76 implemented and their tests pass on sprint-3-staging 893901c and on main 63a10ae after release PR #64 (server 82/82, client 41/41, E2E 4/4); deployed as Cloud Run revision 00010.
 Open point: the 360 px part of AC-70 has no automated test of the open customizer dialog (TEST-51 checks menu, cart and order pages). A manual check on the live release at 360 px passed on 11 Dec 2026 (no horizontal scroll, dialog x 12–348 px).
+
+## Revision v1.3 (Final 4.2) — automated 360 px check for AC-70
+
+Closes the open point above. The test was written after the F-20 code, so it is not a test-first (RED) test; to show it can fail, the same test with reduced motion switched off fails on the animation check (expected 0 running animations, received 1).
+
+| Test | AC | Level | Input / setup | Expected | File |
+|---|---|---|---|---|---|
+| TEST-70b | AC-70 | E2E (Playwright) | 360 x 740 mobile viewport, reducedMotion: reduce; open Thai Milk Tea, add Boba Pearls, tap sweetness 50 %, Add to cart | scrollWidth <= clientWidth; no element of the dialog outside the screen; boba layer shown; 50 %; 0 running animations; Add to cart in view and adds the line | client/e2e/sprint3.spec.ts |
+
