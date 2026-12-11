@@ -4,7 +4,7 @@ import { ApiError } from "../errors";
 import { requireAuth, requireCustomer, requireOperator, type Principal } from "../middleware/auth";
 import { orderInclude, placeOrder, present } from "../services/orderService";
 import { resolveShopAndTable } from "./menu";
-import { validateRejectBody } from "../domain/orderRules";
+import { KITCHEN_FROM, PAYABLE, validateRejectBody, validateStatusBody } from "../domain/orderRules";
 
 export const ordersRouter = Router();
 ordersRouter.use(requireAuth);
@@ -70,5 +70,59 @@ ordersRouter.post("/:id/reject", requireOperator, async (req, res, next) => {
       }
     });
     res.json(present(await prisma.order.findFirstOrThrow({ where: { id: o.id }, include: orderInclude })));
+  } catch (e) { next(e); }
+});
+
+const reload = (id: string) => prisma.order.findFirstOrThrow({ where: { id }, include: orderInclude }).then(present);
+const ownShopOrder = async (p: Principal, id: string) => {
+  if (p.kind !== "user") throw notFound();
+  const o = await prisma.order.findFirst({ where: { id, shopId: p.shopId! } });
+  if (!o) throw notFound();
+  return o;
+};
+
+/** Sprint 2 F-07 (FR-09, BR-19): ACCEPTED -> PREPARING -> SERVED, operator of the order's shop only. */
+ordersRouter.post("/:id/status", requireOperator, async (req, res, next) => {
+  try {
+    const o = await ownShopOrder(req.principal!, req.params.id);
+    const v = validateStatusBody(req.body);
+    if (!v.ok) throw new ApiError(400, "VALIDATION_ERROR", v.error);
+    const from = KITCHEN_FROM[v.status];
+    const stamp = v.status === "PREPARING" ? { preparingAt: new Date() } : { servedAt: new Date() };
+    const r = await prisma.order.updateMany({ where: { id: o.id, status: from }, data: { status: v.status, ...stamp } });
+    if (r.count === 0) throw new ApiError(409, "INVALID_TRANSITION", `Order is ${o.status}, it cannot move to ${v.status}`);
+    res.json(await reload(o.id));
+  } catch (e) { next(e); }
+});
+
+/** Sprint 2 F-08 (FR-10, BR-21): simulated payment, no money moves. */
+ordersRouter.post("/:id/pay", requireOperator, async (req, res, next) => {
+  try {
+    const o = await ownShopOrder(req.principal!, req.params.id);
+    if (o.paymentStatus === "PAID") throw new ApiError(409, "ALREADY_PAID", "Order is already paid");
+    const r = await prisma.order.updateMany({ where: { id: o.id, paymentStatus: "PENDING", status: { in: [...PAYABLE] } }, data: { paymentStatus: "PAID", paidAt: new Date() } });
+    if (r.count === 0) {
+      const now = await prisma.order.findUniqueOrThrow({ where: { id: o.id } });
+      if (now.paymentStatus === "PAID") throw new ApiError(409, "ALREADY_PAID", "Order is already paid");
+      throw new ApiError(409, "INVALID_TRANSITION", `Order is ${now.status}, it cannot be paid`);
+    }
+    res.json(await reload(o.id));
+  } catch (e) { next(e); }
+});
+
+/** Sprint 2 F-09 (FR-11, BR-22): the customer who placed it cancels while PLACED; points corrected like a reject (BR-18). */
+ordersRouter.post("/:id/cancel", requireCustomer, async (req, res, next) => {
+  try {
+    const o = await prisma.order.findFirst({ where: { id: req.params.id, ...scope(req.principal!) } });
+    if (!o) throw notFound();
+    await prisma.$transaction(async (tx) => {
+      const r = await tx.order.updateMany({ where: { id: o.id, status: "PLACED" }, data: { status: "CANCELLED", cancelledAt: new Date() } });
+      if (r.count === 0) throw new ApiError(409, "INVALID_TRANSITION", `Order is ${o.status}, only PLACED orders can be cancelled`);
+      if (o.memberId && (o.pointsRedeemed || o.pointsEarned)) {
+        const m = await tx.user.findUniqueOrThrow({ where: { id: o.memberId }, select: { points: true } });
+        await tx.user.update({ where: { id: o.memberId }, data: { points: Math.max(0, m.points + o.pointsRedeemed - o.pointsEarned) } });
+      }
+    });
+    res.json(await reload(o.id));
   } catch (e) { next(e); }
 });

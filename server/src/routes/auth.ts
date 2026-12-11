@@ -42,7 +42,7 @@ authRouter.get("/rewards", requireAuth, async (req, res, next) => {
     if (p.kind !== "user" || p.role !== "MEMBER") throw new ApiError(403, "FORBIDDEN", "Member account required");
     const [user, orders] = await Promise.all([
       prisma.user.findUnique({ where: { id: p.id }, select: { points: true } }),
-      prisma.order.findMany({ where: { memberId: p.id, status: { not: "REJECTED" }, OR: [{ pointsEarned: { gt: 0 } }, { pointsRedeemed: { gt: 0 } }] }, select: { id: true, createdAt: true, totalCents: true, discountCents: true, pointsEarned: true, pointsRedeemed: true }, orderBy: { createdAt: "desc" }, take: 10 }),
+      prisma.order.findMany({ where: { memberId: p.id, status: { notIn: ["REJECTED", "CANCELLED"] }, OR: [{ pointsEarned: { gt: 0 } }, { pointsRedeemed: { gt: 0 } }] }, select: { id: true, createdAt: true, totalCents: true, discountCents: true, pointsEarned: true, pointsRedeemed: true }, orderBy: { createdAt: "desc" }, take: 10 }),
     ]);
     if (!user) throw new ApiError(401, "UNAUTHENTICATED", "Account not found");
     res.json({ points: user.points, redemptionRate: 100, history: orders });

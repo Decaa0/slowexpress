@@ -15,6 +15,7 @@ export function present(o: OrderRow) {
     id: o.id, status: o.status, paymentStatus: o.paymentStatus, totalCents: o.totalCents, subtotalCents: o.subtotalCents,
     discountCents: o.discountCents, pointsRedeemed: o.pointsRedeemed, pointsEarned: o.pointsEarned, callName: o.callName,
     createdAt: o.createdAt, acceptedAt: o.acceptedAt, rejectedAt: o.rejectedAt, rejectionReason: o.rejectionReason,
+    preparingAt: o.preparingAt, servedAt: o.servedAt, paidAt: o.paidAt, cancelledAt: o.cancelledAt,
     shop: { id: o.shop.id, name: o.shop.name }, table: { id: o.table.id, label: o.table.label },
     items: o.items.map((i) => ({
       menuItemId: i.menuItemId, itemName: i.itemName, unitPriceCents: i.unitPriceCents, quantity: i.quantity, note: i.note,

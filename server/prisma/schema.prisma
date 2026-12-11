@@ -112,6 +112,10 @@ model Order {
   rejectedById    String?
   rejectedBy      User?         @relation("RejectedBy", fields: [rejectedById], references: [id])
   rejectionReason String?       @db.VarChar(100)
+  preparingAt     DateTime?
+  servedAt        DateTime?
+  paidAt          DateTime?
+  cancelledAt     DateTime?
   items          OrderItem[]
 }
 
