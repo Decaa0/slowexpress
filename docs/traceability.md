@@ -1,60 +1,75 @@
-# Requirements → feature → sprint → verification
+# Requirements → feature → sprint → verification → actual test → result
 
-| Requirement | Feature | Sprint | Verification (AC / TEST) |
-|---|---|---|---|
-| FR-01 | F-01 | 1 | AC-01, AC-02 / TEST-01, TEST-02 |
-| FR-02 | F-01 | 1 | AC-04 / TEST-04 |
-| FR-03 | F-02 | 1 | AC-06 / TEST-06 |
-| FR-04 | F-03 | 1 | AC-09, AC-30 / TEST-09, TEST-30 |
-| FR-05 | F-04 | 1 | AC-10, AC-29 / TEST-10, TEST-29 |
-| FR-06 | F-05 | 1 | AC-21, AC-22 / TEST-21, TEST-22 |
-| FR-07 | F-06 | 1 | AC-24 / TEST-24 |
-| FR-08 | F-06 | 1 | AC-25, AC-29 / TEST-25, TEST-29 |
-| FR-09 | F-07 | 2 | AC-40, AC-41, AC-52 / TEST-40, TEST-41, TEST-52, E2E-S2 — PASS |
-| FR-10 | F-08 | 2 | AC-44, AC-52 / TEST-44, TEST-52, E2E-S2 — PASS |
-| FR-11 | F-09 | 2 | AC-45, AC-46, AC-52 / TEST-45, TEST-46, TEST-52, E2E-S2 cancel — PASS |
-| FR-12 | F-10 | 2 | AC-47, AC-48 / TEST-47, TEST-48, menu panel UI test — PASS |
-| FR-13 | F-11 | 3 | planned; contract written in that sprint |
-| FR-14 | F-12 | 3 | planned; contract written in that sprint |
-| FR-15 | F-13 | 3 | planned; contract written in that sprint |
-| FR-16 | F-02 | 1 | AC-07, AC-29 / TEST-07, TEST-29 |
-| FR-17 | F-16 | 2 (built Lab 5, revision CH-11) | rewards suite, AC-36, AC-46 / TEST-39, TEST-46 — PASS |
-| FR-18 | F-17 | 2 | AC-49 / TEST-49, TEST-U03, menu panel UI test — PASS |
-| FR-19 | F-04 | 1 | AC-20 / TEST-20 |
-| FR-20 | F-18 | 2 | AC-43, AC-52 / TEST-43, TEST-52, E2E-S2 board — PASS |
-| BR-01 | F-04 | 1 | AC-11 / TEST-11 |
-| BR-02 | F-04 | 1 | AC-13 / TEST-13 |
-| BR-03 | F-04 | 1 | AC-14 / TEST-14 |
-| BR-04 | F-03, F-04 | 1 | AC-09, AC-15 / TEST-09, TEST-15 |
-| BR-05 | F-03, F-04 | 1 | AC-09, AC-16 / TEST-09, TEST-16 |
-| BR-06 | F-04 | 1 | AC-12 / TEST-12 |
-| BR-07 | F-05 | 1 | AC-22, AC-23 / TEST-22, TEST-23 |
-| BR-08 | F-06 | 1 | AC-24, AC-28 / TEST-24, TEST-28 |
-| BR-09 | F-06 | 1 | AC-26 / TEST-26 |
-| BR-10 | F-04, F-06 | 1 | AC-08, AC-19, AC-27 / TEST-08, TEST-19, TEST-27 |
-| BR-11 | F-02, F-04 | 1 | AC-06, AC-07 / TEST-06, TEST-07 |
-| BR-12 | F-02 | 1 | AC-08 / TEST-08 |
-| BR-13 | F-16, F-17 | 2 | AC-46, AC-49 / TEST-46, TEST-49 — PASS |
-| BR-14 | F-04 | 1 | AC-15, AC-16, AC-17, AC-30 / TEST-15, TEST-16, TEST-17, TEST-30 |
-| BR-15 | F-04 | 1 | AC-11, AC-12 / TEST-11, TEST-12 |
-| BR-16 | F-04 | 1 | AC-17 / TEST-17 |
-| BR-17 | F-04 | 1 | AC-20 / TEST-20 |
-| FR-21 | F-06 | 1 (Lab 7 CR-01) | AC-31, AC-35 / TEST-33, TEST-37, TEST-38 |
-| BR-18 | F-06, F-07 (points) | 1 (Lab 7 CR-01) | AC-31..AC-34, AC-36 / TEST-33..TEST-36, TEST-39 |
-| NFR-01 | F-01 | 1 | AC-03, AC-19 / TEST-03, TEST-19 |
-| NFR-02 | F-01 | 1 | AC-05 / TEST-05 |
-| NFR-03 | F-04 | 1 | AC-10, AC-18 / TEST-10, TEST-18 |
-| NFR-04 | F-01 | 1 | AC-02 / TEST-02 |
-| NFR-05 | F-14 | 2 | AC-50 / TEST-50 (median of 5: menu ~2 ms, orders ~3 ms vs < 500 ms target) — PASS |
-| NFR-06 | F-14 | 2 | AC-51 / TEST-51 automated in Playwright at 360 px (scrollWidth ≤ clientWidth) + screenshots evidence/sprint-2/360px-*.png — PASS |
-| NFR-07 | F-15 | 3 | planned; contract written in that sprint |
-| BR-19 | F-07 | 2 | AC-40, AC-41 / TEST-40, TEST-41 — PASS |
-| BR-20 | F-18 | 2 | AC-43 / TEST-43 — PASS |
-| BR-21 | F-08 | 2 | AC-44 / TEST-44 — PASS |
-| BR-22 | F-09 | 2 | AC-45, AC-46 / TEST-45, TEST-46 — PASS |
-| BR-23 | F-10 | 2 | AC-47, AC-48 / TEST-47, TEST-48 — PASS |
-| BR-24 | F-17 | 2 | AC-49 / TEST-49, TEST-U03 — PASS |
+Version 1.3, 11 Dec 2026. Results are from executed runs on the named versions (server 82/82, client 41/41, E2E 4/4, 0 skipped on the candidate main 63a10ae; server 69/69, client 33/33, E2E 4/4 on v2.0-sprint2 d9e7ca8). TEST-IDs are the names inside the test files.
 
-Sprint 2 (updated 10 Dec 2026): every Sprint 2 FR/BR/NFR above maps to an AC and an executed test; results are from the sprint-2 release candidate (server 69/69, client 33/33, E2E 4/4, 0 skipped). TEST-50 is an automated timing check on the seeded test database, not a production load test.
+| Requirement | Feature | Sprint | AC / verification | Planned test | Actual file / test | Result and version |
+|---|---|---|---|---|---|---|
+| FR-01 | F-01 | 1 | AC-01, AC-02 | TEST-01, TEST-02 | TEST-01: server/tests/api/sprint1.test.ts; TEST-02: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-02 | F-01 | 1 | AC-04 | TEST-04 | TEST-04: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-03 | F-02 | 1 | AC-06 | TEST-06 | TEST-06: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-04 | F-03 | 1 | AC-09, AC-30 | TEST-09, TEST-30 | TEST-09: server/tests/api/sprint1.test.ts; TEST-30: client/src/Customizer.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-05 | F-04 | 1 | AC-10, AC-29 | TEST-10, TEST-29 | TEST-10: server/tests/api/sprint1.test.ts; TEST-29: client/e2e/journey.spec.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — TEST-29 is the Playwright journey |
+| FR-06 | F-05 | 1 | AC-21, AC-22 | TEST-21, TEST-22 | TEST-21: server/tests/api/sprint1.test.ts; TEST-22: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-07 | F-06 | 1 | AC-24 | TEST-24 | TEST-24: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-08 | F-06 | 1 | AC-25, AC-29 | TEST-25, TEST-29 | TEST-25: server/tests/api/sprint1.test.ts; TEST-29: client/e2e/journey.spec.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-16 | F-02 | 1 | AC-07, AC-29 | TEST-07, TEST-29 | TEST-07: server/tests/api/sprint1.test.ts; TEST-29: client/e2e/journey.spec.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-19 | F-04 | 1 | AC-20 | TEST-20 | TEST-20: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| FR-21 | F-06 | 1 (Lab 7 CR-01) | AC-31..AC-35 | TEST-33, TEST-34, TEST-35, TEST-36, TEST-37, TEST-38 | TEST-33: server/tests/api/cr01-reject.test.ts; TEST-34: server/tests/api/cr01-reject.test.ts; TEST-35: server/tests/api/cr01-reject.test.ts; TEST-36: server/tests/api/cr01-reject.test.ts; TEST-37: server/tests/api/cr01-reject.test.ts; TEST-38: client/src/Reject.test.tsx | PASS on v2.0-sprint2 and the candidate (first passed at the Lab 7 release 6f3f4b4) |
+| FR-09 | F-07 | 2 | AC-40, AC-41, AC-52 | TEST-40, TEST-41, TEST-52 | TEST-40: server/tests/api/s2-lifecycle.test.ts; TEST-41: server/tests/api/s2-lifecycle.test.ts; TEST-52: client/src/Sprint2.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate — plus E2E-S2 journey (client/e2e/sprint2.spec.ts) |
+| FR-10 | F-08 | 2 | AC-44, AC-52 | TEST-44, TEST-52 | TEST-44: server/tests/api/s2-lifecycle.test.ts; TEST-52: client/src/Sprint2.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| FR-11 | F-09 | 2 | AC-45, AC-46, AC-52 | TEST-45, TEST-46, TEST-52 | TEST-45: server/tests/api/s2-lifecycle.test.ts; TEST-46: server/tests/api/s2-lifecycle.test.ts; TEST-52: client/src/Sprint2.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate — also live check 11 Dec (cancel 200, again 409) |
+| FR-12 | F-10 | 2 | AC-47, AC-48 | TEST-47, TEST-48, TEST-52 | TEST-47: server/tests/api/s2-menu.test.ts; TEST-48: server/tests/api/s2-menu.test.ts; TEST-52: client/src/Sprint2.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| FR-17 | F-16 | 2 (built Lab 5, revision CH-11) | AC-36, AC-46 | TEST-39, TEST-46 | TEST-39: server/tests/api/cr01-reject.test.ts; TEST-46: server/tests/api/s2-lifecycle.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate — plus the points rules in server/tests/unit/rewards.test.ts (3 tests: earn 1 point per ฿10, redeem cap, opt-out) and client/src/Rewards.test.tsx (1 test) |
+| FR-18 | F-17 | 2 | AC-49 | TEST-49, TEST-U03, TEST-52 | TEST-49: server/tests/api/s2-menu.test.ts; TEST-U03: server/tests/unit/promotion.test.ts; TEST-52: client/src/Sprint2.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| FR-20 | F-18 | 2 | AC-43, AC-52 | TEST-43, TEST-52 | TEST-43: server/tests/api/s2-lifecycle.test.ts; TEST-52: client/src/Sprint2.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate — also live: GET /api/shops/:id/ready 200 |
+| FR-13 | F-11 | 3 | AC-63, AC-64 | TEST-63, TEST-64 | TEST-63: server/tests/api/s3.test.ts; TEST-64: server/tests/api/s3.test.ts | PASS on the candidate main 63a10ae (release PR #64) — UI: tables panel test in Sprint3.test.tsx |
+| FR-14 | F-12 | 3 | AC-60, AC-61, AC-62 | TEST-60, TEST-61, TEST-62 | TEST-60: server/tests/api/s3.test.ts; TEST-61: server/tests/api/s3.test.ts; TEST-62: server/tests/api/s3.test.ts | PASS on the candidate main 63a10ae (release PR #64) — UI: today panel test in Sprint3.test.tsx |
+| FR-15 | F-13 | 3 | AC-65, AC-66 | TEST-65, TEST-66 | TEST-65: server/tests/api/s3.test.ts; TEST-66: server/tests/api/s3.test.ts | PASS on the candidate main 63a10ae (release PR #64) |
+| FR-22 | F-19 | 3 (plan addition CH-12) | AC-67, AC-68 | TEST-67, TEST-68 | TEST-67: server/tests/api/s3.test.ts; TEST-68: client/src/Sprint3.test.tsx | PASS on the candidate main 63a10ae (release PR #64) |
+| FR-23 | F-20 | 3 (plan addition CH-12) | AC-69, AC-70 | TEST-69, TEST-70 | TEST-69: client/src/Sprint3.test.tsx; TEST-70: client/src/Sprint3.test.tsx | PASS on the candidate main 63a10ae (release PR #64) — AC-70 360 px part: no separate customizer test (see gaps) |
+| FR-24 | F-21 | 3 (CR-02) | AC-71..AC-76 | TEST-71, TEST-72, TEST-73, TEST-74, TEST-75, TEST-76 | TEST-71: server/tests/api/cr02-edit-order.test.ts; TEST-72: server/tests/api/cr02-edit-order.test.ts; TEST-73: server/tests/api/cr02-edit-order.test.ts; TEST-74: server/tests/api/cr02-edit-order.test.ts; TEST-75: client/src/CR02.test.tsx; TEST-76: client/src/CR02.test.tsx | PASS on the candidate main 63a10ae (release PR #64) |
+| BR-01 | F-04 | 1 | AC-11 | TEST-11 | TEST-11: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-02 | F-04 | 1 | AC-13 | TEST-13 | TEST-13: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — also live: quantity 11 -> 400 |
+| BR-03 | F-04 | 1 | AC-14 | TEST-14 | TEST-14: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-04 | F-03, F-04 | 1 | AC-09, AC-15 | TEST-09, TEST-15 | TEST-09: server/tests/api/sprint1.test.ts; TEST-15: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-05 | F-03, F-04 | 1 | AC-09, AC-16 | TEST-09, TEST-16 | TEST-09: server/tests/api/sprint1.test.ts; TEST-16: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-06 | F-04 | 1 | AC-12 | TEST-12 | TEST-12: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — re-checked with menu edits by TEST-48 |
+| BR-07 | F-05 | 1 | AC-22, AC-23 | TEST-22, TEST-23 | TEST-22: server/tests/api/sprint1.test.ts; TEST-23: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — also live: other guest 404 |
+| BR-08 | F-06 | 1 | AC-24, AC-28 | TEST-24, TEST-28 | TEST-24: server/tests/api/sprint1.test.ts; TEST-28: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-09 | F-06 | 1 | AC-26 | TEST-26 | TEST-26: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-10 | F-04, F-06 | 1 | AC-08, AC-19, AC-27 | TEST-08, TEST-19, TEST-27 | TEST-08: server/tests/api/sprint1.test.ts; TEST-19: server/tests/api/sprint1.test.ts; TEST-27: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — also live: guest accept 403 |
+| BR-11 | F-02, F-04 | 1 | AC-06, AC-07 | TEST-06, TEST-07 | TEST-06: server/tests/api/sprint1.test.ts; TEST-07: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-12 | F-02 | 1 | AC-08 | TEST-08 | TEST-08: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-14 | F-04 | 1 | AC-15..AC-17, AC-30 | TEST-15, TEST-16, TEST-17, TEST-30 | TEST-15: server/tests/api/sprint1.test.ts; TEST-16: server/tests/api/sprint1.test.ts; TEST-17: server/tests/api/sprint1.test.ts; TEST-30: client/src/Customizer.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — also live: 4 toppings -> 400 |
+| BR-15 | F-04 | 1 | AC-11, AC-12 | TEST-11, TEST-12 | TEST-11: server/tests/api/sprint1.test.ts; TEST-12: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-16 | F-04 | 1 | AC-17 | TEST-17 | TEST-17: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-17 | F-04 | 1 | AC-20 | TEST-20 | TEST-20: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| BR-18 | F-06, F-16 | 1 (Lab 7 CR-01) | AC-31..AC-34, AC-36 | TEST-33, TEST-34, TEST-35, TEST-36, TEST-39 | TEST-33: server/tests/api/cr01-reject.test.ts; TEST-34: server/tests/api/cr01-reject.test.ts; TEST-35: server/tests/api/cr01-reject.test.ts; TEST-36: server/tests/api/cr01-reject.test.ts; TEST-39: server/tests/api/cr01-reject.test.ts | PASS on v2.0-sprint2 and the candidate (first passed at the Lab 7 release 6f3f4b4) |
+| BR-13 | F-16, F-17 | 2 | AC-46, AC-49 | TEST-46, TEST-49 | TEST-46: server/tests/api/s2-lifecycle.test.ts; TEST-49: server/tests/api/s2-menu.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-19 | F-07 | 2 | AC-40, AC-41 | TEST-40, TEST-41 | TEST-40: server/tests/api/s2-lifecycle.test.ts; TEST-41: server/tests/api/s2-lifecycle.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-20 | F-18 | 2 | AC-43 | TEST-43 | TEST-43: server/tests/api/s2-lifecycle.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-21 | F-08 | 2 | AC-44 | TEST-44 | TEST-44: server/tests/api/s2-lifecycle.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-22 | F-09 | 2 | AC-45, AC-46 | TEST-45, TEST-46 | TEST-45: server/tests/api/s2-lifecycle.test.ts; TEST-46: server/tests/api/s2-lifecycle.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-23 | F-10 | 2 | AC-47, AC-48 | TEST-47, TEST-48 | TEST-47: server/tests/api/s2-menu.test.ts; TEST-48: server/tests/api/s2-menu.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-24 | F-17 | 2 | AC-49 | TEST-49, TEST-U03 | TEST-49: server/tests/api/s2-menu.test.ts; TEST-U03: server/tests/unit/promotion.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate |
+| BR-25 | F-12 | 3 | AC-60..AC-62 | TEST-60, TEST-61, TEST-62 | TEST-60: server/tests/api/s3.test.ts; TEST-61: server/tests/api/s3.test.ts; TEST-62: server/tests/api/s3.test.ts | PASS on the candidate main 63a10ae (release PR #64) |
+| BR-26 | F-11 | 3 | AC-63, AC-64 | TEST-63, TEST-64 | TEST-63: server/tests/api/s3.test.ts; TEST-64: server/tests/api/s3.test.ts | PASS on the candidate main 63a10ae (release PR #64) |
+| BR-27 | F-13, F-21 | 3 | AC-65, AC-66, AC-72 | TEST-65, TEST-66, TEST-72 | TEST-65: server/tests/api/s3.test.ts; TEST-66: server/tests/api/s3.test.ts; TEST-72: server/tests/api/cr02-edit-order.test.ts | PASS on the candidate main 63a10ae (release PR #64) |
+| BR-28 | F-19 | 3 | AC-67 | TEST-67 | TEST-67: server/tests/api/s3.test.ts | PASS on the candidate main 63a10ae (release PR #64) |
+| BR-29 | F-20 | 3 | AC-69, AC-70 | TEST-69, TEST-70 | TEST-69: client/src/Sprint3.test.tsx; TEST-70: client/src/Sprint3.test.tsx | PASS on the candidate main 63a10ae (release PR #64) |
+| BR-30 | F-21 | 3 (CR-02) | AC-72..AC-74 | TEST-72, TEST-73, TEST-74 | TEST-72: server/tests/api/cr02-edit-order.test.ts; TEST-73: server/tests/api/cr02-edit-order.test.ts; TEST-74: server/tests/api/cr02-edit-order.test.ts | PASS on the candidate main 63a10ae (release PR #64) |
+| NFR-01 | F-01 | 1 | AC-03, AC-19 | TEST-03, TEST-19 | TEST-03: server/tests/api/sprint1.test.ts; TEST-19: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — also live: no token 401 |
+| NFR-02 | F-01 | 1 | AC-05 | TEST-05 | TEST-05: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| NFR-03 | F-04 | 1 | AC-10, AC-18 | TEST-10, TEST-18 | TEST-10: server/tests/api/sprint1.test.ts; TEST-18: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) |
+| NFR-04 | F-01 | 1 | AC-02 | TEST-02 | TEST-02: server/tests/api/sprint1.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate (re-run 11 Dec; first passed at v1.0-sprint1) — every 4xx test checks {error:{code,message}} |
+| NFR-05 | F-14 | 2 | AC-50 | TEST-50 | TEST-50: server/tests/api/s2-menu.test.ts | PASS on v2.0-sprint2 (d9e7ca8) and the candidate — measured median of 5: menu ~2 ms, orders ~3 ms (< 500 ms); live /api/shops/:id/ready 0.13 s |
+| NFR-06 | F-14, F-20 | 2 | AC-51, AC-70 | TEST-51, TEST-70 | TEST-51: client/e2e/sprint2.spec.ts; TEST-70: client/src/Sprint3.test.tsx | PASS on v2.0-sprint2 (d9e7ca8) and the candidate — Playwright 360 px: scrollWidth <= clientWidth on menu, cart, order |
+| NFR-07 | F-15 | 3 (Lab 5) | Lab 5 persistence/rollback proof | — | system responsibility, not a unit test | PASS at Lab 5 (v1.0-lab5); every deploy since runs migrations on Cloud SQL (d9e7ca8: migration job success) |
 
-Coverage gap: none for Sprint 1 (every Sprint 1 FR/BR/NFR has at least one AC and test). Later-sprint rows have a feature and sprint now; their AC and tests are written when each contract is elaborated. Approved changes: none yet (see the contracts revision history).
+## Coverage gaps and planned final verification
+
+- AC-70 (cup at 360 px): reduced-motion behaviour is automated (TEST-70); the 360 px check (TEST-51) covers the menu, cart and order pages, not the open customizer dialog. A manual 360 px check of the customizer on the live release passed on 11 Dec (DEMO-S3-5). Planned: extend TEST-51 to the customizer before the final release.
+- Live staff journey on the deployed site (accept → preparing → served → paid): automated in E2E-S2 on the candidate; on the live URL only the customer-side and role/ownership checks were run, because the live demo password is a write-only course secret.
+- UAT re-test of Sprint 2/3 features by the partner team: planned for the final (13 Dec).
+- TEST-31 and TEST-32 are Sprint 1 UI/unit tests added after the Sprint 1 STS (recorded in docs/sprints/sprint-1/release.md): TEST-31 = client/src/InvalidQr.test.tsx (AC-06, invalid QR screen), TEST-32 = server/tests/unit/qrSheet.test.ts (printable QR sheet).
+- Every other FR, BR and NFR maps to at least one executed, passing test. No test is skipped.
