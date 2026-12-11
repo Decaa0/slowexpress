@@ -15,6 +15,7 @@ model Shop {
   toppings  Topping[]
   operators User[]
   orders    Order[]
+  memberDiscountPercent Int @default(0)
 }
 
 model DiningTable {
@@ -104,6 +105,7 @@ model Order {
   discountCents  Int           @default(0)
   pointsRedeemed Int           @default(0)
   pointsEarned   Int           @default(0)
+  promotionCents Int           @default(0)
   createdAt      DateTime      @default(now())
   acceptedAt     DateTime?
   acceptedById   String?

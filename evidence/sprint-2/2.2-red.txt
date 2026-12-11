@@ -1,0 +1,97 @@
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ✓ tests/api/sprint1.test.ts (30 tests) 3401ms
+stdout | tests/api/s2-menu.test.ts > F-14 performance > TEST-50 / AC-50: menu and order list median under 500 ms on seeded data
+TEST-50 median ms: menu=1.7 orders=2.7
+
+ ❯ tests/api/s2-menu.test.ts (4 tests | 3 failed) 576ms
+   × F-10 menu management > TEST-47 / AC-47: list incl. unavailable, create at boundaries, reject bad bodies, duplicate 409 176ms
+     → expected 404 to be 200 // Object.is equality
+   × F-10 menu management > TEST-48 / AC-48: edit price/availability; old order keeps price; item leaves the menu; 404/403 146ms
+     → expected 404 to be 200 // Object.is equality
+   × F-17 member promotion > TEST-49 / AC-49: percent rule, members only, copied into the order 130ms
+     → expected 404 to be 400 // Object.is equality
+ ✓ tests/api/s2-lifecycle.test.ts (7 tests) 1551ms
+ ✓ tests/api/cr01-reject.test.ts (7 tests) 1498ms
+ ✓ tests/unit/qrSheet.test.ts (4 tests) 1ms
+ ✓ tests/api/static.test.ts (2 tests) 59ms
+ ✓ tests/unit/orderRules.test.ts (2 tests) 1ms
+ ✓ tests/api/shopName.test.ts (3 tests) 355ms
+ ✓ tests/api/demoTables.test.ts (3 tests) 196ms
+ ✓ tests/api/ready.test.ts (3 tests) 28ms
+ ✓ tests/unit/rewards.test.ts (3 tests) 1ms
+ ❯ tests/unit/promotion.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/promotion.test.ts [ tests/unit/promotion.test.ts ]
+Error: Failed to load url ../../src/domain/promotion (resolved id: ../../src/domain/promotion) in /Users/yoswat/Downloads/lab7/slowexpress/server/tests/unit/promotion.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:51969:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/s2-menu.test.ts > F-10 menu management > TEST-47 / AC-47: list incl. unavailable, create at boundaries, reject bad bodies, duplicate 409
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/s2-menu.test.ts:26:25
+     24|     const op = await login("slow@demo.test");
+     25|     const list = await api().get("/api/menu/manage").set(auth(op));
+     26|     expect(list.status).toBe(200);
+       |                         ^
+     27|     expect(list.body.items.map((i: { name: string }) => i.name)).toCon…
+     28|     const cafeNames = (await prisma.menuItem.findMany({ where: { shop:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/api/s2-menu.test.ts > F-10 menu management > TEST-48 / AC-48: edit price/availability; old order keeps price; item leaves the menu; 404/403
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/s2-menu.test.ts:52:23
+     50|     const before = (await api().post("/api/orders").set(auth(g)).send(…
+     51|     const ed = await send("patch", `/api/menu/items/${id}`, op, { pric…
+     52|     expect(ed.status).toBe(200); expect(ed.body.priceCents).toBe(4900);
+       |                       ^
+     53|     expect((await api().get(`/api/orders/${before.id}`).set(auth(g))).…
+     54|     expect((await send("patch", `/api/menu/items/${id}`, op, { availab…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/api/s2-menu.test.ts > F-17 member promotion > TEST-49 / AC-49: percent rule, members only, copied into the order
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/api/s2-menu.test.ts:68:138
+     66|   it("TEST-49 / AC-49: percent rule, members only, copied into the ord…
+     67|     const op = await login("slow@demo.test");
+     68|     for (const bad of [51, -1, 1.5, "10"]) expect((await send("put", "…
+       |                                                                                                                                          ^
+     69|     expect((await send("put", "/api/shop/promotion", await login("alic…
+     70|     const set = await send("put", "/api/shop/promotion", op, { memberD…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  2 failed | 10 passed (12)
+      Tests  3 failed | 65 passed (68)
+   Start at  12:51:13
+   Duration  9.94s (transform 90ms, setup 0ms, collect 855ms, tests 7.67s, environment 1ms, prepare 224ms)
+
