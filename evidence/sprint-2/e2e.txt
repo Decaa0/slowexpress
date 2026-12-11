@@ -1,0 +1,9 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/journey.spec.ts:5:1 › TEST-29 / AC-29: guest customizes, orders, staff accepts (10.7s)
+  ✓  2 e2e/sprint2.spec.ts:17:1 › E2E-S2 / AC-40, AC-43, AC-44, AC-52: guest order goes accepted -> preparing -> served -> paid and appears on the ready board (1.6s)
+  ✓  3 e2e/sprint2.spec.ts:56:1 › E2E-S2 / AC-45: the customer cancels a PLACED order; the shop can no longer accept it (343ms)
+  ✓  4 e2e/sprint2.spec.ts:69:1 › TEST-51 / AC-51: no horizontal scroll at 360 px on the menu, cart and order pages (729ms)
+
+  4 passed (16.0s)

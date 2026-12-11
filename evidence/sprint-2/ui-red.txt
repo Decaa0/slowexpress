@@ -1,0 +1,323 @@
+Sprint 2 UI RED - Sprint2.test.tsx on the pre-change client (sprint-2 server merged), 2026-12-10 +0700
+Command: cd client && npx vitest run
+
+npm notice run slowexpress-client@1.0.0 npx
+npm notice run 'vitest' run
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/sx-build/client
+
+ ✓ src/StaleSession.test.tsx (1 test) 42ms
+ ✓ src/OrderDetail.test.tsx (3 tests) 58ms
+ ✓ src/Cup.test.tsx (8 tests) 66ms
+ ✓ src/Rewards.test.tsx (1 test) 71ms
+ ✓ src/ShopBanner.test.tsx (2 tests) 57ms
+stderr | src/Sprint2.test.tsx > TEST-52 / AC-52 staff and customer buttons > ready board lists the call names from the public endpoint
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at Sprint2.test.tsx:50.
+Error: Uncaught [Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.]
+    at reportException (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at createFiberFromTypeAndProps (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17)
+    at createFiberFromElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15)
+    at reconcileSingleElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23)
+    at reconcileChildFibers (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35)
+    at reconcileChildren (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28)
+    at updateHostRoot (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5)
+    at beginWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14)
+    at HTMLUnknownElement.callCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+
+stderr | src/Sprint2.test.tsx > F-10 / F-17 staff menu panel > menu panel lists items incl. unavailable, toggles availability and adds a drink
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at Sprint2.test.tsx:59.
+Error: Uncaught [Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.]
+    at reportException (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at createFiberFromTypeAndProps (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17)
+    at createFiberFromElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15)
+    at reconcileSingleElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23)
+    at reconcileChildFibers (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35)
+    at reconcileChildren (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28)
+    at updateHostRoot (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5)
+    at beginWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14)
+    at HTMLUnknownElement.callCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+
+ ❯ src/Sprint2.test.tsx (4 tests | 4 failed) 73ms
+   × TEST-52 / AC-52 staff and customer buttons > staff card shows Start preparing / Served / Mark paid at the right states and calls the API 41ms
+     → Unable to find an element with the text: Start preparing. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<div
+  class="card"
+  data-testid="order-a"
+>
+  <b>
+    “Mint” · 
+    Table 
+    SE-1
+  </b>
+   · 
+  Slow Express
+   · 
+  <b
+    data-testid="status"
+  >
+    ACCEPTED
+  </b>
+   · 
+  ฿45
+   
+  <ul
+    style="margin: 6px 0px;"
+  >
+    <li>
+      1
+      × 
+      Thai Milk Tea
+       — 
+      ฿45
+    </li>
+  </ul>
+   
+</div>
+   × TEST-52 / AC-52 staff and customer buttons > customer can cancel a PLACED order after confirming, and not other states 18ms
+     → Unable to find an element with the text: Cancel order. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <button>
+        ← Back
+      </button>
+      <h2>
+        Order
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          “Mint” · 
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿45
+         
+        <ul
+          style="margin: 6px 0px;"
+        >
+          <li>
+            1
+            × 
+            Thai Milk Tea
+             — 
+            ฿45
+          </li>
+        </ul>
+         
+      </div>
+      <p
+        data-testid="server-total"
+      >
+        <b>
+          Total (computed by server): 
+          ฿45
+        </b>
+         · Payment: 
+        PENDING
+      </p>
+    </div>
+  </div>
+</body>
+   × TEST-52 / AC-52 staff and customer buttons > ready board lists the call names from the public endpoint 4ms
+     → Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+   × F-10 / F-17 staff menu panel > menu panel lists items incl. unavailable, toggles availability and adds a drink 8ms
+     → Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ✓ src/Customizer.test.tsx (3 tests) 96ms
+ ✓ src/Reject.test.tsx (3 tests) 68ms
+ ✓ src/Orders.test.tsx (2 tests) 62ms
+ ✓ src/InvalidQr.test.tsx (2 tests) 64ms
+ ✓ src/Lab6Defects.test.tsx (4 tests) 130ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/Sprint2.test.tsx > TEST-52 / AC-52 staff and customer buttons > staff card shows Start preparing / Served / Mark paid at the right states and calls the API
+TestingLibraryElementError: Unable to find an element with the text: Start preparing. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<div
+  class="card"
+  data-testid="order-a"
+>
+  <b>
+    “Mint” · 
+    Table 
+    SE-1
+  </b>
+   · 
+  Slow Express
+   · 
+  <b
+    data-testid="status"
+  >
+    ACCEPTED
+  </b>
+   · 
+  ฿45
+   
+  <ul
+    style="margin: 6px 0px;"
+  >
+    <li>
+      1
+      × 
+      Thai Milk Tea
+       — 
+      ฿45
+    </li>
+  </ul>
+   
+</div>
+ ❯ Object.getElementError ../../slowexpress/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Sprint2.test.tsx:27:14
+     25|     render(<Orders staff onOpen={() => {}} />); await flush();
+     26|     const a = within(screen.getByTestId("order-a")); const p = within(…
+     27|     expect(a.getByText("Start preparing")).toBeTruthy(); expect(a.getB…
+       |              ^
+     28|     expect(p.getByText("Served")).toBeTruthy(); expect(p.queryByText("…
+     29|     expect(s.queryByText("Start preparing")).toBeNull(); expect(s.quer…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/Sprint2.test.tsx > TEST-52 / AC-52 staff and customer buttons > customer can cancel a PLACED order after confirming, and not other states
+TestingLibraryElementError: Unable to find an element with the text: Cancel order. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <button>
+        ← Back
+      </button>
+      <h2>
+        Order
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          “Mint” · 
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿45
+         
+        <ul
+          style="margin: 6px 0px;"
+        >
+          <li>
+            1
+            × 
+            Thai Milk Tea
+             — 
+            ฿45
+          </li>
+        </ul>
+         
+      </div>
+      <p
+        data-testid="server-total"
+      >
+        <b>
+          Total (computed by server): 
+          ฿45
+        </b>
+         · Payment: 
+        PENDING
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../slowexpress/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Sprint2.test.tsx:40:52
+     38|     vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnV…
+     39|     render(<OrderDetail id="o1" onBack={() => {}} />); await flush();
+     40|     await act(async () => { fireEvent.click(screen.getByText("Cancel o…
+       |                                                    ^
+     41|     expect(calls.some((c) => c.url === "/api/orders/o1/cancel")).toBe(…
+     42|     await act(async () => { fireEvent.click(screen.getByText("Cancel o…
+ ❯ ../../slowexpress/client/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ act ../../slowexpress/client/node_modules/react/cjs/react.development.js:2512:16
+ ❯ Proxy.<anonymous> ../../slowexpress/client/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/Sprint2.test.tsx:40:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/Sprint2.test.tsx > TEST-52 / AC-52 staff and customer buttons > ready board lists the call names from the public endpoint
+ FAIL  src/Sprint2.test.tsx > F-10 / F-17 staff menu panel > menu panel lists items incl. unavailable, toggles availability and adds a drink
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ❯ createFiberFromTypeAndProps ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17
+ ❯ createFiberFromElement ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15
+ ❯ reconcileSingleElement ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23
+ ❯ reconcileChildFibers ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35
+ ❯ reconcileChildren ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28
+ ❯ updateHostRoot ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5
+ ❯ beginWork ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14
+ ❯ beginWork$1 ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  4 failed | 29 passed (33)
+   Start at  13:52:25
+   Duration  736ms (transform 135ms, setup 0ms, collect 1.23s, tests 788ms, environment 3.60s, prepare 433ms)
+

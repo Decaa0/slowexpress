@@ -1,6 +1,6 @@
-# Slow Express — QR table ordering (CPE 334 Project, Theme 4: Ordering) — Sprint 1
+# Slow Express — QR table ordering (CPE 334 Project, Theme 4: Ordering)
 
-Customers scan the QR code on their table, order drinks as a **guest** (or sign in as a **member**), and drag toppings onto the cup to customize. Staff sign in, see incoming orders for their shop and accept them, or reject them with a reason (Lab 7 change CR-01). The product is shop-agnostic (shop, tables, menu and toppings are data); the seeded context is the drink shop **Slow Express**.
+Customers scan the QR code on their table, order drinks as a **guest** (or sign in as a **member**), and drag toppings onto the cup to customize. Staff sign in, see incoming orders for their shop and accept them, or reject them with a reason (Lab 7 change CR-01). Sprint 2 adds the kitchen flow (Start preparing → Served), simulated payment (Mark paid), customer cancel, a public ready board (`/ready/<shopId>`), and a staff Menu tab to edit drinks, toppings and the member promotion. The product is shop-agnostic (shop, tables, menu and toppings are data); the seeded context is the drink shop **Slow Express**.
 
 ## Setup
 ```bash
@@ -26,10 +26,10 @@ See `docs/labs/lab-05/deployment.md` for what each service does.
 
 ## Tests and build
 ```bash
-cd server && npm test        # 39 tests: API/DB integration + readiness + unit + QR sheet (needs the Postgres container above and a test database: docker exec slowexpress-pg psql -U slowexpress -c 'create database slowexpress_test;') (npx tsc --noEmit also passes)
-cd client && npm test        # 10 UI component tests (customizer, refresh, invalid QR)
+cd server && npm test        # 69 tests at Sprint 2: API/DB integration + readiness + unit + QR sheet (needs the Postgres container above and a test database: docker exec slowexpress-pg psql -U slowexpress -c 'create database slowexpress_test;') (npx tsc --noEmit also passes)
+cd client && npm test        # 33 UI component tests at Sprint 2 (customizer, refresh, invalid QR, kitchen/pay/cancel buttons, ready board, menu panel)
 cd client && npx playwright install chromium   # once
-cd client && npm run test:e2e   # AC-29 end to end, isolated temp database, ports 4005/5175
+cd client && npm run test:e2e   # AC-29 + Sprint 2 journeys (order -> served -> paid -> ready board, cancel, 360 px), isolated database, ports 4005/5175
 cd client && npm run build   # type-check + production build
 ```
 
@@ -37,9 +37,12 @@ cd client && npm run build   # type-check + production build
 1. Open a Slow Express table link; tap *Peach Oolong*; drag *Cream Cheese* (and others) onto the cup; the cup picture changes; a 4th topping is refused.
 2. Add to cart, enter a name to be called, place the order; the detail page shows the server-computed total.
 3. Open `/staff`, sign in as `slow@demo.test`, press *Accept*; status becomes ACCEPTED.
+4. Press *Start preparing*, then *Served*, then *Mark paid*; open *Ready board ↗*: the call name is listed.
+5. As the customer, place another order and press *Cancel order* while it is still PLACED.
+6. Staff *Menu* tab: add a drink, turn one off (it leaves the customer menu), set the member promotion to 10 %; a signed-in member's next order shows the promotion.
 
 ## Documents
-`docs/srs.md`, `docs/features.md`, `docs/traceability.md`, `docs/system-sds.md`, `docs/sprints/plan.md`, `docs/sprints/sprint-1/contracts.md` (AC + STS + DoD). TDD evidence in `evidence/` (red before implementation, green after). Screenshots in `evidence/shots/`.
+`docs/srs.md`, `docs/features.md`, `docs/traceability.md`, `docs/system-sds.md`, `docs/sprints/plan.md`, `docs/sprints/sprint-1/contracts.md`, `docs/sprints/sprint-2/contracts.md`, `docs/sprints/sprint-3/contracts.md` (AC + STS + DoD). TDD evidence in `evidence/` (red before implementation, green after). Screenshots in `evidence/shots/`.
 
 ## Configuration
 `server/.env.example` lists `DATABASE_URL`, `JWT_SECRET`, `DEMO_PASSWORD`, `PORT`, `CORS_ORIGIN`. Never commit real secrets. See `docs/labs/lab-05/deployment.md` for the cloud settings.
