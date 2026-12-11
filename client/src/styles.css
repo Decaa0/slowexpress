@@ -160,3 +160,34 @@ nav.tabs a.tab { display: inline-flex; align-items: center; text-decoration: non
 .ready-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 .ready-item { background: #fff; border: 2px solid #F2B300; border-radius: 14px; padding: 14px; text-align: center; }
 .ready-name { display: block; font-size: 1.6em; }
+
+/* Sprint 3 */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.stats b { display: block; font-size: 1.6em; }
+.stats .top { grid-column: 1 / -1; }
+/* F-19 sweetness slider */
+.sweet { margin: 10px 0; max-width: 100%; }
+.sweet-head { display: flex; justify-content: space-between; }
+.sweet-track { position: relative; height: 28px; margin: 6px 10px; cursor: pointer; touch-action: none; outline: none; }
+.sweet-track:focus-visible .sweet-knob { box-shadow: 0 0 0 4px rgba(11, 122, 70, 0.3); }
+.sweet-line { position: absolute; top: 12px; left: 0; right: 0; height: 4px; background: #e5e5e5; border-radius: 2px; }
+.sweet-fill { position: absolute; top: 12px; left: 0; height: 4px; background: #F2B300; border-radius: 2px; }
+.sweet-knob { position: absolute; top: 4px; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; border: 3px solid #0B7A46; transition: left 0.15s; }
+.sweet-points { display: flex; justify-content: space-between; gap: 2px; }
+.sweet-points button { background: none; border: 1px solid #ddd; border-radius: 999px; padding: 2px 6px; font-size: 0.8em; cursor: pointer; }
+.sweet-points button.on { background: #0B7A46; color: #fff; border-color: #0B7A46; }
+/* F-20 cup: short pour and topping drop-in; off with reduced motion */
+.cup-animate .liquid { animation: pour 0.6s ease-out; transform-box: fill-box; transform-origin: bottom; }
+.cup-animate .topping-layer { animation: drop 0.45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes pour { from { transform: scaleY(0.05); } to { transform: scaleY(1); } }
+@keyframes drop { 0% { transform: translateY(-40px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cup-animate .liquid, .cup-animate .topping-layer, .sweet-knob { animation: none; transition: none; } }
+
+
+/* CR-02: pictures on order lines and the edit page */
+.order-lines { list-style: none; padding: 0; margin: 6px 0; }
+.order-lines li, .cart-line { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.line-pic { flex: 0 0 auto; display: inline-flex; background: #fffaf0; border-radius: 10px; padding: 2px 4px; }
+.edit-lines { display: grid; gap: 10px; }
+.edit-line { display: flex; gap: 12px; align-items: center; }
+.edit-info { flex: 1; min-width: 0; }

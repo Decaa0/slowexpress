@@ -1,0 +1,245 @@
+CR-02 UI RED - CR02.test.tsx before the CR-02 UI, 2026-12-10 +0700
+Command: cd client && npx vitest run
+
+npm notice run slowexpress-client@1.0.0 npx
+npm notice run 'vitest' run
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/sx-build/client
+
+ ✓ src/StaleSession.test.tsx (1 test) 55ms
+stderr | src/CR02.test.tsx > CR-02 order lines with pictures and editing > TEST-76 / AC-76: edit a drink in the cup customizer and save; remove another after confirming
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at CR02.test.tsx:48.
+Error: Uncaught [Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.]
+    at reportException (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at createFiberFromTypeAndProps (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17)
+    at createFiberFromElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15)
+    at reconcileSingleElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23)
+    at reconcileChildFibers (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35)
+    at reconcileChildren (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28)
+    at updateHostRoot (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5)
+    at beginWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14)
+    at HTMLUnknownElement.callCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+
+ ❯ src/CR02.test.tsx (2 tests | 2 failed) 57ms
+   × CR-02 order lines with pictures and editing > TEST-75 / AC-75: every order line shows its cup picture with toppings and sweetness; PLACED shows Edit order 47ms
+     → Unable to find an element by: [data-testid="line-pic"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <button>
+        ← Back
+      </button>
+      <h2>
+        Order
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          “Mint” · 
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿110
+         
+         
+         
+        <ul
+          style="margin: 6px 0px;"
+        >
+          <li>
+            1
+            × 
+            Thai Milk Tea
+             · 75% sweet
+             + Boba Pearls
+             — 
+            ฿55
+          </li>
+          <li>
+            1
+            × 
+            Matcha Latte
+             · 50% sweet
+             + Boba Pearls
+             — 
+            ฿55
+          </li>
+        </ul>
+        <div
+          class="card-actions"
+        >
+          <button
+            class="btn ghost"
+          >
+            Cancel order
+          </button>
+        </div>
+      </div>
+      <p
+        data-testid="server-total"
+      >
+        <b>
+          Total (computed by server): 
+          ฿110
+        </b>
+         · Payment: 
+        PENDING
+      </p>
+    </div>
+  </div>
+</body>
+   × CR-02 order lines with pictures and editing > TEST-76 / AC-76: edit a drink in the cup customizer and save; remove another after confirming 9ms
+     → Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ✓ src/ShopBanner.test.tsx (2 tests) 59ms
+ ✓ src/Reject.test.tsx (3 tests) 73ms
+ ✓ src/Orders.test.tsx (2 tests) 78ms
+ ✓ src/Sprint2.test.tsx (4 tests) 117ms
+ ✓ src/OrderDetail.test.tsx (3 tests) 113ms
+ ✓ src/InvalidQr.test.tsx (2 tests) 118ms
+ ✓ src/Customizer.test.tsx (3 tests) 159ms
+ ✓ src/Lab6Defects.test.tsx (4 tests) 183ms
+ ✓ src/Sprint3.test.tsx (6 tests) 205ms
+ ✓ src/Cup.test.tsx (8 tests) 28ms
+ ✓ src/Rewards.test.tsx (1 test) 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/CR02.test.tsx > CR-02 order lines with pictures and editing > TEST-75 / AC-75: every order line shows its cup picture with toppings and sweetness; PLACED shows Edit order
+TestingLibraryElementError: Unable to find an element by: [data-testid="line-pic"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <button>
+        ← Back
+      </button>
+      <h2>
+        Order
+      </h2>
+      <div
+        class="card"
+        data-testid="order-o1"
+      >
+        <b>
+          “Mint” · 
+          Table 
+          SE-1
+        </b>
+         · 
+        Slow Express
+         · 
+        <b
+          data-testid="status"
+        >
+          PLACED
+        </b>
+         · 
+        ฿110
+         
+         
+         
+        <ul
+          style="margin: 6px 0px;"
+        >
+          <li>
+            1
+            × 
+            Thai Milk Tea
+             · 75% sweet
+             + Boba Pearls
+             — 
+            ฿55
+          </li>
+          <li>
+            1
+            × 
+            Matcha Latte
+             · 50% sweet
+             + Boba Pearls
+             — 
+            ฿55
+          </li>
+        </ul>
+        <div
+          class="card-actions"
+        >
+          <button
+            class="btn ghost"
+          >
+            Cancel order
+          </button>
+        </div>
+      </div>
+      <p
+        data-testid="server-total"
+      >
+        <b>
+          Total (computed by server): 
+          ฿110
+        </b>
+         · Payment: 
+        PENDING
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../slowexpress/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/CR02.test.tsx:31:25
+     29|     const onEdit = vi.fn();
+     30|     render(<OrderDetail id="o1" onBack={() => {}} onEdit={onEdit} />);…
+     31|     const pics = screen.getAllByTestId("line-pic");
+       |                         ^
+     32|     expect(pics).toHaveLength(2);
+     33|     const cup1 = within(pics[0]).getByRole("img");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/CR02.test.tsx > CR-02 order lines with pictures and editing > TEST-76 / AC-76: edit a drink in the cup customizer and save; remove another after confirming
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ❯ createFiberFromTypeAndProps ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17
+ ❯ createFiberFromElement ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15
+ ❯ reconcileSingleElement ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23
+ ❯ reconcileChildFibers ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35
+ ❯ reconcileChildren ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28
+ ❯ updateHostRoot ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5
+ ❯ beginWork ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14
+ ❯ beginWork$1 ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 39 passed (41)
+   Start at  13:55:08
+   Duration  1.32s (transform 411ms, setup 0ms, collect 2.83s, tests 1.27s, environment 3.97s, prepare 581ms)
+

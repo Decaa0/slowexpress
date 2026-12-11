@@ -1,0 +1,27 @@
+CR-02 UI GREEN - after the CR-02 UI, 2026-12-10 +0700
+Command: cd client && npx vitest run
+
+npm notice run slowexpress-client@1.0.0 npx
+npm notice run 'vitest' run
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/sx-build/client
+
+ ✓ src/ShopBanner.test.tsx (2 tests) 63ms
+ ✓ src/StaleSession.test.tsx (1 test) 140ms
+ ✓ src/Reject.test.tsx (3 tests) 148ms
+ ✓ src/OrderDetail.test.tsx (3 tests) 213ms
+ ✓ src/Customizer.test.tsx (3 tests) 237ms
+ ✓ src/InvalidQr.test.tsx (2 tests) 241ms
+ ✓ src/Sprint2.test.tsx (4 tests) 252ms
+ ✓ src/Sprint3.test.tsx (6 tests) 320ms
+ ✓ src/Orders.test.tsx (2 tests) 142ms
+ ✓ src/Lab6Defects.test.tsx (4 tests) 320ms
+ ✓ src/CR02.test.tsx (2 tests) 401ms
+ ✓ src/Cup.test.tsx (8 tests) 29ms
+ ✓ src/Rewards.test.tsx (1 test) 29ms
+
+ Test Files  13 passed (13)
+      Tests  41 passed (41)
+   Start at  13:55:09
+   Duration  2.14s (transform 398ms, setup 0ms, collect 2.25s, tests 2.53s, environment 8.92s, prepare 1.41s)
+
