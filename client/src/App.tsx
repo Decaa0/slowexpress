@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { api, ApiError, baht, getSession, setSession, type Menu, type Order, type Rewards, type User } from "./api";
+import { api, ApiError, baht, getSession, setSession, type ManagedDrink, type ManagedTopping, type Menu, type Order, type ReadyBoardData, type Rewards, type User } from "./api";
 import Customizer, { type Config } from "./Customizer";
 import Cup from "./Cup";
 
 export const STAFF_REFRESH_MS = 10_000;
 export const ORDER_REFRESH_MS = 10_000;
+export const READY_REFRESH_MS = 10_000;
 const Err = ({ msg }: { msg: string }) => (msg ? <p role="alert" style={{ color: "#b00020" }}>{msg}</p> : null);
 type Shell = { shop: string; table: string };
 
@@ -22,15 +23,26 @@ function Login({ staff, onDone }: { staff: boolean; onDone: (u: User) => void })
     <button className="btn" type="submit">Sign in</button><Err msg={err} /></form>);
 }
 
-function OrderCard({ o, onAccept, onReject, onOpen }: { o: Order; onAccept?: () => void; onReject?: () => void; onOpen?: () => void }) {
+type CardActions = { onAccept?: () => void; onReject?: () => void; onStatus?: (s: "PREPARING" | "SERVED") => void; onPay?: () => void; onCancel?: () => void; onOpen?: () => void };
+function OrderCard({ o, onAccept, onReject, onStatus, onPay, onCancel, onOpen }: { o: Order } & CardActions) {
+  const payable = ["ACCEPTED", "PREPARING", "SERVED"].includes(o.status) && o.paymentStatus === "PENDING";
   return (<div className="card" data-testid={`order-${o.id}`}>
     <b>{o.callName ? `“${o.callName}” · ` : ""}Table {o.table.label}</b> · {o.shop.name} · <b data-testid="status">{o.status}</b> · {baht(o.totalCents)}{" "}
+    {o.paymentStatus === "PAID" && <span className="paid-badge">Paid</span>}{" "}
+    {o.promotionCents ? <small className="order-reward">Member promotion −{baht(o.promotionCents)}</small> : null}{" "}
     {o.discountCents ? <small className="order-reward">Saved {baht(o.discountCents)} · used {o.pointsRedeemed} points{ o.pointsEarned ? ` · earned ${o.pointsEarned}` : ""}</small> : o.pointsEarned ? <small className="order-reward">Earned {o.pointsEarned} points</small> : null}
     {onOpen && <a href="#" onClick={(e) => { e.preventDefault(); onOpen(); }}>details</a>}
     <ul style={{ margin: "6px 0" }}>{o.items.map((l) => (<li key={l.menuItemId}>{l.quantity}× {l.itemName}{l.toppings.length ? ` + ${l.toppings.map((t) => t.toppingName).join(", ")}` : ""}{l.note ? ` (${l.note})` : ""} — {baht(l.lineTotalCents)}</li>))}</ul>
     {o.status === "REJECTED" && <p className="err" data-testid="rejection">Rejected by the shop: {o.rejectionReason}</p>}
-    {onAccept && o.status === "PLACED" && <button className="btn" onClick={onAccept}>Accept</button>}{" "}
-    {onReject && o.status === "PLACED" && <button onClick={onReject}>Reject</button>}</div>);
+    {o.status === "CANCELLED" && <p className="err">{onAccept ? "Cancelled by the customer." : "You cancelled this order."}</p>}
+    <div className="card-actions">
+      {onAccept && o.status === "PLACED" && <button className="btn" onClick={onAccept}>Accept</button>}
+      {onReject && o.status === "PLACED" && <button onClick={onReject}>Reject</button>}
+      {onStatus && o.status === "ACCEPTED" && <button className="btn" onClick={() => onStatus("PREPARING")}>Start preparing</button>}
+      {onStatus && o.status === "PREPARING" && <button className="btn" onClick={() => onStatus("SERVED")}>Served</button>}
+      {onPay && payable && <button className="btn ghost" onClick={onPay}>Mark paid</button>}
+      {onCancel && o.status === "PLACED" && <button className="btn ghost" onClick={onCancel}>Cancel order</button>}
+    </div></div>);
 }
 
 export function Orders({ staff, onOpen }: { staff: boolean; onOpen: (id: string) => void }) {
@@ -48,11 +60,13 @@ export function Orders({ staff, onOpen }: { staff: boolean; onOpen: (id: string)
     if (reason === null) return;
     setErr(""); try { await api(`/orders/${id}/reject`, { method: "POST", body: { reason } }); await load(); } catch (x) { setErr((x as Error).message); }
   }
-  async function accept(id: string) { setErr(""); try { await api(`/orders/${id}/accept`, { method: "POST" }); await load(); } catch (x) { setErr((x as Error).message); } }
+  const act = async (path: string, body?: unknown) => { setErr(""); try { await api(path, { method: "POST", body }); await load(); } catch (x) { setErr((x as Error).message); } };
+  const accept = (id: string) => act(`/orders/${id}/accept`);
   if (!orders) return <><Err msg={err} /><p>Loading orders…</p></>;
   return (<div><h2>{staff ? "Incoming orders" : "My orders"} {staff && <button onClick={() => load()}>Refresh</button>}</h2><Err msg={err} />
     {orders.length === 0 && <p>No orders yet.</p>}
-    {orders.map((o) => <OrderCard key={o.id} o={o} onOpen={staff ? undefined : () => onOpen(o.id)} onAccept={staff ? () => accept(o.id) : undefined} onReject={staff ? () => reject(o.id) : undefined} />)}</div>);
+    {orders.map((o) => <OrderCard key={o.id} o={o} onOpen={staff ? undefined : () => onOpen(o.id)} onAccept={staff ? () => accept(o.id) : undefined} onReject={staff ? () => reject(o.id) : undefined}
+      onStatus={staff ? (s) => act(`/orders/${o.id}/status`, { status: s }) : undefined} onPay={staff ? () => act(`/orders/${o.id}/pay`) : undefined} />)}</div>);
 }
 
 export function OrderDetail({ id, onBack }: { id: string; onBack: () => void }) {
@@ -68,8 +82,14 @@ export function OrderDetail({ id, onBack }: { id: string; onBack: () => void }) 
     timer = setInterval(load, ORDER_REFRESH_MS);
     return () => { stopped = true; if (timer) clearInterval(timer); };
   }, [id]);
+  // F-09 (BR-22): the customer cancels their own PLACED order after a confirm step; the server checks again
+  async function cancel() {
+    if (!window.confirm("Cancel this order?")) return;
+    setErr(""); try { setO(await api<Order>(`/orders/${id}/cancel`, { method: "POST" })); } catch (x) { setErr((x as Error).message); }
+  }
   return (<div><button onClick={onBack}>← Back</button><h2>Order</h2><Err msg={err} />
-    {o && <><OrderCard o={o} /><p data-testid="server-total"><b>Total (computed by server): {baht(o.totalCents)}</b> · Payment: {o.paymentStatus}</p></>}</div>);
+    {o && <><OrderCard o={o} onCancel={cancel} />
+      <p data-testid="server-total"><b>Total (computed by server): {baht(o.totalCents)}</b> · Payment: {o.paymentStatus}</p></>}</div>);
 }
 
 export function MemberRewards() {
@@ -82,6 +102,58 @@ export function MemberRewards() {
     {err && <Err msg={err} />}
     {rewards?.history.length ? <div><b>Recent rewards</b><ul className="reward-history">{rewards.history.map((h) => <li key={h.id}>{new Date(h.createdAt).toLocaleDateString()} · Earned {h.pointsEarned} points{h.pointsRedeemed ? ` · used ${h.pointsRedeemed} points · saved ${baht(h.discountCents)}` : ""}</li>)}</ul></div> : rewards && <p>No reward activity yet. Place an order to start earning.</p>}
   </section>;
+}
+
+/** F-18 (FR-20): public ready board for a shop, e.g. on a screen at the counter. Refreshes every 10 s. */
+export function ReadyBoard({ shopId }: { shopId: string }) {
+  const [data, setData] = useState<ReadyBoardData | null>(null); const [err, setErr] = useState("");
+  useEffect(() => {
+    let alive = true;
+    const load = () => api<ReadyBoardData>(`/shops/${encodeURIComponent(shopId)}/ready`).then((d) => { if (alive) { setData(d); setErr(""); } }).catch((e) => { if (alive) setErr(e.message); });
+    load(); const t = setInterval(load, READY_REFRESH_MS);
+    return () => { alive = false; clearInterval(t); };
+  }, [shopId]);
+  return (<div className="ready-board"><h2>{data?.shop.name ?? "Orders"} · Ready to pick up</h2><Err msg={err} />
+    {data && data.ready.length === 0 && <p>Nothing ready yet.</p>}
+    <ul className="ready-list">{data?.ready.map((r, i) => (<li key={i} className="ready-item">{r.callName ? <><b className="ready-name">{r.callName}</b> <small>Table {r.tableLabel}</small></> : <b className="ready-name">Table {r.tableLabel}</b>}</li>))}</ul></div>);
+}
+
+const toCents = (s: string) => Math.round(Number(s) * 100);
+
+/** F-10 (FR-12) and F-17 (FR-18): the operator edits the shop's drinks, toppings and member promotion. */
+export function StaffMenu() {
+  const [items, setItems] = useState<ManagedDrink[]>([]); const [toppings, setToppings] = useState<ManagedTopping[]>([]);
+  const [err, setErr] = useState(""); const [ok, setOk] = useState("");
+  const [nd, setNd] = useState({ name: "", category: "", price: "" }); const [nt, setNt] = useState({ name: "", price: "" });
+  const [percent, setPercent] = useState("0");
+  const load = () => api<{ items: ManagedDrink[]; toppings: ManagedTopping[] }>("/menu/manage").then((r) => { setItems(r.items ?? []); setToppings(r.toppings ?? []); }).catch((e) => setErr(e.message));
+  useEffect(() => { load(); api<Menu>("/menu").then((m) => setPercent(String(m.memberDiscountPercent ?? 0))).catch(() => {}); }, []);
+  const run = async (f: () => Promise<unknown>, msg = "") => { setErr(""); setOk(""); try { await f(); setOk(msg); await load(); } catch (x) { setErr((x as Error).message); } };
+  const patchItem = (kind: "items" | "toppings", id: string, body: object) => run(() => api(`/menu/${kind}/${id}`, { method: "PATCH", body }));
+  const editPrice = (kind: "items" | "toppings", id: string, name: string, cents: number) => {
+    const v = window.prompt(`New price for ${name} (THB)`, String(cents / 100)); if (v !== null) patchItem(kind, id, { priceCents: toCents(v) });
+  };
+  return (<div><h2>Menu</h2><Err msg={err} />{ok && <p className="ok">{ok}</p>}
+    <div className="card"><h3>Member promotion</h3><p><small>Signed-in members get this percent off every order (0 = off, max 50). Guests do not.</small></p>
+      <label>Percent <input aria-label="member discount percent" type="number" min={0} max={50} value={percent} onChange={(e) => setPercent(e.target.value)} className="qty" /></label>{" "}
+      <button className="btn" onClick={() => run(() => api("/shop/promotion", { method: "PUT", body: { memberDiscountPercent: Number(percent) } }), "Promotion saved")}>Save promotion</button></div>
+    <div className="card"><h3>Drinks</h3>
+      <table className="manage"><tbody>{items.map((i) => (<tr key={i.id} className={i.available ? "" : "off"}>
+        <td>{i.name}</td><td><small>{i.category}</small></td><td>{baht(i.priceCents)} <button className="link" onClick={() => editPrice("items", i.id, i.name, i.priceCents)}>edit</button></td>
+        <td><label><input type="checkbox" aria-label={`available ${i.name}`} checked={i.available} onChange={() => patchItem("items", i.id, { available: !i.available })} /> on sale</label></td></tr>))}</tbody></table>
+      <form className="add-row" onSubmit={(e) => { e.preventDefault(); run(() => api("/menu/items", { method: "POST", body: { name: nd.name, category: nd.category, priceCents: toCents(nd.price) } }).then(() => setNd({ name: "", category: "", price: "" })), "Drink added"); }}>
+        <input aria-label="new drink name" placeholder="Name" value={nd.name} onChange={(e) => setNd({ ...nd, name: e.target.value })} />
+        <input aria-label="new drink category" placeholder="Category" value={nd.category} onChange={(e) => setNd({ ...nd, category: e.target.value })} />
+        <input aria-label="new drink price" placeholder="Price THB" inputMode="decimal" value={nd.price} onChange={(e) => setNd({ ...nd, price: e.target.value })} className="qty" />
+        <button className="btn" type="submit">Add drink</button></form></div>
+    <div className="card"><h3>Toppings</h3>
+      <table className="manage"><tbody>{toppings.map((t) => (<tr key={t.id} className={t.available ? "" : "off"}>
+        <td>{t.name}</td><td>{baht(t.priceCents)} <button className="link" onClick={() => editPrice("toppings", t.id, t.name, t.priceCents)}>edit</button></td>
+        <td><label><input type="checkbox" aria-label={`available ${t.name}`} checked={t.available} onChange={() => patchItem("toppings", t.id, { available: !t.available })} /> on sale</label></td></tr>))}</tbody></table>
+      <form className="add-row" onSubmit={(e) => { e.preventDefault(); run(() => api("/menu/toppings", { method: "POST", body: { name: nt.name, priceCents: toCents(nt.price) } }).then(() => setNt({ name: "", price: "" })), "Topping added"); }}>
+        <input aria-label="new topping name" placeholder="Name" value={nt.name} onChange={(e) => setNt({ ...nt, name: e.target.value })} />
+        <input aria-label="new topping price" placeholder="Price THB" inputMode="decimal" value={nt.price} onChange={(e) => setNt({ ...nt, price: e.target.value })} className="qty" />
+        <button className="btn" type="submit">Add topping</button></form></div></div>);
 }
 
 function MenuView({ tableCode, onPlaced }: { tableCode: string | null; onPlaced: (id: string) => void }) {
@@ -106,7 +178,9 @@ function MenuView({ tableCode, onPlaced }: { tableCode: string | null; onPlaced:
     } catch (x) { setErr((x as ApiError).message); }
   }
   const editDrink = drinks.find((d) => d.id === editing);
+  const promo = getSession()?.kind === "user" ? menu.memberDiscountPercent ?? 0 : 0;
   return (<div><h2>{menu.shop.name} menu</h2>
+    {promo > 0 && <p className="promo-banner">Member promotion: {promo}% off your order</p>}
     {editDrink && <Customizer key={editDrink.id} drink={editDrink} toppings={menu.toppings} initial={cart.find((c) => c.drink.id === editDrink.id)}
       onClose={() => setEditing(null)} onAdd={(c) => { setCart([...cart.filter((x) => x.drink.id !== c.drink.id), c]); setEditing(null); }} />}
     {menu.categories.length === 0 && <p>No drinks available right now.</p>}
@@ -128,6 +202,8 @@ export default function App() {
   const path = window.location.pathname;
   const qrCode = path.startsWith("/t/") ? decodeURIComponent(path.slice(3)) : null;
   const staffPage = path.startsWith("/staff");
+  const readyShop = path.startsWith("/ready/") ? decodeURIComponent(path.slice(7)) : null;
+  const [staffTab, setStaffTab] = useState<"orders" | "menu">("orders");
   const [tableCode, setTableCode] = useState<string | null>(qrCode ?? sessionStorage.getItem("tableCode"));
   const [shell, setShell] = useState<Shell | null>(null); const [user, setUser] = useState<User | null>(null);
   const [view, setView] = useState<"menu" | "orders" | "login" | { order: string }>(staffPage ? "orders" : "menu");
@@ -171,6 +247,7 @@ export default function App() {
       rerender((n) => n + 1);
     }
   }
+  if (readyShop) return <div className="app"><ReadyBoard shopId={readyShop} /></div>; // F-18: public, no sign in
   if (!ready) return <p>Loading…</p>;
   const staff = user?.role === "OPERATOR";
   return (<div className="app">
@@ -182,7 +259,12 @@ export default function App() {
     {invalidQr && <div role="alert" className="card"><h2 style={{ marginTop: 0 }}>This QR code is not valid</h2>
       <p>It may be damaged or switched off. Please ask the staff for help, or scan the code on another table.</p></div>}
     {staffPage && !staff && <Login staff onDone={(u) => { setUser(u); setView("orders"); }} />}
-    {staffPage && staff && <Orders staff onOpen={() => {}} />}
+    {staffPage && staff && <>
+      <nav className="tabs">{(["orders", "menu"] as const).map((t) => (
+        <button key={t} className={staffTab === t ? "tab on" : "tab"} aria-current={staffTab === t ? "page" : undefined} onClick={() => setStaffTab(t)}>{{ orders: "Orders", menu: "Menu" }[t]}</button>))}
+        {user?.shopId && <a className="tab" href={`/ready/${user.shopId}`} target="_blank" rel="noreferrer">Ready board ↗</a>}</nav>
+      {staffTab === "orders" && <Orders staff onOpen={() => {}} />}
+      {staffTab === "menu" && <StaffMenu />}</>}
     {!staffPage && !invalidQr && !getSession() && <p>Scan a table QR code to start ordering.</p>}
     {!staffPage && !invalidQr && getSession() && <>
       <nav className="tabs"><button className={view === "menu" ? "tab on" : "tab"} aria-current={view === "menu" ? "page" : undefined} onClick={() => setView("menu")}>Menu</button><button className={view === "orders" ? "tab on" : "tab"} aria-current={view === "orders" ? "page" : undefined} onClick={() => setView("orders")}>My orders</button></nav>

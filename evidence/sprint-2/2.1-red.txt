@@ -1,0 +1,223 @@
+Sprint 2 issue 2.1 RED — tests on pre-change code (main d6114b5 + contracts), 2026-11-29 16:47 +0700
+Command: cd server && npx vitest run tests/api/s2-lifecycle.test.ts
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ❯ tests/api/s2-lifecycle.test.ts (7 tests | 7 failed) 1327ms
+   × F-07 kitchen workflow > TEST-40 / AC-40: ACCEPTED -> PREPARING -> SERVED with timestamps 194ms
+     → expected 404 to be 200 // Object.is equality
+   × F-07 kitchen workflow > TEST-41 / AC-41: wrong moves 409, bad body 400, nothing changes 163ms
+     → expected 404 to be 409 // Object.is equality
+   × F-07 kitchen workflow > TEST-42 / AC-42: customers 403, other shop 404 164ms
+     → expected 404 to be 403 // Object.is equality
+   × F-18 ready board > TEST-43 / AC-43: public, only recent SERVED call names of that shop, no private fields 170ms
+     → 
+Invalid `prisma.order.update()` invocation in
+/Users/yoswat/Downloads/lab7/slowexpress/server/tests/api/s2-lifecycle.test.ts:50:56
+
+  47 it("TEST-43 / AC-43: public, only recent SERVED call names of that shop, no private fields", async () => {
+  48   const op = await login("slow@demo.test");
+  49   const serve = async (name: string) => { const id = await accepted(op); await post(`/api/orders/${id}/status`, op, { status: "PREPARING" }); await post(`/api/orders/${id}/status`, op, { status: "SERVED" }); return id; };
+→ 50   const old = await serve("Old"); await prisma.order.update({
+         where: {
+           id: "5dd3f9cd-d9a4-443d-a447-275f30c5f294"
+         },
+         data: {
+           servedAt: new Date("2026-11-29T09:16:21.641Z"),
+           ~~~~~~~~
+           callName: "Old",
+       ?   id?: String | StringFieldUpdateOperationsInput,
+       ?   status?: String | StringFieldUpdateOperationsInput,
+       ?   paymentStatus?: String | StringFieldUpdateOperationsInput,
+       ?   totalCents?: Int | IntFieldUpdateOperationsInput,
+       ?   subtotalCents?: Int | IntFieldUpdateOperationsInput,
+       ?   discountCents?: Int | IntFieldUpdateOperationsInput,
+       ?   pointsRedeemed?: Int | IntFieldUpdateOperationsInput,
+       ?   pointsEarned?: Int | IntFieldUpdateOperationsInput,
+       ?   createdAt?: DateTime | DateTimeFieldUpdateOperationsInput,
+       ?   acceptedAt?: DateTime | NullableDateTimeFieldUpdateOperationsInput | Null,
+       ?   rejectedAt?: DateTime | NullableDateTimeFieldUpdateOperationsInput | Null,
+       ?   rejectionReason?: String | NullableStringFieldUpdateOperationsInput | Null,
+       ?   member?: UserUpdateOneWithoutOrdersNestedInput,
+       ?   guestSession?: GuestSessionUpdateOneWithoutOrdersNestedInput,
+       ?   shop?: ShopUpdateOneRequiredWithoutOrdersNestedInput,
+       ?   table?: DiningTableUpdateOneRequiredWithoutOrdersNestedInput,
+       ?   acceptedBy?: UserUpdateOneWithoutAcceptedNestedInput,
+       ?   rejectedBy?: UserUpdateOneWithoutRejectedOrdersNestedInput,
+       ?   items?: OrderItemUpdateManyWithoutOrderNestedInput
+         }
+       })
+
+Unknown argument `servedAt`. Available options are marked with ?.
+   × F-08 simulated payment > TEST-44 / AC-44: pay rules 164ms
+     → expected 404 to be 409 // Object.is equality
+   × F-09 cancel own order > TEST-45 / AC-45: owner cancels while PLACED; others refused 181ms
+     → expected 404 to be 403 // Object.is equality
+   × F-09 cancel own order > TEST-46 / AC-46: member cancel returns spent points and removes earned points 167ms
+     → expected 404 to be 200 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-07 kitchen workflow > TEST-40 / AC-40: ACCEPTED -> PREPARING -> SERVED with timestamps
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/s2-lifecycle.test.ts:18:22
+     16|     const op = await login("slow@demo.test"); const id = await accepte…
+     17|     const a = await post(`/api/orders/${id}/status`, op, { status: "PR…
+     18|     expect(a.status).toBe(200); expect(a.body.status).toBe("PREPARING"…
+       |                      ^
+     19|     const b = await post(`/api/orders/${id}/status`, op, { status: "SE…
+     20|     expect(b.status).toBe(200); expect(b.body.status).toBe("SERVED");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-07 kitchen workflow > TEST-41 / AC-41: wrong moves 409, bad body 400, nothing changes
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/api/s2-lifecycle.test.ts:26:94
+     24|     const op = await login("slow@demo.test");
+     25|     const placed = await place(await guest());
+     26|     expect((await post(`/api/orders/${placed}/status`, op, { status: "…
+       |                                                                                              ^
+     27|     const id = await accepted(op);
+     28|     expect((await post(`/api/orders/${id}/status`, op, { status: "SERV…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-07 kitchen workflow > TEST-42 / AC-42: customers 403, other shop 404
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api/s2-lifecycle.test.ts:39:89
+     37|   it("TEST-42 / AC-42: customers 403, other shop 404", async () => {
+     38|     const op = await login("slow@demo.test"); const g = await guest();…
+     39|     expect((await post(`/api/orders/${id}/status`, g, { status: "PREPA…
+       |                                                                                         ^
+     40|     expect((await post(`/api/orders/${id}/status`, await login("alice@…
+     41|     expect((await post(`/api/orders/${id}/status`, await login("cafe@d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-18 ready board > TEST-43 / AC-43: public, only recent SERVED call names of that shop, no private fields
+PrismaClientValidationError: 
+Invalid `prisma.order.update()` invocation in
+/Users/yoswat/Downloads/lab7/slowexpress/server/tests/api/s2-lifecycle.test.ts:50:56
+
+  47 it("TEST-43 / AC-43: public, only recent SERVED call names of that shop, no private fields", async () => {
+  48   const op = await login("slow@demo.test");
+  49   const serve = async (name: string) => { const id = await accepted(op); await post(`/api/orders/${id}/status`, op, { status: "PREPARING" }); await post(`/api/orders/${id}/status`, op, { status: "SERVED" }); return id; };
+→ 50   const old = await serve("Old"); await prisma.order.update({
+         where: {
+           id: "5dd3f9cd-d9a4-443d-a447-275f30c5f294"
+         },
+         data: {
+           servedAt: new Date("2026-11-29T09:16:21.641Z"),
+           ~~~~~~~~
+           callName: "Old",
+       ?   id?: String | StringFieldUpdateOperationsInput,
+       ?   status?: String | StringFieldUpdateOperationsInput,
+       ?   paymentStatus?: String | StringFieldUpdateOperationsInput,
+       ?   totalCents?: Int | IntFieldUpdateOperationsInput,
+       ?   subtotalCents?: Int | IntFieldUpdateOperationsInput,
+       ?   discountCents?: Int | IntFieldUpdateOperationsInput,
+       ?   pointsRedeemed?: Int | IntFieldUpdateOperationsInput,
+       ?   pointsEarned?: Int | IntFieldUpdateOperationsInput,
+       ?   createdAt?: DateTime | DateTimeFieldUpdateOperationsInput,
+       ?   acceptedAt?: DateTime | NullableDateTimeFieldUpdateOperationsInput | Null,
+       ?   rejectedAt?: DateTime | NullableDateTimeFieldUpdateOperationsInput | Null,
+       ?   rejectionReason?: String | NullableStringFieldUpdateOperationsInput | Null,
+       ?   member?: UserUpdateOneWithoutOrdersNestedInput,
+       ?   guestSession?: GuestSessionUpdateOneWithoutOrdersNestedInput,
+       ?   shop?: ShopUpdateOneRequiredWithoutOrdersNestedInput,
+       ?   table?: DiningTableUpdateOneRequiredWithoutOrdersNestedInput,
+       ?   acceptedBy?: UserUpdateOneWithoutAcceptedNestedInput,
+       ?   rejectedBy?: UserUpdateOneWithoutRejectedOrdersNestedInput,
+       ?   items?: OrderItemUpdateManyWithoutOrderNestedInput
+         }
+       })
+
+Unknown argument `servedAt`. Available options are marked with ?.
+ ❯ wn node_modules/@prisma/client/runtime/library.js:29:1363
+ ❯ $n.handleRequestError node_modules/@prisma/client/runtime/library.js:121:6958
+ ❯ $n.handleAndLogRequestError node_modules/@prisma/client/runtime/library.js:121:6623
+ ❯ $n.request node_modules/@prisma/client/runtime/library.js:121:6307
+ ❯ l node_modules/@prisma/client/runtime/library.js:130:9633
+ ❯ tests/api/s2-lifecycle.test.ts:50:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-08 simulated payment > TEST-44 / AC-44: pay rules
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/api/s2-lifecycle.test.ts:67:66
+     65|     const op = await login("slow@demo.test"); const g = await guest();
+     66|     const placed = await place(g);
+     67|     expect((await post(`/api/orders/${placed}/pay`, op)).status).toBe(…
+       |                                                                  ^
+     68|     const id = await accepted(op);
+     69|     expect((await post(`/api/orders/${id}/pay`, g)).status).toBe(403);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-09 cancel own order > TEST-45 / AC-45: owner cancels while PLACED; others refused
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api/s2-lifecycle.test.ts:85:65
+     83|     const op = await login("slow@demo.test"); const g = await guest();…
+     84|     expect((await post(`/api/orders/${id}/cancel`, await guest())).sta…
+     85|     expect((await post(`/api/orders/${id}/cancel`, op)).status).toBe(4…
+       |                                                                 ^
+     86|     const c = await post(`/api/orders/${id}/cancel`, g);
+     87|     expect(c.status).toBe(200); expect(c.body.status).toBe("CANCELLED"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/api/s2-lifecycle.test.ts > F-09 cancel own order > TEST-46 / AC-46: member cancel returns spent points and removes earned points
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/s2-lifecycle.test.ts:99:70
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  16:47:20
+   Duration  2.11s (transform 61ms, setup 0ms, collect 191ms, tests 1.33s, environment 0ms, prepare 28ms)
+
