@@ -38,7 +38,7 @@ export function SweetnessSlider({ value, onChange }: { value: number; onChange: 
 }
 
 /** Drag a topping picture onto the cup to add it; tapping a topping also adds it, tapping an added one removes it. */
-export default function Customizer({ drink, toppings, initial, onAdd, onClose }: { drink: Drink; toppings: Topping[]; initial?: Config; onAdd: (c: Config) => void; onClose: () => void }) {
+export default function Customizer({ drink, toppings, initial, onAdd, onClose, saveLabel = "Add to cart" }: { drink: Drink; toppings: Topping[]; initial?: Config; onAdd: (c: Config) => void; onClose: () => void; saveLabel?: string }) {
   const [ids, setIds] = useState<string[]>(initial?.toppingIds ?? []);
   const [qty, setQty] = useState(initial?.quantity ?? 1);
   const [note, setNote] = useState(initial?.note ?? "");
@@ -80,7 +80,7 @@ export default function Customizer({ drink, toppings, initial, onAdd, onClose }:
           <label>Qty <input aria-label="quantity" type="number" min={1} max={10} value={qty} onChange={(e) => setQty(Number(e.target.value))} className="qty" /></label>{" "}
           <label>Note <input aria-label="note" maxLength={100} value={note} onChange={(e) => setNote(e.target.value)} placeholder="less ice…" /></label>
           <p>Estimated: <b data-testid="estimate">{baht(unit * qty)}</b> <small>(the server computes the final price)</small></p>
-          <button className="btn" onClick={() => onAdd({ drink, quantity: qty, toppingIds: ids, note, sweetness })}>Add to cart</button>{" "}
+          <button className="btn" onClick={() => onAdd({ drink, quantity: qty, toppingIds: ids, note, sweetness })}>{saveLabel}</button>{" "}
           <button className="btn ghost" onClick={onClose}>Cancel</button>
         </div>
       </div>

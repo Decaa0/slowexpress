@@ -32,7 +32,7 @@ function OrderCard({ o, onAccept, onReject, onStatus, onPay, onCancel, onOpen }:
     {o.promotionCents ? <small className="order-reward">Member promotion −{baht(o.promotionCents)}</small> : null}{" "}
     {o.discountCents ? <small className="order-reward">Saved {baht(o.discountCents)} · used {o.pointsRedeemed} points{ o.pointsEarned ? ` · earned ${o.pointsEarned}` : ""}</small> : o.pointsEarned ? <small className="order-reward">Earned {o.pointsEarned} points</small> : null}
     {onOpen && <a href="#" onClick={(e) => { e.preventDefault(); onOpen(); }}>details</a>}
-    <ul style={{ margin: "6px 0" }}>{o.items.map((l) => (<li key={l.menuItemId}>{l.quantity}× {l.itemName}{l.sweetness !== undefined ? ` · ${l.sweetness}% sweet` : ""}{l.toppings.length ? ` + ${l.toppings.map((t) => t.toppingName).join(", ")}` : ""}{l.note ? ` (${l.note})` : ""} — {baht(l.lineTotalCents)}</li>))}</ul>
+    <ul className="order-lines">{o.items.map((l) => (<li key={l.id ?? l.menuItemId}>{l.imageKey && <span className="line-pic" data-testid="line-pic"><Cup height={64} drinkKey={l.imageKey} toppings={l.toppings.map((t) => t.imageKey ?? "")} sweetness={l.sweetness} /></span>}<span>{l.quantity}× {l.itemName}{l.sweetness !== undefined ? ` · ${l.sweetness}% sweet` : ""}{l.toppings.length ? ` + ${l.toppings.map((t) => t.toppingName).join(", ")}` : ""}{l.note ? ` (${l.note})` : ""} — {baht(l.lineTotalCents)}</span></li>))}</ul>
     {o.status === "REJECTED" && <p className="err" data-testid="rejection">Rejected by the shop: {o.rejectionReason}</p>}
     {o.status === "CANCELLED" && <p className="err">{onAccept ? "Cancelled by the customer." : "You cancelled this order."}</p>}
     <div className="card-actions">
@@ -69,7 +69,7 @@ export function Orders({ staff, onOpen }: { staff: boolean; onOpen: (id: string)
       onStatus={staff ? (s) => act(`/orders/${o.id}/status`, { status: s }) : undefined} onPay={staff ? () => act(`/orders/${o.id}/pay`) : undefined} />)}</div>);
 }
 
-export function OrderDetail({ id, onBack, onAddMore }: { id: string; onBack: () => void; onAddMore?: (id: string) => void }) {
+export function OrderDetail({ id, onBack, onAddMore, onEdit }: { id: string; onBack: () => void; onAddMore?: (id: string) => void; onEdit?: (id: string) => void }) {
   const [o, setO] = useState<Order | null>(null); const [err, setErr] = useState("");
   useEffect(() => {
     let stopped = false; let timer: ReturnType<typeof setInterval> | undefined;
@@ -89,7 +89,9 @@ export function OrderDetail({ id, onBack, onAddMore }: { id: string; onBack: () 
   }
   return (<div><button onClick={onBack}>← Back</button><h2>Order</h2><Err msg={err} />
     {o && <><OrderCard o={o} onCancel={cancel} />
-      {onAddMore && o.status === "PLACED" && <button className="btn ghost" onClick={() => onAddMore(o.id)}>Add more drinks</button>}
+      {o.status === "PLACED" && <div className="card-actions">
+        {onEdit && <button className="btn" onClick={() => onEdit(o.id)}>Edit order</button>}
+        {onAddMore && <button className="btn ghost" onClick={() => onAddMore(o.id)}>Add more drinks</button>}</div>}
       <p data-testid="server-total"><b>Total (computed by server): {baht(o.totalCents)}</b> · Payment: {o.paymentStatus}</p></>}</div>);
 }
 
@@ -103,6 +105,42 @@ export function MemberRewards() {
     {err && <Err msg={err} />}
     {rewards?.history.length ? <div><b>Recent rewards</b><ul className="reward-history">{rewards.history.map((h) => <li key={h.id}>{new Date(h.createdAt).toLocaleDateString()} · Earned {h.pointsEarned} points{h.pointsRedeemed ? ` · used ${h.pointsRedeemed} points · saved ${baht(h.discountCents)}` : ""}</li>)}</ul></div> : rewards && <p>No reward activity yet. Place an order to start earning.</p>}
   </section>;
+}
+
+/** CR-02 F-21 (FR-24, BR-30): change or remove drinks of a PLACED order in the same cup customizer. The server re-checks everything. */
+export function EditOrder({ id, onDone, tableCode }: { id: string; onDone: () => void; tableCode?: string | null }) {
+  const [o, setO] = useState<Order | null>(null); const [menu, setMenu] = useState<Menu | null>(null);
+  const [editing, setEditing] = useState<string | null>(null); const [err, setErr] = useState("");
+  useEffect(() => {
+    api<Order>(`/orders/${id}`).then(setO).catch((e) => setErr(e.message));
+    api<Menu>(`/menu${getSession()?.kind === "user" && tableCode ? `?tableCode=${tableCode}` : ""}`).then(setMenu).catch((e) => setErr(e.message));
+  }, [id]);
+  if (!o || !menu) return <><Err msg={err} /><p>Loading…</p></>;
+  const drinks = menu.categories.flatMap((c) => c.items);
+  const line = o.items.find((l) => l.id === editing);
+  const save = async (lineId: string, c: Config) => {
+    setErr("");
+    try { setO(await api<Order>(`/orders/${id}/items/${lineId}`, { method: "PATCH", body: { quantity: c.quantity, toppingIds: c.toppingIds, sweetness: c.sweetness, note: c.note || null } })); setEditing(null); }
+    catch (x) { setErr((x as Error).message); }
+  };
+  const remove = async (lineId: string, name: string) => {
+    if (!window.confirm(`Remove ${name} from the order?`)) return;
+    setErr(""); try { setO(await api<Order>(`/orders/${id}/items/${lineId}`, { method: "DELETE" })); } catch (x) { setErr((x as Error).message); }
+  };
+  if (o.status !== "PLACED") return <div><h2>Edit order</h2><p>The shop has already taken this order ({o.status}), so it can no longer be changed.</p><button className="btn" onClick={onDone}>Back to the order</button></div>;
+  return (<div><h2>Edit order</h2><p><small>Tap Change to open the cup again. You can edit until the shop accepts the order.</small></p><Err msg={err} />
+    {line && <Customizer key={line.id} saveLabel="Save changes" toppings={menu.toppings}
+      drink={drinks.find((d) => d.id === line.menuItemId) ?? { id: line.menuItemId, name: line.itemName, priceCents: line.unitPriceCents, imageKey: line.imageKey ?? "" }}
+      initial={{ drink: drinks.find((d) => d.id === line.menuItemId)!, quantity: line.quantity, toppingIds: line.toppings.map((t) => t.toppingId), note: line.note ?? "", sweetness: line.sweetness ?? 100 }}
+      onClose={() => setEditing(null)} onAdd={(c) => save(line.id!, c)} />}
+    <div className="edit-lines">{o.items.map((l) => (
+      <div key={l.id} className="card edit-line" data-testid={`edit-line-${l.id}`}>
+        <Cup height={110} drinkKey={l.imageKey ?? ""} toppings={l.toppings.map((t) => t.imageKey ?? "")} sweetness={l.sweetness} />
+        <div className="edit-info"><b>{l.quantity}× {l.itemName}</b><br /><small>{l.sweetness ?? 100}% sweet{l.toppings.length ? ` · ${l.toppings.map((t) => t.toppingName).join(", ")}` : ""}{l.note ? ` · ${l.note}` : ""}</small><br />{baht(l.lineTotalCents)}
+          <div className="card-actions"><button className="btn" onClick={() => setEditing(l.id!)}>Change</button>{o.items.length > 1 && <button className="btn ghost" onClick={() => remove(l.id!, l.itemName)}>Remove</button>}</div></div>
+      </div>))}</div>
+    <p data-testid="server-total"><b>Total (computed by server): {baht(o.totalCents)}</b></p>
+    <button className="btn" onClick={onDone}>Done</button></div>);
 }
 
 /** F-18 (FR-20): public ready board for a shop, e.g. on a screen at the counter. Refreshes every 10 s. */
@@ -224,8 +262,8 @@ function MenuView({ tableCode, onPlaced, addTo }: { tableCode: string | null; on
           <span className="drink-pic"><Cup height={122} drinkKey={d.imageKey} toppings={cart.find((c) => c.drink.id === d.id)?.toppingIds.map((id) => tById.get(id)!.imageKey) ?? []} /></span>
           <span className="drink-name">{d.name}</span><b className="drink-price">{baht(d.priceCents)}</b></button>))}</div></section>))}
     <div className="card"><h3>Cart</h3>{cart.length === 0 && <p>Your cart is empty. Tap a drink.</p>}
-      {cart.map((c) => (<div key={c.drink.id}>{c.quantity}× {c.drink.name} · {c.sweetness}% sweet{c.toppingIds.length ? ` + ${c.toppingIds.map((id) => tById.get(id)?.name).join(", ")}` : ""} — {baht(lineTotal(c))}{" "}
-        <a href="#" onClick={(e) => { e.preventDefault(); setCart(cart.filter((x) => x !== c)); }}>remove</a></div>))}
+      {cart.map((c) => (<div key={c.drink.id} className="cart-line"><span className="line-pic"><Cup height={56} drinkKey={c.drink.imageKey} toppings={c.toppingIds.map((id) => tById.get(id)?.imageKey ?? "")} sweetness={c.sweetness} /></span><span>{c.quantity}× {c.drink.name} · {c.sweetness}% sweet{c.toppingIds.length ? ` + ${c.toppingIds.map((id) => tById.get(id)?.name).join(", ")}` : ""} — {baht(lineTotal(c))}{" "}
+        <a href="#" onClick={(e) => { e.preventDefault(); setCart(cart.filter((x) => x !== c)); }}>remove</a></span></div>))}
       {!addTo && <p><label>Name for calling you <input aria-label="call name" maxLength={20} value={callName} onChange={(e) => setCallName(e.target.value)} placeholder="e.g. Mint" /></label></p>}
       <p>Estimated subtotal: <b>{baht(estimate)}</b> <small>(the server computes the final price)</small></p>
       {!addTo && getSession()?.kind === "user" && rewards && <div className="redeem-box"><label><input type="checkbox" aria-label="Use reward points" disabled={rewards.points === 0 || estimate === 0} checked={redeemPoints} onChange={(e) => setRedeemPoints(e.target.checked)} /> Use points ({rewards.points} available)</label><small>100 points = ฿10 off. Discount applies to this order only.</small>{redeemPoints && <p className="redeem-preview">Using {pointsRedeemedPreview} points · discount −{baht(discountPreview)} · total {baht(Math.max(0, estimate - discountPreview))}</p>}</div>}
@@ -240,7 +278,7 @@ export default function App() {
   const [staffTab, setStaffTab] = useState<"orders" | "menu" | "tables" | "today">("orders");
   const [tableCode, setTableCode] = useState<string | null>(qrCode ?? sessionStorage.getItem("tableCode"));
   const [shell, setShell] = useState<Shell | null>(null); const [user, setUser] = useState<User | null>(null);
-  const [view, setView] = useState<"menu" | "orders" | "login" | { order: string } | { add: string }>(staffPage ? "orders" : "menu");
+  const [view, setView] = useState<"menu" | "orders" | "login" | { order: string } | { add: string } | { edit: string }>(staffPage ? "orders" : "menu");
   const [, rerender] = useState(0); const [err, setErr] = useState(""); const [ready, setReady] = useState(false); const [invalidQr, setInvalidQr] = useState(false);
 
   useEffect(() => {
@@ -308,6 +346,7 @@ export default function App() {
       {view === "menu" && <MenuView tableCode={tableCode} onPlaced={(id) => setView({ order: id })} />}
       {typeof view === "object" && "add" in view && <MenuView key={view.add} tableCode={tableCode} addTo={view.add} onPlaced={(id) => setView({ order: id })} />}
       {view === "orders" && <Orders staff={false} onOpen={(id) => setView({ order: id })} />}
-      {typeof view === "object" && "order" in view && <OrderDetail id={view.order} onBack={() => setView("orders")} onAddMore={(id) => setView({ add: id })} />}</>}
+      {typeof view === "object" && "order" in view && <OrderDetail id={view.order} onBack={() => setView("orders")} onAddMore={(id) => setView({ add: id })} onEdit={(id) => setView({ edit: id })} />}
+      {typeof view === "object" && "edit" in view && <EditOrder id={view.edit} tableCode={tableCode} onDone={() => setView({ order: view.edit })} />}</>}
   </div>);
 }

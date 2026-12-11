@@ -183,3 +183,11 @@ nav.tabs a.tab { display: inline-flex; align-items: center; text-decoration: non
 @keyframes drop { 0% { transform: translateY(-40px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .cup-animate .liquid, .cup-animate .topping-layer, .sweet-knob { animation: none; transition: none; } }
 
+
+/* CR-02: pictures on order lines and the edit page */
+.order-lines { list-style: none; padding: 0; margin: 6px 0; }
+.order-lines li, .cart-line { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.line-pic { flex: 0 0 auto; display: inline-flex; background: #fffaf0; border-radius: 10px; padding: 2px 4px; }
+.edit-lines { display: grid; gap: 10px; }
+.edit-line { display: flex; gap: 12px; align-items: center; }
+.edit-info { flex: 1; min-width: 0; }
