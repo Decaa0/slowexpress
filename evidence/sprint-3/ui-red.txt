@@ -1,0 +1,1055 @@
+Sprint 3 UI RED - Sprint3.test.tsx on the Sprint 2 client, 2026-12-10 +0700
+Command: cd client && npx vitest run
+
+npm notice run slowexpress-client@1.0.0 npx
+npm notice run 'vitest' run
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/sx-build/client
+
+ ✓ src/StaleSession.test.tsx (1 test) 38ms
+ ✓ src/ShopBanner.test.tsx (2 tests) 43ms
+ ✓ src/Reject.test.tsx (3 tests) 57ms
+ ✓ src/Cup.test.tsx (8 tests) 76ms
+ ✓ src/Orders.test.tsx (2 tests) 85ms
+ ✓ src/InvalidQr.test.tsx (2 tests) 101ms
+ ✓ src/OrderDetail.test.tsx (3 tests) 105ms
+ ✓ src/Sprint2.test.tsx (4 tests) 106ms
+ ✓ src/Customizer.test.tsx (3 tests) 137ms
+ ✓ src/Lab6Defects.test.tsx (4 tests) 169ms
+stderr | src/Sprint3.test.tsx > F-11 / F-12 staff panels > tables panel adds a table and regenerates a code
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at Sprint3.test.tsx:39.
+Error: Uncaught [Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.]
+    at reportException (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at createFiberFromTypeAndProps (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17)
+    at createFiberFromElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15)
+    at reconcileSingleElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23)
+    at reconcileChildFibers (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35)
+    at reconcileChildren (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28)
+    at updateHostRoot (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5)
+    at beginWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14)
+    at HTMLUnknownElement.callCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+
+stderr | src/Sprint3.test.tsx > F-11 / F-12 staff panels > today panel shows the daily summary
+Warning: React.jsx: type is invalid -- expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+
+Check your code at Sprint3.test.tsx:49.
+Error: Uncaught [Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.]
+    at reportException (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/helpers/runtime-script-errors.js:66:24)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:353:9)
+    at invokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:286:3)
+    at HTMLUnknownElementImpl._dispatch (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:233:9)
+    at HTMLUnknownElementImpl.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:104:17)
+    at HTMLUnknownElement.dispatchEvent (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventTarget.js:241:34)
+    at Object.invokeGuardedCallbackDev (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4213:16)
+    at invokeGuardedCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4277:31)
+    at beginWork$1 (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27490:7)
+    at performUnitOfWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12) Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+    at createFiberFromTypeAndProps (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17)
+    at createFiberFromElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15)
+    at reconcileSingleElement (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23)
+    at reconcileChildFibers (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35)
+    at reconcileChildren (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28)
+    at updateHostRoot (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5)
+    at beginWork (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14)
+    at HTMLUnknownElement.callCallback (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:4164:14)
+    at HTMLUnknownElement.callTheUserObjectsOperation (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/generated/EventListener.js:26:30)
+    at innerInvokeEventListeners (/Users/yoswat/Downloads/lab7/slowexpress/client/node_modules/jsdom/lib/jsdom/living/events/EventTarget-impl.js:350:25)
+
+ ❯ src/Sprint3.test.tsx (6 tests | 6 failed) 207ms
+   × TEST-68 / AC-68 sweetness is shown to staff and customer > staff card and customer detail show each line's sweetness 47ms
+     → Unable to find an element with the text: /75% sweet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<div
+  class="card"
+  data-testid="order-a"
+>
+  <b>
+    “Mint” · 
+    Table 
+    SE-1
+  </b>
+   · 
+  Slow Express
+   · 
+  <b
+    data-testid="status"
+  >
+    ACCEPTED
+  </b>
+   · 
+  ฿45
+   
+   
+   
+  <ul
+    style="margin: 6px 0px;"
+  >
+    <li>
+      1
+      × 
+      Thai Milk Tea
+       — 
+      ฿45
+    </li>
+  </ul>
+  <div
+    class="card-actions"
+  >
+    <button
+      class="btn"
+    >
+      Start preparing
+    </button>
+    <button
+      class="btn ghost"
+    >
+      Mark paid
+    </button>
+  </div>
+</div>
+   × F-11 / F-12 staff panels > tables panel adds a table and regenerates a code 9ms
+     → Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+   × F-11 / F-12 staff panels > today panel shows the daily summary 1ms
+     → Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+   × F-19 sweetness slider (TEST-68 UI) and F-20 cup (TEST-69, TEST-70) > slider snaps to 0/25/50/75/100 with keys and taps, the cup follows, the cart line carries it 138ms
+     → Unable to find an accessible element with the role "slider" and name "sweetness"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Customize Thai Milk Tea":
+  <div
+    aria-label="Customize Thai Milk Tea"
+    class="customizer"
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Thai Milk Tea — ฿45":
+  <h3
+    class="cz-title"
+  />
+
+  --------------------------------------------------
+  img:
+
+  Name "cup thai-milk-tea with no toppings":
+  <svg
+    aria-label="cup thai-milk-tea with no toppings"
+    data-toppings=""
+    height="220"
+    role="img"
+    viewBox="0 0 140 220"
+    width="140"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "quantity":
+  <input
+    aria-label="quantity"
+    class="qty"
+    max="10"
+    min="1"
+    type="number"
+    value="1"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "note":
+  <input
+    aria-label="note"
+    maxlength="100"
+    placeholder="less ice, 50% sweet…"
+    value=""
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Add to cart":
+  <button
+    class="btn"
+  />
+
+  Name "Cancel":
+  <button
+    class="btn ghost"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Customize Thai Milk Tea"
+      class="customizer"
+      role="dialog"
+    >
+      <h3
+        class="cz-title"
+      >
+        Thai Milk Tea
+         — 
+        ฿45
+      </h3>
+      <div
+        class="cz-body"
+      >
+        <div
+          class="cup-drop"
+          data-testid="cup-drop"
+        >
+          <svg
+            aria-label="cup thai-milk-tea with no toppings"
+            data-toppings=""
+            height="220"
+            role="img"
+            viewBox="0 0 140 220"
+            width="140"
+          >
+            <defs>
+              <clippath
+                id="r0-clip"
+              >
+                <path
+                  d="M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z"
+                />
+              </clippath>
+              <lineargradient
+                id="r0-shade"
+                x1="0"
+                x2="0"
+                y1="0"
+                y2="1"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#fff"
+                  stop-opacity="0.38"
+                />
+                <stop
+                  offset="0.5"
+                  stop-color="#fff"
+                  stop-opacity="0"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#000"
+                  stop-opacity="0.16"
+                />
+              </lineargradient>
+              <lineargradient
+                id="r0-glass"
+                x1="0"
+                x2="1"
+                y1="0"
+                y2="0"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#fff"
+                  stop-opacity="0.95"
+                />
+                <stop
+                  offset="0.5"
+                  stop-color="#f2f8f5"
+                  stop-opacity="0.7"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#e6efe9"
+                  stop-opacity="0.95"
+                />
+              </lineargradient>
+              <radialgradient
+                cx="0.5"
+                cy="0.5"
+                id="r0-ground"
+                r="0.5"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#B07A00"
+                  stop-opacity="0.22"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#0B7A46"
+                  stop-opacity="0"
+                />
+              </radialgradient>
+            </defs>
+            <ellipse
+              cx="70"
+              cy="212"
+              fill="url(#r0-ground)"
+              rx="44"
+              ry="6"
+            />
+            <line
+              stroke="#E8A200"
+              stroke-linecap="round"
+              stroke-width="7"
+              x1="92"
+              x2="84"
+              y1="2"
+              y2="120"
+            />
+            <line
+              opacity="0.7"
+              stroke="#fff"
+              stroke-dasharray="5 7"
+              stroke-linecap="round"
+              stroke-width="2"
+              x1="92"
+              x2="84"
+              y1="2"
+              y2="120"
+            />
+            <path
+              d="M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z"
+              fill="url(#r0-glass)"
+            />
+            <g
+              clip-path="url(#r0-clip)"
+            >
+              <rect
+                data-testid="liquid"
+                fill="#e39a52"
+                height="170"
+                width="120"
+                x="10"
+                y="56"
+              />
+              <rect
+                fill="url(#r0-shade)"
+                height="170"
+                width="120"
+                x="10"
+                y="56"
+              />
+              <g
+                fill="#fff"
+                fill-opacity="0.28"
+                stroke="#fff"
+                stroke-opacity="0.6"
+                stroke-width="1"
+              >
+                <rect
+                  height="22"
+                  rx="6"
+                  transform="rotate(-12 41 75)"
+                  width="22"
+                  x="30"
+                  y="64"
+                />
+                <rect
+                  height="20"
+                  rx="6"
+                  transform="rotate(10 96 78)"
+                  width="20"
+                  x="86"
+                  y="68"
+                />
+                <rect
+                  height="18"
+                  rx="5"
+                  transform="rotate(-6 67 97)"
+                  width="18"
+                  x="58"
+                  y="88"
+                />
+              </g>
+              <path
+                d="M30 54 L42 54 L39 192 L36 192 Z"
+                fill="#fff"
+                fill-opacity="0.38"
+              />
+              <path
+                d="M104 58 L108 58 L103 150 L100 150 Z"
+                fill="#fff"
+                fill-opacity="0.22"
+              />
+            </g>
+            <path
+              d="M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z"
+              fill="none"
+              stroke="#9db2a8"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            />
+            <path
+              d="M20 44 Q20 18 70 16 Q120 18 120 44 Z"
+              fill="#fff"
+              fill-opacity="0.5"
+              stroke="#9db2a8"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            />
+            <path
+              d="M34 36 Q38 24 56 22"
+              fill="none"
+              opacity="0.8"
+              stroke="#fff"
+              stroke-linecap="round"
+              stroke-width="3"
+            />
+            <rect
+              fill="#e2ece6"
+              height="10"
+              rx="5"
+              stroke="#9db2a8"
+              stroke-width="2"
+              width="108"
+              x="16"
+              y="40"
+            />
+            <line
+              stroke="#E8A200"
+              stroke-linecap="round"
+              stroke-width="7"
+              x1="92"
+              x2="90"
+              y1="2"
+              y2="32"
+            />
+            <line
+              opacity="0.7"
+              stroke="#fff"
+              stroke-dasharray="5 7"
+              stroke-linecap="round"
+              stroke-width="2"
+              x1="92"
+              x2="90"
+              y1="2"
+              y2="32"
+            />
+          </svg>
+          <div
+            class="cup-hint"
+          >
+            Drag a topping here
+          </div>
+        </div>
+        <div
+          class="cz-side"
+        >
+          <b>
+            Toppings
+          </b>
+          <div
+            class="topping-list"
+          />
+          <label>
+            Qty 
+            <input
+              aria-label="quantity"
+              class="qty"
+              max="10"
+              min="1"
+              type="number"
+              value="1"
+            />
+          </label>
+           
+          <label>
+            Note 
+            <input
+              aria-label="note"
+              maxlength="100"
+              placeholder="less ice, 50% sweet…"
+              value=""
+            />
+          </label>
+          <p>
+            Estimated: 
+            <b
+              data-testid="estimate"
+            >
+              ฿45
+            </b>
+             
+            <small>
+              (the server computes the final price)
+            </small>
+          </p>
+          <button
+            class="btn"
+          >
+            Add to cart
+          </button>
+           
+          <button
+            class="btn ghost"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+   × F-19 sweetness slider (TEST-68 UI) and F-20 cup (TEST-69, TEST-70) > cup colour per drink, toppings in their layer, sweeter = richer colour 9ms
+     → expected '#9bc17a' to be '#829e46' // Object.is equality
+   × F-19 sweetness slider (TEST-68 UI) and F-20 cup (TEST-69, TEST-70) > animates the pour and drop-in, but not with reduced motion 3ms
+     → expected false to be true // Object.is equality
+ ✓ src/Rewards.test.tsx (1 test) 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/Sprint3.test.tsx > TEST-68 / AC-68 sweetness is shown to staff and customer > staff card and customer detail show each line's sweetness
+TestingLibraryElementError: Unable to find an element with the text: /75% sweet/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<div
+  class="card"
+  data-testid="order-a"
+>
+  <b>
+    “Mint” · 
+    Table 
+    SE-1
+  </b>
+   · 
+  Slow Express
+   · 
+  <b
+    data-testid="status"
+  >
+    ACCEPTED
+  </b>
+   · 
+  ฿45
+   
+   
+   
+  <ul
+    style="margin: 6px 0px;"
+  >
+    <li>
+      1
+      × 
+      Thai Milk Tea
+       — 
+      ฿45
+    </li>
+  </ul>
+  <div
+    class="card-actions"
+  >
+    <button
+      class="btn"
+    >
+      Start preparing
+    </button>
+    <button
+      class="btn ghost"
+    >
+      Mark paid
+    </button>
+  </div>
+</div>
+ ❯ Object.getElementError ../../slowexpress/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Sprint3.test.tsx:28:50
+     26|     stub({ "/api/orders": [order({ id: "a", status: "ACCEPTED" })] });
+     27|     render(<Orders staff onOpen={() => {}} />); await flush();
+     28|     expect(within(screen.getByTestId("order-a")).getByText(/75% sweet/…
+       |                                                  ^
+     29|     cleanup(); stub({ "/api/orders/o1": order({}) });
+     30|     render(<OrderDetail id="o1" onBack={() => {}} />); await flush();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/Sprint3.test.tsx > F-11 / F-12 staff panels > tables panel adds a table and regenerates a code
+ FAIL  src/Sprint3.test.tsx > F-11 / F-12 staff panels > today panel shows the daily summary
+Error: Element type is invalid: expected a string (for built-in components) or a class/function (for composite components) but got: undefined. You likely forgot to export your component from the file it's defined in, or you might have mixed up default and named imports.
+ ❯ createFiberFromTypeAndProps ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28478:17
+ ❯ createFiberFromElement ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:28504:15
+ ❯ reconcileSingleElement ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:13986:23
+ ❯ reconcileChildFibers ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:14044:35
+ ❯ reconcileChildren ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19193:28
+ ❯ updateHostRoot ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:19912:5
+ ❯ beginWork ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:21654:14
+ ❯ beginWork$1 ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:27465:14
+ ❯ performUnitOfWork ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26599:12
+ ❯ workLoopSync ../../slowexpress/client/node_modules/react-dom/cjs/react-dom.development.js:26505:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/Sprint3.test.tsx > F-19 sweetness slider (TEST-68 UI) and F-20 cup (TEST-69, TEST-70) > slider snaps to 0/25/50/75/100 with keys and taps, the cup follows, the cart line carries it
+TestingLibraryElementError: Unable to find an accessible element with the role "slider" and name "sweetness"
+
+Here are the accessible roles:
+
+  dialog:
+
+  Name "Customize Thai Milk Tea":
+  <div
+    aria-label="Customize Thai Milk Tea"
+    class="customizer"
+    role="dialog"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Thai Milk Tea — ฿45":
+  <h3
+    class="cz-title"
+  />
+
+  --------------------------------------------------
+  img:
+
+  Name "cup thai-milk-tea with no toppings":
+  <svg
+    aria-label="cup thai-milk-tea with no toppings"
+    data-toppings=""
+    height="220"
+    role="img"
+    viewBox="0 0 140 220"
+    width="140"
+  />
+
+  --------------------------------------------------
+  spinbutton:
+
+  Name "quantity":
+  <input
+    aria-label="quantity"
+    class="qty"
+    max="10"
+    min="1"
+    type="number"
+    value="1"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "note":
+  <input
+    aria-label="note"
+    maxlength="100"
+    placeholder="less ice, 50% sweet…"
+    value=""
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Add to cart":
+  <button
+    class="btn"
+  />
+
+  Name "Cancel":
+  <button
+    class="btn ghost"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Customize Thai Milk Tea"
+      class="customizer"
+      role="dialog"
+    >
+      <h3
+        class="cz-title"
+      >
+        Thai Milk Tea
+         — 
+        ฿45
+      </h3>
+      <div
+        class="cz-body"
+      >
+        <div
+          class="cup-drop"
+          data-testid="cup-drop"
+        >
+          <svg
+            aria-label="cup thai-milk-tea with no toppings"
+            data-toppings=""
+            height="220"
+            role="img"
+            viewBox="0 0 140 220"
+            width="140"
+          >
+            <defs>
+              <clippath
+                id="r0-clip"
+              >
+                <path
+                  d="M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z"
+                />
+              </clippath>
+              <lineargradient
+                id="r0-shade"
+                x1="0"
+                x2="0"
+                y1="0"
+                y2="1"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#fff"
+                  stop-opacity="0.38"
+                />
+                <stop
+                  offset="0.5"
+                  stop-color="#fff"
+                  stop-opacity="0"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#000"
+                  stop-opacity="0.16"
+                />
+              </lineargradient>
+              <lineargradient
+                id="r0-glass"
+                x1="0"
+                x2="1"
+                y1="0"
+                y2="0"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#fff"
+                  stop-opacity="0.95"
+                />
+                <stop
+                  offset="0.5"
+                  stop-color="#f2f8f5"
+                  stop-opacity="0.7"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#e6efe9"
+                  stop-opacity="0.95"
+                />
+              </lineargradient>
+              <radialgradient
+                cx="0.5"
+                cy="0.5"
+                id="r0-ground"
+                r="0.5"
+              >
+                <stop
+                  offset="0"
+                  stop-color="#B07A00"
+                  stop-opacity="0.22"
+                />
+                <stop
+                  offset="1"
+                  stop-color="#0B7A46"
+                  stop-opacity="0"
+                />
+              </radialgradient>
+            </defs>
+            <ellipse
+              cx="70"
+              cy="212"
+              fill="url(#r0-ground)"
+              rx="44"
+              ry="6"
+            />
+            <line
+              stroke="#E8A200"
+              stroke-linecap="round"
+              stroke-width="7"
+              x1="92"
+              x2="84"
+              y1="2"
+              y2="120"
+            />
+            <line
+              opacity="0.7"
+              stroke="#fff"
+              stroke-dasharray="5 7"
+              stroke-linecap="round"
+              stroke-width="2"
+              x1="92"
+              x2="84"
+              y1="2"
+              y2="120"
+            />
+            <path
+              d="M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z"
+              fill="url(#r0-glass)"
+            />
+            <g
+              clip-path="url(#r0-clip)"
+            >
+              <rect
+                data-testid="liquid"
+                fill="#e39a52"
+                height="170"
+                width="120"
+                x="10"
+                y="56"
+              />
+              <rect
+                fill="url(#r0-shade)"
+                height="170"
+                width="120"
+                x="10"
+                y="56"
+              />
+              <g
+                fill="#fff"
+                fill-opacity="0.28"
+                stroke="#fff"
+                stroke-opacity="0.6"
+                stroke-width="1"
+              >
+                <rect
+                  height="22"
+                  rx="6"
+                  transform="rotate(-12 41 75)"
+                  width="22"
+                  x="30"
+                  y="64"
+                />
+                <rect
+                  height="20"
+                  rx="6"
+                  transform="rotate(10 96 78)"
+                  width="20"
+                  x="86"
+                  y="68"
+                />
+                <rect
+                  height="18"
+                  rx="5"
+                  transform="rotate(-6 67 97)"
+                  width="18"
+                  x="58"
+                  y="88"
+                />
+              </g>
+              <path
+                d="M30 54 L42 54 L39 192 L36 192 Z"
+                fill="#fff"
+                fill-opacity="0.38"
+              />
+              <path
+                d="M104 58 L108 58 L103 150 L100 150 Z"
+                fill="#fff"
+                fill-opacity="0.22"
+              />
+            </g>
+            <path
+              d="M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z"
+              fill="none"
+              stroke="#9db2a8"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            />
+            <path
+              d="M20 44 Q20 18 70 16 Q120 18 120 44 Z"
+              fill="#fff"
+              fill-opacity="0.5"
+              stroke="#9db2a8"
+              stroke-linejoin="round"
+              stroke-width="2.5"
+            />
+            <path
+              d="M34 36 Q38 24 56 22"
+              fill="none"
+              opacity="0.8"
+              stroke="#fff"
+              stroke-linecap="round"
+              stroke-width="3"
+            />
+            <rect
+              fill="#e2ece6"
+              height="10"
+              rx="5"
+              stroke="#9db2a8"
+              stroke-width="2"
+              width="108"
+              x="16"
+              y="40"
+            />
+            <line
+              stroke="#E8A200"
+              stroke-linecap="round"
+              stroke-width="7"
+              x1="92"
+              x2="90"
+              y1="2"
+              y2="32"
+            />
+            <line
+              opacity="0.7"
+              stroke="#fff"
+              stroke-dasharray="5 7"
+              stroke-linecap="round"
+              stroke-width="2"
+              x1="92"
+              x2="90"
+              y1="2"
+              y2="32"
+            />
+          </svg>
+          <div
+            class="cup-hint"
+          >
+            Drag a topping here
+          </div>
+        </div>
+        <div
+          class="cz-side"
+        >
+          <b>
+            Toppings
+          </b>
+          <div
+            class="topping-list"
+          />
+          <label>
+            Qty 
+            <input
+              aria-label="quantity"
+              class="qty"
+              max="10"
+              min="1"
+              type="number"
+              value="1"
+            />
+          </label>
+           
+          <label>
+            Note 
+            <input
+              aria-label="note"
+              maxlength="100"
+              placeholder="less ice, 50% sweet…"
+              value=""
+            />
+          </label>
+          <p>
+            Estimated: 
+            <b
+              data-testid="estimate"
+            >
+              ฿45
+            </b>
+             
+            <small>
+              (the server computes the final price)
+            </small>
+          </p>
+          <button
+            class="btn"
+          >
+            Add to cart
+          </button>
+           
+          <button
+            class="btn ghost"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError ../../slowexpress/client/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ ../../slowexpress/client/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/Sprint3.test.tsx:62:22
+     60|     const onAdd = vi.fn();
+     61|     render(<Customizer drink={drink} toppings={[]} onAdd={onAdd} onClo…
+     62|     const s = screen.getByRole("slider", { name: "sweetness" });
+       |                      ^
+     63|     expect(s.getAttribute("aria-valuenow")).toBe("100");
+     64|     fireEvent.keyDown(s, { key: "ArrowLeft" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/Sprint3.test.tsx > F-19 sweetness slider (TEST-68 UI) and F-20 cup (TEST-69, TEST-70) > cup colour per drink, toppings in their layer, sweeter = richer colour
+AssertionError: expected '#9bc17a' to be '#829e46' // Object.is equality
+
+Expected: "#829e46"
+Received: "#9bc17a"
+
+ ❯ src/Sprint3.test.tsx:79:63
+     77|   it("cup colour per drink, toppings in their layer, sweeter = richer …
+     78|     const { container, rerender } = render(<Cup drinkKey="matcha-latte…
+     79|     expect(screen.getByTestId("liquid").getAttribute("fill")).toBe("#8…
+       |                                                               ^
+     80|     const y = (id: string) => Number(container.querySelector(`[data-te…
+     81|     expect(y("layer-cream-cheese")).toBeLessThan(y("layer-lychee")); e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/Sprint3.test.tsx > F-19 sweetness slider (TEST-68 UI) and F-20 cup (TEST-69, TEST-70) > animates the pour and drop-in, but not with reduced motion
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/Sprint3.test.tsx:89:79
+     87|   it("animates the pour and drop-in, but not with reduced motion", () …
+     88|     const { container, rerender } = render(<Cup drinkKey="thai-milk-te…
+     89|     expect(container.querySelector("svg")!.classList.contains("cup-ani…
+       |                                                                               ^
+     90|     rerender(<Cup drinkKey="thai-milk-tea" toppings={["boba"]} animate…
+     91|     expect(container.querySelector("svg")!.classList.contains("cup-ani…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  6 failed | 33 passed (39)
+   Start at  13:55:03
+   Duration  1.11s (transform 172ms, setup 0ms, collect 2.11s, tests 1.15s, environment 3.85s, prepare 456ms)
+
