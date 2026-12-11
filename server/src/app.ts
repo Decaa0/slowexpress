@@ -8,7 +8,7 @@ import { guestRouter, tablesRouter } from "./routes/tables";
 import { menuRouter } from "./routes/menu";
 import { ordersRouter } from "./routes/orders";
 import { readyRouter } from "./routes/ready";
-import { shopsRouter } from "./routes/shops";
+import { shopRouter, shopsRouter } from "./routes/shops";
 
 export function createApp() {
   const app = express();
@@ -21,6 +21,7 @@ export function createApp() {
   app.use("/api/menu", menuRouter);
   app.use("/api/orders", ordersRouter);
   app.use("/api/shops", shopsRouter);
+  app.use("/api/shop", shopRouter);
   app.use("/api", (_req, _res, next) => next(new ApiError(404, "NOT_FOUND", "Route not found")));
   // Container/production: serve the built web app from the same origin (the client calls /api).
   const clientDist = path.resolve(process.env.CLIENT_DIST || "../client/dist");
