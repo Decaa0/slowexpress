@@ -51,3 +51,15 @@ export function validateOrderBody(b: unknown): { ok: boolean; error?: string; va
   }
   return { ok: true, value: { callName, tableCode: typeof body.tableCode === "string" ? body.tableCode : null, redeemPoints: body.redeemPoints === true, items } };
 }
+/** BR-19: the kitchen moves an order one step at a time. Returns the status the order must be in now. */
+export const KITCHEN_FROM = { PREPARING: "ACCEPTED", SERVED: "PREPARING" } as const;
+export function validateStatusBody(b: unknown): { ok: true; status: "PREPARING" | "SERVED" } | { ok: false; error: string } {
+  if (!b || typeof b !== "object" || Array.isArray(b)) return { ok: false, error: "Body must be an object" };
+  const keys = Object.keys(b);
+  if (keys.length !== 1 || keys[0] !== "status") return { ok: false, error: "Only the status field is allowed" };
+  const s = (b as { status: unknown }).status;
+  if (s !== "PREPARING" && s !== "SERVED") return { ok: false, error: "status must be PREPARING or SERVED" };
+  return { ok: true, status: s };
+}
+/** BR-21: payment is allowed once the shop has taken the order and it is not finished badly. */
+export const PAYABLE = ["ACCEPTED", "PREPARING", "SERVED"] as const;

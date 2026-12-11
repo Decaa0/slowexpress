@@ -2,6 +2,7 @@ import { prisma } from "../db";
 import { ApiError } from "../errors";
 import { lineTotal, validateOrderBody } from "../domain/orderRules";
 import { calculateRewards } from "../domain/rewards";
+import { applyPromotion } from "../domain/promotion";
 import type { Principal } from "../middleware/auth";
 
 export const orderInclude = {
@@ -13,8 +14,9 @@ type OrderRow = Awaited<ReturnType<typeof prisma.order.findFirstOrThrow<{ includ
 export function present(o: OrderRow) {
   return {
     id: o.id, status: o.status, paymentStatus: o.paymentStatus, totalCents: o.totalCents, subtotalCents: o.subtotalCents,
-    discountCents: o.discountCents, pointsRedeemed: o.pointsRedeemed, pointsEarned: o.pointsEarned, callName: o.callName,
+    discountCents: o.discountCents, promotionCents: o.promotionCents, pointsRedeemed: o.pointsRedeemed, pointsEarned: o.pointsEarned, callName: o.callName,
     createdAt: o.createdAt, acceptedAt: o.acceptedAt, rejectedAt: o.rejectedAt, rejectionReason: o.rejectionReason,
+    preparingAt: o.preparingAt, servedAt: o.servedAt, paidAt: o.paidAt, cancelledAt: o.cancelledAt,
     shop: { id: o.shop.id, name: o.shop.name }, table: { id: o.table.id, label: o.table.label },
     items: o.items.map((i) => ({
       menuItemId: i.menuItemId, itemName: i.itemName, unitPriceCents: i.unitPriceCents, quantity: i.quantity, note: i.note,
@@ -55,7 +57,10 @@ export async function placeOrder(p: Principal, body: unknown, shopId: string, ta
   const created = await prisma.$transaction(async (tx) => {
     const member = p.kind === "user" && p.role === "MEMBER" ? await tx.user.findUnique({ where: { id: p.id }, select: { points: true } }) : null;
     if (p.kind === "user" && p.role === "MEMBER" && !member) throw new ApiError(401, "UNAUTHENTICATED", "Member account not found");
-    const rewards = member ? calculateRewards(subtotalCents, member.points, redeemPoints) : { discountCents: 0, pointsRedeemed: 0, pointsEarned: 0 };
+    // BR-24: members get the shop promotion first (copied into the order), then points apply to what is left
+    const shop = await tx.shop.findUniqueOrThrow({ where: { id: shopId }, select: { memberDiscountPercent: true } });
+    const promotionCents = member ? applyPromotion(subtotalCents, shop.memberDiscountPercent) : 0;
+    const rewards = member ? calculateRewards(subtotalCents - promotionCents, member.points, redeemPoints) : { discountCents: 0, pointsRedeemed: 0, pointsEarned: 0 };
     if (rewards.pointsRedeemed) {
       const debited = await tx.user.updateMany({ where: { id: p.id, points: { gte: rewards.pointsRedeemed } }, data: { points: { decrement: rewards.pointsRedeemed } } });
       if (debited.count !== 1) throw new ApiError(409, "POINTS_CHANGED", "Your points changed. Refresh and try again.");
@@ -63,7 +68,7 @@ export async function placeOrder(p: Principal, body: unknown, shopId: string, ta
     const order = await tx.order.create({
       data: {
         shopId, tableId, callName, subtotalCents, discountCents: rewards.discountCents, pointsRedeemed: rewards.pointsRedeemed,
-        pointsEarned: rewards.pointsEarned, totalCents: subtotalCents - rewards.discountCents,
+        pointsEarned: rewards.pointsEarned, promotionCents, totalCents: subtotalCents - promotionCents - rewards.discountCents,
         memberId: p.kind === "user" ? p.id : null,
         guestSessionId: p.kind === "guest" ? p.id : null,
         items: { create: lines.map(({ l, d, ts, total }) => ({
