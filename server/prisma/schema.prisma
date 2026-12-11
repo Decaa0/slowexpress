@@ -106,6 +106,7 @@ model Order {
   pointsRedeemed Int           @default(0)
   pointsEarned   Int           @default(0)
   promotionCents Int           @default(0)
+  promotionPercent Int         @default(0)
   createdAt      DateTime      @default(now())
   acceptedAt     DateTime?
   acceptedById   String?
@@ -131,6 +132,8 @@ model OrderItem {
   unitPriceCents Int
   quantity       Int
   note           String?
+  sweetness      Int                @default(100)
+  position       Int                @default(0)
   lineTotalCents Int
   toppings       OrderItemTopping[]
 }
