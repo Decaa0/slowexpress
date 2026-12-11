@@ -1,8 +1,10 @@
-# Sprint 3 Engineering Contracts — Slow Express (v1.0, written 29 Nov 2026 before Sprint 3 implementation)
+# Sprint 3 Engineering Contracts — Slow Express (v1.1, 10 Dec 2026; v1.0 written 29 Nov 2026 before Sprint 3 implementation)
+
+Change log: v1.1 (10 Dec, before any Sprint 3 / CR-02 code) corrects the F-12 status label, adds the approved change CR-02 (F-21 edit an open order), and records the F-20 look chosen by the team (watercolour sketch, richer milk tones).
 
 Remaining baseline features: F-11 table and QR management, F-12 sales summary, F-13 add items to an open order, plus the plan additions F-19 sweetness slider and F-20 cup visual redesign. F-15 Docker + durable database was delivered in Lab 5.
 
-### F-12 Daily sales summary (FR-14, BR-25) — implemented at Deliverable 2
+### F-12 Daily sales summary (FR-14, BR-25) — planned (correction 10 Dec 2026: v1.0 wrongly said "implemented at Deliverable 2"; no F-12 code existed at Deliverable 2)
 API: `GET /api/reports/daily?date=YYYY-MM-DD` — operator only (customer 403), own shop only. Day = 00:00..23:59 Asia/Bangkok. Returns `{date, ordersCount, paidOrders, paidRevenueCents, topItems:[{name, quantity}]}`: ordersCount counts the shop's orders of that day except REJECTED and CANCELLED; paidRevenueCents sums totalCents of PAID orders; topItems are the 3 drink names with the highest quantity (ties by name). Missing or invalid date → 400. Other shops' orders are never counted. UI: operator "Today" panel.
 
 ### F-11 Table and QR management (FR-13, BR-26) — planned
@@ -46,9 +48,9 @@ Data: MenuItem.colorKey (planned, seeded per drink). UI only otherwise.
 ## Acceptance criteria
 | ID | Acceptance criterion | Req | Feature | Status |
 |---|---|---|---|---|
-| AC-60 | Daily summary for slow on a day with orders in every status counts all except REJECTED/CANCELLED, sums only PAID totals, top 3 items by quantity | FR-14, BR-25 | F-12 | implemented |
-| AC-61 | An order of another shop or of another day is not counted; the day boundary uses Asia/Bangkok (23:59:59 counted, next 00:00 not) | BR-25 | F-12 | implemented |
-| AC-62 | Missing/invalid date → 400; customer → 403 | BR-25 | F-12 | implemented |
+| AC-60 | Daily summary for slow on a day with orders in every status counts all except REJECTED/CANCELLED, sums only PAID totals, top 3 items by quantity | FR-14, BR-25 | F-12 | planned |
+| AC-61 | An order of another shop or of another day is not counted; the day boundary uses Asia/Bangkok (23:59:59 counted, next 00:00 not) | BR-25 | F-12 | planned |
+| AC-62 | Missing/invalid date → 400; customer → 403 | BR-25 | F-12 | planned |
 | AC-63 | Operator adds a table, deactivates it, and regenerates its code; old code → 404 | FR-13, BR-26 | F-11 | planned |
 | AC-64 | Duplicate label 409; customer 403; other shop 404 | BR-26 | F-11 | planned |
 | AC-65 | Owner adds lines to a PLACED order; total recomputed; points/promotion recalculated | FR-15, BR-27 | F-13 | planned |
@@ -65,3 +67,41 @@ Data: MenuItem.colorKey (planned, seeded per drink). UI only otherwise.
 | TEST-61 | AC-61 | API/DB + Unit | cafe order; orders at 23:59:59 and 00:00 Bangkok | boundary exact; cafe not counted |
 | TEST-62 | AC-62 | API | no date, 2026-13-40, guest | 400, 400, 403 |
 | TEST-63..70 | AC-63..70 | API/DB + UI | planned | planned for 13 Dec |
+
+
+## CR-02 — F-21 Edit an open order (FR-24, BR-30) — approved change, 10 Dec 2026 (before code)
+Source: team review of the Sprint 3 build on 10 Dec ("edit the order, it should have the picture and the look of the drink").
+Decision: approved for Sprint 3; it extends F-13 (add items) and reuses the F-04 line rules, so no earlier AC changes.
+
+API (customer who placed the order only; other customers 404, operators 403; only while PLACED, else 409):
+- `PATCH /api/orders/:id/items/:itemId {quantity?, toppingIds?, sweetness?, note?}` — at least one field; unknown keys 400. The changed
+  line is validated exactly like F-04 (BR-02..BR-06, BR-14..BR-17, BR-28) and priced by the server.
+- `DELETE /api/orders/:id/items/:itemId` — removes the line; the last line cannot be removed → 409 `LAST_LINE` (cancel the order instead, F-09).
+- A line id that belongs to another order → 404. After any change the subtotal, promotion (the order's own percent, `Order.promotionPercent`)
+  and member points are recalculated in one transaction (BR-27); nothing changes when the request is refused.
+- Order responses now return `items[].id`, `items[].imageKey` and `items[].toppings[].imageKey` so every line can show its cup picture.
+
+UI: every order line, cart line and staff card shows a small cup picture (drink colour, toppings, sweetness). A PLACED order has "Edit order":
+each drink opens in the same cup customizer with its saved choices; "Save changes" sends PATCH; "Remove" asks for confirmation first.
+
+| ID | Acceptance criterion | Req | Feature | Status |
+|---|---|---|---|---|
+| AC-71 | Order lines return their id and pictures (drink imageKey, topping imageKeys) | FR-24 | F-21 | planned |
+| AC-72 | Owner changes quantity, toppings, sweetness and note of a line; line total, subtotal, total and points recalculated; line order kept | FR-24, BR-30, BR-27 | F-21 | planned |
+| AC-73 | Owner removes a line; the last line cannot be removed (409 LAST_LINE) | BR-30 | F-21 | planned |
+| AC-74 | Non-PLACED 409; other customer 404; operator 403; bad body 400; another order's line 404; nothing changes | BR-30, BR-08 | F-21 | planned |
+| AC-75 | UI: every order line shows its cup picture with toppings and sweetness; PLACED orders show "Edit order" | FR-24 | F-21 | planned |
+| AC-76 | UI: a drink opens in the customizer with its saved choices; Save sends the change; Remove asks first | FR-24 | F-21 | planned |
+
+| Test | AC | Level | Setup | Expected |
+|---|---|---|---|---|
+| TEST-71 | AC-71 | API | guest order with Boba | id, imageKey, topping imageKey returned |
+| TEST-72 | AC-72 | API/DB | alice 0 points, 2 lines; change line 1 to qty 2 + Cream Cheese + 50 % + note | totals 16500, points 16, order of lines kept |
+| TEST-73 | AC-73 | API/DB | 2 lines; remove one, then the last | 200 then 409 LAST_LINE; 1 line left |
+| TEST-74 | AC-74 | API/DB | other guest, operator, bad bodies, other shop topping, other order's line, accepted order | 404/403/400/404/409; order unchanged |
+| TEST-75 | AC-75 | UI component | OrderDetail with stubbed API | 2 line pictures, sweetness on the cup, Edit order only when PLACED |
+| TEST-76 | AC-76 | UI component | EditOrder with stubbed API | customizer opens with saved values; PATCH body exact; DELETE after confirm |
+
+### F-20 look chosen by the team (10 Dec 2026)
+The cup is drawn in a watercolour sketch style (pencil outline, soft paint, one paint layer per topping) and the milk drinks use richer,
+creamier tones (Americano lighter brown). Chosen from drafts on 10 Dec; still presentation only (AC-69, AC-70 unchanged).
