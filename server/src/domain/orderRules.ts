@@ -19,7 +19,8 @@ export function validateRejectBody(b: unknown): { ok: true; reason: string } | {
   return { ok: true, reason };
 }
 
-export type ParsedLine = { menuItemId: string; quantity: number; toppingIds: string[]; note: string | null };
+export type ParsedLine = { menuItemId: string; quantity: number; toppingIds: string[]; note: string | null; sweetness: number };
+export const SWEETNESS = [0, 25, 50, 75, 100] as const;
 export type ParsedOrder = { callName: string | null; tableCode: string | null; redeemPoints: boolean; items: ParsedLine[] };
 
 /** BR-02, BR-03, BR-14, BR-16, BR-17: pure shape and boundary validation (no DB). */
@@ -47,7 +48,8 @@ export function validateOrderBody(b: unknown): { ok: boolean; error?: string; va
     if (toppingIds.length > LIMITS.maxToppings) return fail(`At most ${LIMITS.maxToppings} toppings per drink`);
     if (new Set(toppingIds).size !== toppingIds.length) return fail("A topping cannot be repeated on one drink");
     if (l.note !== undefined && l.note !== null && (typeof l.note !== "string" || l.note.length > LIMITS.maxNote)) return fail(`note must be at most ${LIMITS.maxNote} characters`);
-    items.push({ menuItemId: l.menuItemId, quantity: l.quantity, toppingIds, note: l.note ? String(l.note) : null });
+    if (l.sweetness !== undefined && !(SWEETNESS as readonly unknown[]).includes(l.sweetness)) return fail("sweetness must be 0, 25, 50, 75 or 100");
+    items.push({ menuItemId: l.menuItemId, quantity: l.quantity, toppingIds, note: l.note ? String(l.note) : null, sweetness: l.sweetness ?? 100 });
   }
   return { ok: true, value: { callName, tableCode: typeof body.tableCode === "string" ? body.tableCode : null, redeemPoints: body.redeemPoints === true, items } };
 }
