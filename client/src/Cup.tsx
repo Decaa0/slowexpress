@@ -1,101 +1,76 @@
 import { useId } from "react";
 
+/** Drink colours. Milk drinks use the "much richer" creamy tone Yoswat picked on 10 Dec (draft D). */
 const LIQUID: Record<string, string> = {
-  "thai-milk-tea": "#e39a52", "taiwan-milk-tea": "#c58a5a", "matcha-latte": "#9bc17a",
-  "peach-oolong": "#f4a67c", "lychee-green": "#cfe6a8", americano: "#3b2a20", "mango-sago": "#f7c948", latte: "#d9b38c",
-  "brown-sugar-milk-tea": "#a9714b", "taro-milk-tea": "#c9a9d6", "strawberry-green": "#f08aa0", "passion-fruit": "#f2b632",
-  cappuccino: "#b98a63", "iced-mocha": "#6b4a3a",
+  "thai-milk-tea": "#ca732a", "taiwan-milk-tea": "#ab753e", "matcha-latte": "#829e46",
+  "peach-oolong": "#f4a67c", "lychee-green": "#cfe6a8", americano: "#6b4426", "mango-sago": "#f7c948", latte: "#b57c40",
+  "brown-sugar-milk-tea": "#a66a35", "taro-milk-tea": "#906c90", "strawberry-green": "#f08aa0", "passion-fruit": "#f2b632",
+  cappuccino: "#ac733b", "iced-mocha": "#91522b",
 };
 
-const BODY = "M24 46 L116 46 L106 198 Q105 208 95 208 L45 208 Q35 208 34 198 Z";
-const STRAW = "#E8A200";
+const INK = "#5a4a3a";
+const OUTLINE = "M26 44 L114 44 L104 200 Q103 209 93 209 L47 209 Q37 209 36 200 Z";
 
-/** Cup picture: a lidded boba cup, the drink colour plus one layer per topping. The picture changes as toppings are dropped in.
- *  `height` sizes the picture by layout (no CSS transform), so small menu cards never overlap the text below. */
-export default function Cup({ drinkKey, toppings, height = 220 }: { drinkKey: string; toppings: string[]; height?: number }) {
+/** Cup picture in the watercolour sketch style Yoswat chose on 10 Dec (draft F): pencil outline, soft paint in the
+ *  drink colour, one paint layer per topping. Sweeter = stronger paint. `height` sizes the picture by layout. */
+export default function Cup({ drinkKey, toppings, height = 220, sweetness = 100, animate = false, reducedMotion = false }:
+  { drinkKey: string; toppings: string[]; height?: number; sweetness?: number; animate?: boolean; reducedMotion?: boolean }) {
   const uid = useId().replace(/:/g, "");
   const has = (k: string) => toppings.includes(k);
-  const foam = has("cream-cheese");
-  const top = foam ? 72 : 56; // where the drink surface starts
-  const dy = foam ? 14 : 0;
+  const foam = has("cream-cheese") || has("whipped");
+  const surf = foam ? 74 : 60; // where the drink surface starts
+  const colour = LIQUID[drinkKey] ?? "#d9b38c";
+  const paint = (0.55 + 0.3 * Math.max(0, Math.min(100, sweetness)) / 100).toFixed(2);
+  const dot = (x: number, y: number, rx: number, ry: number, fill: string, o = 1, k = 0) => <ellipse key={k} cx={x} cy={y} rx={rx} ry={ry} fill={fill} opacity={o} />;
   return (
-    <svg viewBox="0 0 140 220" width={Math.round((height * 140) / 220)} height={height} role="img" aria-label={`cup ${drinkKey} with ${toppings.join(", ") || "no toppings"}`} data-toppings={toppings.join(",")}>
+    <svg viewBox="0 0 140 220" width={Math.round((height * 140) / 220)} height={height} role="img" aria-label={`cup ${drinkKey} with ${toppings.join(", ") || "no toppings"}`} data-toppings={toppings.join(",")} data-sweetness={sweetness}
+      className={animate && !reducedMotion ? "cup cup-animate" : "cup"}>
       <defs>
-        <clipPath id={`${uid}-clip`}><path d={BODY} /></clipPath>
-        <linearGradient id={`${uid}-shade`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.38" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.16" /></linearGradient>
-        <linearGradient id={`${uid}-glass`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" stopOpacity="0.95" /><stop offset="0.5" stopColor="#f2f8f5" stopOpacity="0.7" /><stop offset="1" stopColor="#e6efe9" stopOpacity="0.95" /></linearGradient>
-        <radialGradient id={`${uid}-ground`} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#B07A00" stopOpacity="0.22" /><stop offset="1" stopColor="#0B7A46" stopOpacity="0" /></radialGradient>
+        {/* soft, uneven paint edge */}
+        <filter id={`${uid}-wc`} x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="3" /><feDisplacementMap in="SourceGraphic" scale="6" /></filter>
+        {/* slightly wobbly pencil line */}
+        <filter id={`${uid}-pen`}><feTurbulence baseFrequency="0.9" numOctaves="1" seed="2" /><feDisplacementMap in="SourceGraphic" scale="1.4" /></filter>
       </defs>
-      <ellipse cx="70" cy="212" rx="44" ry="6" fill={`url(#${uid}-ground)`} />
-      {/* straw goes behind the glass and out through the lid */}
-      <line x1="92" y1="2" x2="84" y2="120" stroke={STRAW} strokeWidth="7" strokeLinecap="round" />
-      <line x1="92" y1="2" x2="84" y2="120" stroke="#fff" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" opacity="0.7" />
-      <path d={BODY} fill={`url(#${uid}-glass)`} />
-      <g clipPath={`url(#${uid}-clip)`}>
-        <rect x="10" y={top} width="120" height="170" fill={LIQUID[drinkKey] ?? "#d9b38c"} data-testid="liquid" />
-        <rect x="10" y={top} width="120" height="170" fill={`url(#${uid}-shade)`} />
-        {/* ice */}
-        <g fill="#fff" fillOpacity="0.28" stroke="#fff" strokeOpacity="0.6" strokeWidth="1">
-          <rect x="30" y={64 + dy} width="22" height="22" rx="6" transform={`rotate(-12 41 ${75 + dy})`} />
-          <rect x="86" y={68 + dy} width="20" height="20" rx="6" transform={`rotate(10 96 ${78 + dy})`} />
-          <rect x="58" y={88 + dy} width="18" height="18" rx="5" transform={`rotate(-6 67 ${97 + dy})`} />
+      <g filter={`url(#${uid}-wc)`}>
+        <g className="liquid">
+          <path d={`M29 ${surf} L111 ${surf - 2} L102 199 Q100 207 92 206 L48 207 Q40 206 38 198 Z`} fill={colour} fillOpacity={paint} data-testid="liquid" />
+          <path d="M32 150 L109 148 L102 199 Q100 207 92 206 L48 207 Q40 206 38 198 Z" fill={colour} opacity="0.45" />
+          <path d={`M36 ${surf + 6} L46 ${surf + 6} L44 196 L40 196 Z`} fill="#fff" opacity="0.35" />
         </g>
-        {foam && (
-          <g data-testid="layer-cream-cheese">
-            <path d="M10 46 L130 46 L130 70 Q112 84 94 70 Q76 84 58 70 Q40 84 22 70 L10 70 Z" fill="#fffaf0" stroke="#efe0c0" strokeWidth="1.2" />
-            <path d="M28 58 Q48 51 70 58 T112 58" fill="none" stroke="#f0e2c6" strokeWidth="2.2" strokeLinecap="round" />
-          </g>
-        )}
-        {has("boba") && (
-          <g data-testid="layer-boba">
-            {[[48, 196], [63, 196], [78, 196], [93, 196], [55, 182], [70, 182], [85, 182], [62, 168], [78, 168]].map(([x, y], i) => (
-              <g key={i}><circle cx={x} cy={y} r="7" fill="#2b1b17" /><circle cx={x - 2.4} cy={y - 2.6} r="2" fill="#fff" fillOpacity="0.5" /></g>
-            ))}
-          </g>
-        )}
-        {has("strawberry") && (
-          <g data-testid="layer-strawberry">
-            {[[52, 120, -14], [86, 134, 12], [66, 158, -4]].map(([x, y, r], i) => (
-              <g key={i} transform={`translate(${x} ${y}) rotate(${r})`}>
-                <path d="M0 -10 C8 -14 16 -8 12 2 C10 8 4 14 0 17 C-4 14 -10 8 -12 2 C-16 -8 -8 -14 0 -10 Z" fill="#e0334c" stroke="#b7203a" strokeWidth="1" />
-                <path d="M0 -6 C5 -8 9 -4 7 1 C5 5 2 8 0 10 C-2 8 -5 5 -7 1 C-9 -4 -5 -8 0 -6 Z" fill="#ff7388" fillOpacity="0.6" />
-                {[[-3, -1], [3, 0], [0, 5]].map(([sx, sy], k) => <ellipse key={k} cx={sx} cy={sy} rx="0.9" ry="1.5" fill="#ffd9de" />)}
-              </g>
-            ))}
-          </g>
-        )}
-        {has("aloe") && (
-          <g data-testid="layer-aloe">
-            {[[46, 182], [62, 188], [78, 182], [92, 186], [54, 166], [72, 168], [88, 164]].map(([x, y], i) => (
-              <g key={i}><rect x={x} y={y} width="14" height="14" rx="3" fill="#bfe8b6" fillOpacity="0.92" stroke="#86c27c" /><rect x={x + 3} y={y + 3} width="5" height="5" rx="1.5" fill="#fff" fillOpacity="0.4" /></g>
-            ))}
-          </g>
-        )}
-        {has("lychee-jelly") && (
-          <g data-testid="layer-lychee">
-            {[[48, 104], [76, 120], [88, 98], [60, 140]].map(([x, y], i) => (
-              <g key={i}><rect x={x} y={y} width="15" height="15" rx="4" fill="#fff6f3" fillOpacity="0.92" stroke="#e4d2cb" /><path d={`M${x + 3} ${y + 5} Q${x + 3} ${y + 3} ${x + 6} ${y + 3}`} stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" /></g>
-            ))}
-          </g>
-        )}
+        {has("cream-cheese") && (
+          <g className="topping-layer" data-testid="layer-cream-cheese" data-y="46">
+            <path d={`M27 46 L113 46 L112 ${surf + 2} Q92 ${surf + 10} 70 ${surf + 2} Q48 ${surf + 10} 28 ${surf + 2} Z`} fill="#fff7e8" opacity="0.95" />
+          </g>)}
         {has("whipped") && (
-          <g data-testid="layer-whipped">
-            <path d="M10 46 L130 46 L130 64 Q113 76 96 64 Q79 76 62 64 Q45 76 28 64 L10 64 Z" fill="#ffffff" stroke="#e1e8e4" strokeWidth="1.2" />
-            <path d="M26 58 Q40 52 54 58 T84 58 T114 58" fill="none" stroke="#6b3f2a" strokeWidth="2.4" strokeLinecap="round" />
-            <circle cx="70" cy="54" r="7" fill="#d62839" /><circle cx="67.5" cy="51.5" r="2" fill="#fff" fillOpacity="0.55" />
-          </g>
-        )}
-        {/* glass shine */}
-        <path d="M30 54 L42 54 L39 192 L36 192 Z" fill="#fff" fillOpacity="0.38" />
-        <path d="M104 58 L108 58 L103 150 L100 150 Z" fill="#fff" fillOpacity="0.22" />
+          <g className="topping-layer" data-testid="layer-whipped" data-y="46">
+            <path d={`M27 46 L113 46 L112 ${surf} Q96 ${surf + 12} 82 ${surf} Q70 ${surf + 12} 58 ${surf} Q44 ${surf + 12} 28 ${surf} Z`} fill="#ffffff" opacity="0.95" />
+            {dot(70, 52, 7, 7, "#d62839", 0.9)}
+          </g>)}
+        {has("lychee-jelly") && (
+          <g className="topping-layer" data-testid="layer-lychee" data-y="98">
+            {[[50, 104], [78, 120], [88, 96], [62, 140]].map(([x, y], i) => <rect key={i} x={x} y={y} width="14" height="14" rx="4" fill="#fffaf5" opacity="0.9" />)}
+          </g>)}
+        {has("strawberry") && (
+          <g className="topping-layer" data-testid="layer-strawberry" data-y="110">
+            {[[54, 118], [84, 134], [66, 158]].map(([x, y], i) => dot(x, y, 8, 10, "#d8384f", 0.85, i))}
+          </g>)}
+        {has("aloe") && (
+          <g className="topping-layer" data-testid="layer-aloe" data-y="164">
+            {[[46, 178], [62, 184], [78, 178], [92, 182], [56, 164], [74, 166]].map(([x, y], i) => <rect key={i} x={x} y={y} width="13" height="13" rx="3" fill="#bfe8b6" opacity="0.9" />)}
+          </g>)}
+        {has("boba") && (
+          <g className="topping-layer" data-testid="layer-boba" data-y="168">
+            {[[50, 192], [64, 195], [78, 193], [92, 190], [57, 180], [71, 182], [85, 179]].map(([x, y], i) => dot(x, y, 6.5, 6, "#3a2418", 0.9, i))}
+          </g>)}
       </g>
-      <path d={BODY} fill="none" stroke="#9db2a8" strokeWidth="2.5" strokeLinejoin="round" />
-      {/* lid */}
-      <path d="M20 44 Q20 18 70 16 Q120 18 120 44 Z" fill="#fff" fillOpacity="0.5" stroke="#9db2a8" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M34 36 Q38 24 56 22" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
-      <rect x="16" y="40" width="108" height="10" rx="5" fill="#e2ece6" stroke="#9db2a8" strokeWidth="2" />
-      <line x1="92" y1="2" x2="90" y2="32" stroke={STRAW} strokeWidth="7" strokeLinecap="round" />
-      <line x1="92" y1="2" x2="90" y2="32" stroke="#fff" strokeWidth="2" strokeDasharray="5 7" strokeLinecap="round" opacity="0.7" />
+      <g filter={`url(#${uid}-pen)`} fill="none" stroke={INK} strokeLinejoin="round" strokeLinecap="round">
+        <path d={OUTLINE} strokeWidth="1.7" />
+        <path d="M24 44 L116 43" strokeWidth="1.3" />
+        <path d="M90 4 L80 120" strokeWidth="1.6" /><path d="M97 5 L87 120" strokeWidth="1.6" />
+        {/* ice */}
+        <path d={`M40 ${surf + 8} q8 -6 14 0 q-4 10 -14 0z M74 ${surf + 4} q8 -6 14 0 q-4 10 -14 0z`} strokeWidth="1.2" fill="#fff" fillOpacity="0.7" />
+        {has("boba") && <path d="M44 186 q26 -8 52 0" strokeWidth="0.9" opacity="0.6" />}
+      </g>
     </svg>
   );
 }

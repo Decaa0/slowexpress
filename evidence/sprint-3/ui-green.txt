@@ -1,0 +1,26 @@
+Sprint 3 UI GREEN - after the Sprint 3 UI change, 2026-12-10 +0700
+Command: cd client && npx vitest run
+
+npm notice run slowexpress-client@1.0.0 npx
+npm notice run 'vitest' run
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/sx-build/client
+
+ ✓ src/ShopBanner.test.tsx (2 tests) 41ms
+ ✓ src/StaleSession.test.tsx (1 test) 97ms
+ ✓ src/Cup.test.tsx (8 tests) 125ms
+ ✓ src/Orders.test.tsx (2 tests) 133ms
+ ✓ src/Reject.test.tsx (3 tests) 135ms
+ ✓ src/InvalidQr.test.tsx (2 tests) 191ms
+ ✓ src/Customizer.test.tsx (3 tests) 285ms
+ ✓ src/Sprint2.test.tsx (4 tests) 275ms
+ ✓ src/OrderDetail.test.tsx (3 tests) 300ms
+ ✓ src/Lab6Defects.test.tsx (4 tests) 303ms
+ ✓ src/Sprint3.test.tsx (6 tests) 318ms
+ ✓ src/Rewards.test.tsx (1 test) 48ms
+
+ Test Files  12 passed (12)
+      Tests  39 passed (39)
+   Start at  13:55:05
+   Duration  1.25s (transform 207ms, setup 0ms, collect 1.38s, tests 2.25s, environment 3.57s, prepare 560ms)
+
