@@ -80,3 +80,19 @@ NFR-05: `GET /api/menu` and `GET /api/orders` each answer in under 500 ms on the
 
 ## 4. Definition of Done (Sprint 2)
 Contract and STS committed before the code of each feature; RED test shown before GREEN; server and client suites pass with 0 skipped; tsc and build pass; reviewed PR into sprint-2 with CI green; release PR to main reviewed; deployed to GCP and smoke-checked; README and traceability updated.
+
+## Addendum v1.1 (11 Dec 2026, after delivery) — layer changes per feature
+
+Added after delivery to state explicitly which layers needed no change; v1.0 above is unchanged. Data column = migrations `20261210120000_sprint2_order_lifecycle` and `20261210130000_sprint2_menu_promotion`.
+
+| Feature | UI | API | Data (schema) | Rules / permissions |
+|---|---|---|---|---|
+| F-07 Kitchen workflow | Operator card: Start preparing, Served | POST /api/orders/:id/status | Order.preparingAt, Order.servedAt (nullable) | BR-19 transitions; operator own shop |
+| F-18 Ready board | Public /ready/:shopId page | GET /api/shops/:shopId/ready (no token) | No change (reads callName, table label, servedAt) | BR-20: no ids, prices or member data |
+| F-08 Simulated payment | Mark paid button; customer sees Paid | POST /api/orders/:id/pay | Order.paidAt (paymentStatus already existed) | BR-21; operator own shop |
+| F-09 Cancel own order | Cancel order with confirm | POST /api/orders/:id/cancel | Order.cancelledAt | BR-22 owner only, PLACED only; points corrected |
+| F-10 Menu management | Operator Menu tab | GET /api/menu/manage; POST/PATCH items and toppings | No change (available, price fields already existed) | BR-23; prices copied into orders (BR-06) |
+| F-17 Member promotion | Promotion setting; member order shows promotion | PUT /api/shop/promotion; GET /api/menu adds the percent | Shop.memberDiscountPercent, Order.promotionCents (default 0) | BR-24 members only, computed by the server |
+| F-16 Member points (revision) | No change | No change (cancel uses the F-09 endpoint) | No change | BR-13 revision CH-11: reverse on cancel |
+| F-14 Phone / performance | CSS only (no horizontal scroll at 360 px) | No change | No change | NFR-05 < 500 ms, NFR-06 360 px |
+
