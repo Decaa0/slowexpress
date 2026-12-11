@@ -1,0 +1,26 @@
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ✓ tests/api/sprint1.test.ts (30 tests) 3421ms
+ ✓ tests/api/s3.test.ts (9 tests) 1631ms
+stdout | tests/api/s2-menu.test.ts > F-14 performance > TEST-50 / AC-50: menu and order list median under 500 ms on seeded data
+TEST-50 median ms: menu=1.6 orders=2.8
+
+ ✓ tests/api/s2-menu.test.ts (4 tests) 939ms
+   ✓ F-17 member promotion > TEST-49 / AC-49: percent rule, members only, copied into the order 304ms
+ ✓ tests/api/s2-lifecycle.test.ts (7 tests) 1559ms
+ ✓ tests/api/cr01-reject.test.ts (7 tests) 1518ms
+ ✓ tests/unit/qrSheet.test.ts (4 tests) 1ms
+ ✓ tests/api/static.test.ts (2 tests) 55ms
+ ✓ tests/unit/orderRules.test.ts (2 tests) 1ms
+ ✓ tests/api/shopName.test.ts (3 tests) 364ms
+ ✓ tests/api/demoTables.test.ts (3 tests) 201ms
+ ✓ tests/api/ready.test.ts (3 tests) 29ms
+ ✓ tests/unit/rewards.test.ts (3 tests) 1ms
+ ✓ tests/unit/promotion.test.ts (1 test) 1ms
+
+ Test Files  13 passed (13)
+      Tests  78 passed (78)
+   Start at  12:55:16
+   Duration  11.90s (transform 84ms, setup 0ms, collect 660ms, tests 9.72s, environment 1ms, prepare 237ms)
+

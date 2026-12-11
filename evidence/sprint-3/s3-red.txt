@@ -1,0 +1,212 @@
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ✓ tests/api/sprint1.test.ts (30 tests) 3432ms
+ ❯ tests/api/s3.test.ts (9 tests | 9 failed) 1460ms
+   × F-12 daily sales summary > TEST-60 / AC-60: counts all but REJECTED/CANCELLED, sums PAID only, top 3 by quantity 268ms
+     → not implemented
+   × F-12 daily sales summary > TEST-61 / AC-61: other shop and other day not counted; Bangkok day boundary exact 176ms
+     → expected undefined to be 1 // Object.is equality
+   × F-12 daily sales summary > TEST-62 / AC-62: bad date 400, customer 403 139ms
+     → expected 404 to be 400 // Object.is equality
+   × F-11 table and QR management > TEST-63 / AC-63: add, deactivate, regenerate code; old code 404 and old guests cannot order 138ms
+     → expected 404 to be 200 // Object.is equality
+   × F-11 table and QR management > TEST-64 / AC-64: duplicate label 409, bad label 400, customer 403, other shop 404 135ms
+     → expected 404 to be 409 // Object.is equality
+   × F-13 add items to an open order > TEST-65 / AC-65: owner adds lines; totals, promotion and points recalculated 214ms
+     → expected 404 to be 200 // Object.is equality
+   × F-13 add items to an open order > TEST-66 / AC-66: non-PLACED 409, other customer 404, operator 403, bad line 400 and nothing stored 152ms
+     → expected 404 to be 403 // Object.is equality
+   × F-19 sweetness level > TEST-67 / AC-67: 0/25/50/75/100 stored, omitted 100, others 400, price unchanged 85ms
+     → expected [ undefined, undefined ] to deeply equal [ 25, 100 ]
+   × F-19 sweetness level > TEST-68 / AC-68 (API part): staff list and customer detail return each line's sweetness 149ms
+     → expected undefined to be 75 // Object.is equality
+stdout | tests/api/s2-menu.test.ts > F-14 performance > TEST-50 / AC-50: menu and order list median under 500 ms on seeded data
+TEST-50 median ms: menu=2.0 orders=2.4
+
+ ✓ tests/api/s2-menu.test.ts (4 tests) 940ms
+ ✓ tests/api/s2-lifecycle.test.ts (7 tests) 1560ms
+ ✓ tests/api/cr01-reject.test.ts (7 tests) 1485ms
+ ✓ tests/unit/qrSheet.test.ts (4 tests) 1ms
+ ✓ tests/api/static.test.ts (2 tests) 59ms
+ ✓ tests/unit/orderRules.test.ts (2 tests) 1ms
+ ✓ tests/api/shopName.test.ts (3 tests) 370ms
+ ✓ tests/api/demoTables.test.ts (3 tests) 197ms
+ ✓ tests/api/ready.test.ts (3 tests) 25ms
+ ✓ tests/unit/rewards.test.ts (3 tests) 1ms
+ ✓ tests/unit/promotion.test.ts (1 test) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/s3.test.ts > F-12 daily sales summary > TEST-60 / AC-60: counts all but REJECTED/CANCELLED, sums PAID only, top 3 by quantity
+Error: not implemented
+ ❯ Module.bangkokDay src/domain/report.ts:2:54
+      1| /** Sprint 3 F-12 (BR-25). Stub written with the RED tests; implemente…
+      2| export function bangkokDay(_d: Date): string { throw new Error("not im…
+       |                                                      ^
+      3| 
+ ❯ tests/api/s3.test.ts:28:60
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-12 daily sales summary > TEST-61 / AC-61: other shop and other day not counted; Bangkok day boundary exact
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected: 
+1
+
++ Received: 
+undefined
+
+ ❯ tests/api/s3.test.ts:43:100
+     41|     const cafe = await place(await guest("DC-1"), [await line("Cafe La…
+     42|     await prisma.order.update({ where: { id: cafe.id }, data: { create…
+     43|     expect((await api().get("/api/reports/daily?date=2026-12-01").set(…
+       |                                                                                                    ^
+     44|     expect((await api().get("/api/reports/daily?date=2026-12-02").set(…
+     45|     expect(bangkokDay(new Date("2026-12-01T16:59:59.000Z"))).toBe("202…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-12 daily sales summary > TEST-62 / AC-62: bad date 400, customer 403
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ tests/api/s3.test.ts:50:74
+     48|   it("TEST-62 / AC-62: bad date 400, customer 403", async () => {
+     49|     const op = await login("slow@demo.test");
+     50|     expect((await api().get("/api/reports/daily").set(auth(op))).statu…
+       |                                                                          ^
+     51|     expect((await api().get("/api/reports/daily?date=2026-13-40").set(…
+     52|     expect((await api().get("/api/reports/daily?date=2026-02-30").set(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-11 table and QR management > TEST-63 / AC-63: add, deactivate, regenerate code; old code 404 and old guests cannot order
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/s3.test.ts:61:25
+     59|     const op = await login("slow@demo.test");
+     60|     const list = await api().get("/api/tables/manage").set(auth(op));
+     61|     expect(list.status).toBe(200); expect(list.body.map((t: { label: s…
+       |                         ^
+     62|     expect(list.body.map((t: { label: string }) => t.label)).not.toCon…
+     63|     const t = await post("/api/tables", op, { label: "T3-A" });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-11 table and QR management > TEST-64 / AC-64: duplicate label 409, bad label 400, customer 403, other shop 404
+AssertionError: expected 404 to be 409 // Object.is equality
+
+- Expected
++ Received
+
+- 409
++ 404
+
+ ❯ tests/api/s3.test.ts:78:71
+     76|   it("TEST-64 / AC-64: duplicate label 409, bad label 400, customer 40…
+     77|     const op = await login("slow@demo.test");
+     78|     expect((await post("/api/tables", op, { label: "SE-1" })).status).…
+       |                                                                       ^
+     79|     expect((await post("/api/tables", op, { label: "" })).status).toBe…
+     80|     expect((await post("/api/tables", op, { label: "X".repeat(11) })).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-13 add items to an open order > TEST-65 / AC-65: owner adds lines; totals, promotion and points recalculated
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/s3.test.ts:100:22
+     98|     await api().put("/api/shop/promotion").set(auth(op)).send({ member…
+     99|     const r = await post(`/api/orders/${o.id}/items`, alice, { items: …
+    100|     expect(r.status).toBe(200);
+       |                      ^
+    101|     const sub = 9000 + 6000 + (await prisma.topping.findFirstOrThrow({…
+    102|     expect(r.body.items).toHaveLength(2); expect(r.body.subtotalCents)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-13 add items to an open order > TEST-66 / AC-66: non-PLACED 409, other customer 404, operator 403, bad line 400 and nothing stored
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api/s3.test.ts:111:104
+    109|     const o = await place(g);
+    110|     expect((await post(`/api/orders/${o.id}/items`, await guest(), { i…
+    111|     expect((await post(`/api/orders/${o.id}/items`, op, { items: [awai…
+       |                                                                                                        ^
+    112|     expect((await post(`/api/orders/${o.id}/items`, g, { items: [await…
+    113|     expect((await post(`/api/orders/${o.id}/items`, g, { items: [await…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-19 sweetness level > TEST-67 / AC-67: 0/25/50/75/100 stored, omitted 100, others 400, price unchanged
+AssertionError: expected [ undefined, undefined ] to deeply equal [ 25, 100 ]
+
+- Expected
++ Received
+
+  Array [
+-   25,
+-   100,
++   undefined,
++   undefined,
+  ]
+
+ ❯ tests/api/s3.test.ts:125:68
+    123|     const g = await guest();
+    124|     const o = await place(g, [await line("Thai Milk Tea", 1, { sweetne…
+    125|     expect(o.items.map((i: { sweetness: number }) => i.sweetness)).toE…
+       |                                                                    ^
+    126|     expect(o.totalCents).toBe(4500 + 4500);
+    127|     for (const s of [0, 50, 75, 100]) expect((await post("/api/orders"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/api/s3.test.ts > F-19 sweetness level > TEST-68 / AC-68 (API part): staff list and customer detail return each line's sweetness
+AssertionError: expected undefined to be 75 // Object.is equality
+
+- Expected: 
+75
+
++ Received: 
+undefined
+
+ ❯ tests/api/s3.test.ts:136:38
+    134|     const o = await place(g, [await line("Thai Milk Tea", 1, { sweetne…
+    135|     const staff = (await api().get("/api/orders").set(auth(op))).body.…
+    136|     expect(staff.items[0].sweetness).toBe(75);
+       |                                      ^
+    137|     expect((await api().get(`/api/orders/${o.id}`).set(auth(g))).body.…
+    138|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  9 failed | 69 passed (78)
+   Start at  12:53:17
+   Duration  11.64s (transform 83ms, setup 0ms, collect 638ms, tests 9.53s, environment 1ms, prepare 237ms)
+

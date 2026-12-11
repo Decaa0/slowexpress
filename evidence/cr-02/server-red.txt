@@ -1,0 +1,107 @@
+
+ RUN  v2.1.9 /Users/yoswat/Downloads/lab7/slowexpress/server
+
+ ✓ tests/api/sprint1.test.ts (30 tests) 3526ms
+ ✓ tests/api/s3.test.ts (9 tests) 1740ms
+stdout | tests/api/s2-menu.test.ts > F-14 performance > TEST-50 / AC-50: menu and order list median under 500 ms on seeded data
+TEST-50 median ms: menu=2.5 orders=2.7
+
+ ✓ tests/api/s2-menu.test.ts (4 tests) 1001ms
+   ✓ F-10 menu management > TEST-47 / AC-47: list incl. unavailable, create at boundaries, reject bad bodies, duplicate 409 317ms
+   ✓ F-17 member promotion > TEST-49 / AC-49: percent rule, members only, copied into the order 311ms
+ ✓ tests/api/s2-lifecycle.test.ts (7 tests) 1631ms
+ ✓ tests/api/cr01-reject.test.ts (7 tests) 1546ms
+ ❯ tests/api/cr02-edit-order.test.ts (4 tests | 4 failed) 540ms
+   × CR-02 edit an open order > TEST-71 / AC-71: lines return their id and pictures (drink imageKey, topping imageKeys) 135ms
+     → .toMatch() expects to receive a string, but got undefined
+   × CR-02 edit an open order > TEST-72 / AC-72: owner changes toppings, sweetness, quantity and note of a line; totals and points recalculated 157ms
+     → expected 404 to be 200 // Object.is equality
+   × CR-02 edit an open order > TEST-73 / AC-73: owner removes a line; the last line cannot be removed (cancel instead) 91ms
+     → expected 404 to be 200 // Object.is equality
+   × CR-02 edit an open order > TEST-74 / AC-74: non-PLACED 409, other customer 404, operator 403, bad body 400, other order's line 404; nothing changes 156ms
+     → expected 404 to be 403 // Object.is equality
+ ✓ tests/unit/qrSheet.test.ts (4 tests) 1ms
+ ✓ tests/api/static.test.ts (2 tests) 55ms
+ ✓ tests/unit/orderRules.test.ts (2 tests) 1ms
+ ✓ tests/api/shopName.test.ts (3 tests) 367ms
+ ✓ tests/api/demoTables.test.ts (3 tests) 198ms
+ ✓ tests/api/ready.test.ts (3 tests) 27ms
+ ✓ tests/unit/rewards.test.ts (3 tests) 1ms
+ ✓ tests/unit/promotion.test.ts (1 test) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/api/cr02-edit-order.test.ts > CR-02 edit an open order > TEST-71 / AC-71: lines return their id and pictures (drink imageKey, topping imageKeys)
+TypeError: .toMatch() expects to receive a string, but got undefined
+ ❯ tests/api/cr02-edit-order.test.ts:15:27
+     13|     const g = await guest();
+     14|     const o = (await post("/api/orders", g, { items: [await line("Thai…
+     15|     expect(o.items[0].id).toMatch(/^[0-9a-f-]{36}$/);
+       |                           ^
+     16|     expect(o.items[0].imageKey).toBe("thai-milk-tea");
+     17|     expect(o.items[0].toppings[0].imageKey).toBe("boba");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/api/cr02-edit-order.test.ts > CR-02 edit an open order > TEST-72 / AC-72: owner changes toppings, sweetness, quantity and note of a line; totals and points recalculated
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/cr02-edit-order.test.ts:27:22
+     25|     const id = o.items[0].id;
+     26|     const r = await patch(`/api/orders/${o.id}/items/${id}`, alice, { …
+     27|     expect(r.status).toBe(200);
+       |                      ^
+     28|     const l = r.body.items.find((x: { id: string }) => x.id === id);
+     29|     expect(l).toMatchObject({ quantity: 2, sweetness: 50, note: "less …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/api/cr02-edit-order.test.ts > CR-02 edit an open order > TEST-73 / AC-73: owner removes a line; the last line cannot be removed (cancel instead)
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/api/cr02-edit-order.test.ts:40:22
+     38|     const o = (await post("/api/orders", g, { items: [await line("Thai…
+     39|     const r = await del(`/api/orders/${o.id}/items/${o.items[1].id}`, …
+     40|     expect(r.status).toBe(200); expect(r.body.items).toHaveLength(1); …
+       |                      ^
+     41|     const last = await del(`/api/orders/${o.id}/items/${o.items[0].id}…
+     42|     expect(last.status).toBe(409); expect(last.body.error.code).toBe("…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/api/cr02-edit-order.test.ts > CR-02 edit an open order > TEST-74 / AC-74: non-PLACED 409, other customer 404, operator 403, bad body 400, other order's line 404; nothing changes
+AssertionError: expected 404 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 404
+
+ ❯ tests/api/cr02-edit-order.test.ts:52:61
+     50|     const path = `/api/orders/${o.id}/items/${o.items[0].id}`;
+     51|     expect((await patch(path, await guest(), { quantity: 2 })).status)…
+     52|     expect((await patch(path, op, { quantity: 2 })).status).toBe(403);
+       |                                                             ^
+     53|     for (const bad of [{ quantity: 11 }, { quantity: 0 }, { sweetness:…
+     54|       expect((await patch(path, g, bad)).status).toBe(400);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+ Test Files  1 failed | 13 passed (14)
+      Tests  4 failed | 78 passed (82)
+   Start at  13:07:43
+   Duration  13.14s (transform 102ms, setup 0ms, collect 839ms, tests 10.64s, environment 1ms, prepare 276ms)
+

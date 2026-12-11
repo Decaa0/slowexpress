@@ -2,7 +2,7 @@ import { Router } from "express";
 import { prisma } from "../db";
 import { ApiError } from "../errors";
 import { requireAuth, requireCustomer, requireOperator, type Principal } from "../middleware/auth";
-import { orderInclude, placeOrder, present } from "../services/orderService";
+import { addItems, editLine, orderInclude, placeOrder, present, removeLine } from "../services/orderService";
 import { resolveShopAndTable } from "./menu";
 import { KITCHEN_FROM, PAYABLE, validateRejectBody, validateStatusBody } from "../domain/orderRules";
 
@@ -72,7 +72,6 @@ ordersRouter.post("/:id/reject", requireOperator, async (req, res, next) => {
     res.json(present(await prisma.order.findFirstOrThrow({ where: { id: o.id }, include: orderInclude })));
   } catch (e) { next(e); }
 });
-
 const reload = (id: string) => prisma.order.findFirstOrThrow({ where: { id }, include: orderInclude }).then(present);
 const ownShopOrder = async (p: Principal, id: string) => {
   if (p.kind !== "user") throw notFound();
@@ -125,4 +124,24 @@ ordersRouter.post("/:id/cancel", requireCustomer, async (req, res, next) => {
     });
     res.json(await reload(o.id));
   } catch (e) { next(e); }
+});
+/** Sprint 3 F-13 (FR-15, BR-27): only the customer who placed it, only while PLACED. */
+ordersRouter.post("/:id/items", requireCustomer, async (req, res, next) => {
+  try {
+    const o = await prisma.order.findFirst({ where: { id: req.params.id, ...scope(req.principal!) } });
+    if (!o) throw notFound();
+    res.json(await addItems(o.id, req.body));
+  } catch (e) { next(e); }
+});
+/** CR-02 F-21 (FR-24, BR-30): the owner edits or removes a line of their PLACED order. */
+const ownOrder = async (req: import("express").Request) => {
+  const o = await prisma.order.findFirst({ where: { id: req.params.id, ...scope(req.principal!) } });
+  if (!o) throw notFound();
+  return o;
+};
+ordersRouter.patch("/:id/items/:itemId", requireCustomer, async (req, res, next) => {
+  try { const o = await ownOrder(req); res.json(await editLine(o.id, req.params.itemId, req.body)); } catch (e) { next(e); }
+});
+ordersRouter.delete("/:id/items/:itemId", requireCustomer, async (req, res, next) => {
+  try { const o = await ownOrder(req); res.json(await removeLine(o.id, req.params.itemId)); } catch (e) { next(e); }
 });
