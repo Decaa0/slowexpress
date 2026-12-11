@@ -1,8 +1,8 @@
 export type Topping = { id: string; name: string; priceCents: number; imageKey: string };
 export type Drink = { id: string; name: string; priceCents: number; imageKey: string };
-export type Menu = { shop: { id: string; name: string }; categories: { name: string; items: Drink[] }[]; toppings: Topping[] };
+export type Menu = { shop: { id: string; name: string }; memberDiscountPercent?: number; categories: { name: string; items: Drink[] }[]; toppings: Topping[] };
 export type OrderLine = { menuItemId: string; itemName: string; unitPriceCents: number; quantity: number; note: string | null; toppings: { toppingId: string; toppingName: string; priceCents: number }[]; lineTotalCents: number };
-export type Order = { id: string; status: string; paymentStatus: string; totalCents: number; subtotalCents?: number; discountCents?: number; pointsRedeemed?: number; pointsEarned?: number; callName: string | null; rejectionReason?: string | null; shop: { name: string }; table: { label: string }; createdAt: string; items: OrderLine[] };
+export type Order = { id: string; status: string; paymentStatus: string; totalCents: number; subtotalCents?: number; discountCents?: number; promotionCents?: number; pointsRedeemed?: number; pointsEarned?: number; callName: string | null; rejectionReason?: string | null; preparingAt?: string | null; servedAt?: string | null; paidAt?: string | null; cancelledAt?: string | null; shop: { id?: string; name: string }; table: { label: string }; createdAt: string; items: OrderLine[] };
 export type User = { id: string; fullName: string; role: "MEMBER" | "OPERATOR"; shopId: string | null; shopName?: string | null; points?: number };
 export type RewardHistory = { id: string; createdAt: string; totalCents: number; discountCents: number; pointsEarned: number; pointsRedeemed: number };
 export type Rewards = { points: number; redemptionRate: number; history: RewardHistory[] };
@@ -26,3 +26,6 @@ export async function api<T>(path: string, init: { method?: string; body?: unkno
   if (!res.ok) throw new ApiError(res.status, data?.error?.code ?? "ERROR", data?.error?.message ?? `Request failed (${res.status})`);
   return data as T;
 }
+export type ManagedDrink = { id: string; name: string; category: string; priceCents: number; imageKey: string; available: boolean };
+export type ManagedTopping = { id: string; name: string; priceCents: number; imageKey: string; available: boolean };
+export type ReadyBoardData = { shop: { id: string; name: string }; ready: { callName: string | null; tableLabel: string; servedAt: string }[] };
